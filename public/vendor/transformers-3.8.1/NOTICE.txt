@@ -1,0 +1,8 @@
+Transformers.js 3.8.1 — Hugging Face, Apache-2.0.
+Source: https://github.com/huggingface/transformers.js/tree/3.8.1
+Bundled ONNX Runtime Web 1.22.0-dev.20250409-89f8206ba4 — Microsoft, MIT.
+Source: https://github.com/microsoft/onnxruntime
+Official npm dist files are unmodified. License texts are included in this directory.
+Optional model: Xenova/paraphrase-multilingual-MiniLM-L12-v2, Apache-2.0.
+Model revision: 2c4055b12046f11709e9df2c122e59ffbdc2f900. Weights are downloaded on demand from Hugging Face.
+Model source: https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2

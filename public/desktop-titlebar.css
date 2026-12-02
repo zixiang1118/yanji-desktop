@@ -1,0 +1,62 @@
+html[data-desktop-titlebar] {
+  --desktop-titlebar-height: calc(env(titlebar-area-y, 0px) + env(titlebar-area-height, 32px));
+  --desktop-content-height: calc(100dvh - var(--desktop-titlebar-height));
+}
+
+#desktop-titlebar {
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--desktop-titlebar-height);
+  background: var(--bg);
+  z-index: 110;
+}
+
+.desktop-titlebar-drag {
+  position: absolute;
+  top: env(titlebar-area-y, 0px);
+  left: env(titlebar-area-x, 0px);
+  width: env(titlebar-area-width, 100%);
+  height: env(titlebar-area-height, 100%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-inline: 8px;
+  color: var(--ink);
+  font: 12px "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  user-select: none;
+  app-region: drag;
+}
+
+.desktop-titlebar-drag::before {
+  content: "";
+  flex: 0 0 16px;
+  height: 16px;
+  background: url("./desktop-titlebar-icon.png") center / contain no-repeat;
+}
+
+#desktop-window-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-desktop-titlebar] body { padding-top: var(--desktop-titlebar-height); }
+html[data-desktop-titlebar] #app .shell { min-height: var(--desktop-content-height); }
+html[data-desktop-titlebar] #app .shell .content:is(.chat-workspace, .thesis-workspace, :has(> .academic-editor)) {
+  height: calc(var(--desktop-content-height) - 56px);
+}
+html[data-desktop-titlebar] .thesis-dialog.is-drawer {
+  margin-top: var(--desktop-titlebar-height);
+  height: var(--desktop-content-height);
+  max-height: var(--desktop-content-height);
+}
+
+html[data-desktop-titlebar] #app :is(.sidebar, .mobile-backdrop.visible),
+html[data-desktop-titlebar] #modal-root .modal-overlay,
+html[data-desktop-titlebar] .welcome-intro {
+  top: var(--desktop-titlebar-height);
+}
+
+html[data-desktop-titlebar] .skip-link:focus { top: calc(var(--desktop-titlebar-height) + 10px); }
+html[data-desktop-titlebar] .welcome-intro { height: var(--desktop-content-height); }
+html[data-desktop-titlebar] .desktop-auth-status { min-height: var(--desktop-content-height); }

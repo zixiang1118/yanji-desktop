@@ -1,0 +1,77 @@
+[data-manuscript-mini-toolbar] {
+  --mini-ink: var(--ink, CanvasText);
+  --mini-surface: var(--surface-raised, Canvas);
+  --mini-edge: color-mix(in srgb, var(--mini-ink) 19%, var(--mini-surface));
+  --mini-active: var(--blue, Highlight);
+  position: fixed;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  box-sizing: border-box;
+  max-inline-size: calc(100vw - 12px);
+  padding: 4px;
+  border: 1px solid var(--mini-edge);
+  border-radius: 8px;
+  background: var(--mini-surface);
+  box-shadow: 0 3px 12px #0003, 0 1px 3px #0002;
+  color: var(--mini-ink);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.35;
+  user-select: none;
+}
+
+[data-manuscript-mini-toolbar][hidden] { display: none; }
+[data-manuscript-mini-toolbar] select {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  inline-size: 112px;
+  block-size: 28px;
+  padding-inline: 6px 2px;
+  border: 1px solid var(--mini-edge);
+  border-radius: 4px;
+  background-color: var(--surface, Canvas);
+  color: inherit;
+  color-scheme: inherit;
+  font: inherit;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+[data-manuscript-mini-toolbar] [data-thesis-format="fontSize"] { inline-size: 67px; }
+[data-manuscript-mini-toolbar] .manuscript-mini-marks {
+  display: flex;
+  flex: none;
+  gap: 1px;
+  margin-inline-start: 1px;
+  padding-inline-start: 4px;
+  border-inline-start: 1px solid var(--mini-edge);
+}
+[data-manuscript-mini-toolbar] button {
+  display: grid;
+  place-items: center;
+  inline-size: 27px;
+  block-size: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: 16px/1 Georgia, 'Times New Roman', serif;
+  cursor: pointer;
+}
+[data-manuscript-mini-toolbar] [data-mini-action="bold"] { font-weight: 700; }
+[data-manuscript-mini-toolbar] [data-mini-action="italic"] { font-style: italic; }
+[data-manuscript-mini-toolbar] [data-mini-action="underline"] { text-decoration: underline; text-underline-offset: 2px; }
+[data-manuscript-mini-toolbar] button:hover { background: var(--surface-hover, color-mix(in srgb, var(--mini-ink) 9%, var(--mini-surface))); }
+[data-manuscript-mini-toolbar] button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--mini-active) 18%, var(--mini-surface));
+  color: var(--mini-active);
+}
+[data-manuscript-mini-toolbar] button[aria-pressed="mixed"] { box-shadow: inset 0 -2px var(--mini-active); }
+[data-manuscript-mini-toolbar] :is(button, select):focus-visible { outline: 2px solid var(--mini-active); outline-offset: -2px; }
+
+@media (pointer: coarse) {
+  [data-manuscript-mini-toolbar] :is(button, select) { block-size: 36px; }
+  [data-manuscript-mini-toolbar] button { inline-size: 32px; }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "咖啡因",
+  "englishName": "Caffeine",
+  "cid": 2519,
+  "molecularFormula": "C8H10N4O2",
+  "source": "PubChem",
+  "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+  "downloadUrl": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2519/record/SDF?record_type=3d",
+  "coordinateType": "PubChem computed 3D conformer",
+  "note": "This is a computed conformer from PubChem, not an experimental structure or a new energy optimization.",
+  "retrievedDate": "2026-10-25",
+  "format": "SDF V2000",
+  "atomCount": 24,
+  "bondCount": 25,
+  "zRange": [
+    -0.8992,
+    0.9004
+  ],
+  "bytes": 3950,
+  "sha256": "54b6af850259aa3b5c1631bae20af0d54710dc10bd2dd932353d917dffc247eb"
+}

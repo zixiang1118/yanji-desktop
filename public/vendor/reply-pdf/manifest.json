@@ -1,0 +1,125 @@
+{
+  "reviewedAt": "2026-11-28",
+  "packages": [
+    {
+      "name": "pdf-lib",
+      "version": "1.17.1",
+      "integrity": "sha512-V/mpyJAoTsN4cnP31vc0wfNA1+p20evqqnap0KLoRUN0Yk/p3wN52DOEsL4oBFcLdb76hlpKPtzJIgo67j/XLw==",
+      "shasum": "9e7dd21261a0c1fb17992580885b39e7d08f451f"
+    },
+    {
+      "name": "@pdf-lib/fontkit",
+      "version": "1.1.1",
+      "integrity": "sha512-KjMd7grNapIWS/Dm0gvfHEilSyAmeLvrEGVcqLGi0VYebuqqzTbgF29efCx7tvx+IEbG3zQciRSWl3GkUSvjZg==",
+      "shasum": "f18473892b65e3253eb73f4569785abd2c03b1e0"
+    }
+  ],
+  "font": {
+    "sourceVersion": "Noto Sans CJK Sans2.004",
+    "axis": {
+      "wght": 400
+    },
+    "mappedUnicodeCharacters": 30890,
+    "glyphs": 31036,
+    "sourceSha256": "d68bafcb48a2707749396aa12bbbd833cb70401f3a9a689fd2902c7e0d295964"
+  },
+  "files": [
+    {
+      "file": "fontkit-1.1.1.esm.js",
+      "size": 1506506,
+      "sha256": "c89df38cc61d2c31379630f463825f298682a0ac57faae312b0669e1c960789f"
+    },
+    {
+      "file": "fontkit-LICENSE.txt",
+      "size": 1438,
+      "sha256": "31270d1161ed5e9f5b7e4ef64ec5ffa5a870913cfb0b0ab66ac9f6c5656852b2"
+    },
+    {
+      "file": "fontkit-package.json",
+      "size": 2278,
+      "sha256": "42b7a756ea4c11abfa664ffe9f9b67c1e30e564b5e2fb6db5b1775dac3eabb35"
+    },
+    {
+      "file": "fontkit-README.md",
+      "size": 16875,
+      "sha256": "7315fcc54511f5ffc906969c39333f93cd47f5217ab014fe45acff14bd5ec4c0"
+    },
+    {
+      "file": "NotoSansSC-OFL.txt",
+      "size": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "file": "NotoSansSC-Regular.ttf",
+      "size": 10596448,
+      "sha256": "bdbd21cb2d18b7cfefd0361ae51cd981335716a1bcf906269d12e4d437e67f7a"
+    },
+    {
+      "file": "pdf-lib-1.17.1.esm.min.js",
+      "size": 523417,
+      "sha256": "72c052d97b4d5d9fa6cdbdcb7ad709f03d4ddb1122390cb3afeba4d88651d969"
+    },
+    {
+      "file": "pdf-lib-LICENSE.md",
+      "size": 1070,
+      "sha256": "f2c9fc00fdb66eb99ac156ba52d734af66d8d309f65753ae809ad34ee2883bcb"
+    },
+    {
+      "file": "NOTICE.txt",
+      "size": 5050,
+      "sha256": "9e830081dd5301a90e0914e658ae1e151ba5065afb33496e50a892131d686370"
+    },
+    {
+      "file": "NotoSerifSC-Regular.ttf",
+      "size": 14851716,
+      "sha256": "f541a5090544330991c342dedd3c9a2166eb44c569e4421eaedd0c5e7939f4be"
+    },
+    {
+      "file": "NotoSerifSC-OFL.txt",
+      "size": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "file": "YanjiPDFSymbols-Regular.ttf",
+      "size": 59084,
+      "sha256": "20b37e628e7c6713a0404a8cc291b109b01273af191d545f922cd83bb64e1ed8"
+    },
+    {
+      "file": "DejaVu-LICENSE.txt",
+      "size": 4816,
+      "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e"
+    },
+    {
+      "file": "DejaVuSans.ttf",
+      "size": 756072,
+      "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+    }
+  ],
+  "journalFont": {
+    "sourceVersion": "Noto Serif CJK Serif2.003",
+    "axis": {
+      "wght": 400
+    },
+    "mappedUnicodeCharacters": 30928,
+    "glyphs": 31058,
+    "sourceSha256": "5326cfb097e3ab26fcb39329752b5c0a439bf8d5c4649520e4b492939c352a09",
+    "sourceUrl": "https://raw.githubusercontent.com/notofonts/noto-cjk/Serif2.003/Serif/Variable/TTF/Subset/NotoSerifSC-VF.ttf",
+    "licenseUrl": "https://raw.githubusercontent.com/notofonts/noto-cjk/Serif2.003/Serif/LICENSE"
+  },
+  "symbolFont": {
+    "sourceVersion": "DejaVu Sans 2.35 from Matplotlib 3.11.2",
+    "sourceSha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
+    "sourceUrl": "https://dejavu-fonts.github.io/",
+    "mappedUnicodeCharacters": 459,
+    "glyphs": 492,
+    "licenseFile": "DejaVu-LICENSE.txt"
+  },
+  "unicodeFallbackFont": {
+    "file": "DejaVuSans.ttf",
+    "sourceVersion": "DejaVu Sans 2.35 from Matplotlib 3.11.2",
+    "sourceUrl": "https://github.com/matplotlib/matplotlib/blob/v3.11.2/lib/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf",
+    "mappedUnicodeCharacters": 5906,
+    "glyphs": 6241,
+    "licenseFile": "DejaVu-LICENSE.txt"
+  }
+}

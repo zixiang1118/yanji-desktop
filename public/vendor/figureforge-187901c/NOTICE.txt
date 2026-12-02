@@ -1,0 +1,10 @@
+FigureForge / Top-Conf Figure Gallery
+Copyright (c) 2026 Top-Conf Figure Gallery contributors
+MIT License; see LICENSE.
+Source: https://github.com/qwdwqfwq/topconf-paper-figure-gallery
+Revision: 187901c9f2f95a75ed1d08576ef530982477a999
+
+reference-design.mjs: extracted buildAnalyzePrompt, imageStyleText, designContractText from forge/index.html; exported pure functions, adapted portrait canvas, made density subordinate to factual content.
+image-api.mjs: extracted compatibleImageRequest, usesInfistarGemini, geminiImageRequest, geminiImageResult from forge/image-api.mjs. No provider promotion, credentials or automatic retry/fallback included.
+Paper figures have separate author licenses; see /figure-paper-gallery/ATTRIBUTION.json.
+Representative SVG references adapted to up to 4-6; bitmap anchors remain up to 3. Canvas aspect-ratio support includes 3:2 and 2:3 in addition to portrait 3:4.

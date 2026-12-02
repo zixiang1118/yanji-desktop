@@ -1,0 +1,255 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/document-attachments.js
+  Cache-Control: no-cache
+
+/document-conversion.js
+  Cache-Control: no-cache
+
+/academic-literature.js
+  Cache-Control: no-cache
+
+/academic-controller.js
+  Cache-Control: no-cache
+
+/academic-quick-draft.js
+  Cache-Control: no-cache
+
+/writing-workflow.js
+  Cache-Control: no-cache
+
+/writing-draft-hygiene.js
+  Cache-Control: no-cache
+
+/chat-attach*
+  Cache-Control: no-cache
+
+/chat-markdown.js
+  Cache-Control: no-cache
+
+/figure-image-adapter.js
+  Cache-Control: no-cache
+
+/drawing-services.js
+  Cache-Control: no-cache
+
+/figure-workbench.js
+  Cache-Control: no-cache
+
+/figure-workflow.js
+  Cache-Control: no-cache
+
+/bailian-endpoints.js
+  Cache-Control: no-cache
+
+/bailian-tasks.js
+  Cache-Control: no-cache
+
+/app.js
+  Cache-Control: no-cache
+
+/paper-chat.js
+  Cache-Control: no-cache
+
+/paper-chat.css
+  Cache-Control: no-cache
+
+/paper-deliverable.js
+  Cache-Control: no-cache
+
+/paper-reply-ui.js
+  Cache-Control: no-cache
+
+/context-meter.js
+  Cache-Control: no-cache
+
+/context-meter.css
+  Cache-Control: no-cache
+
+/model-store.js
+  Cache-Control: no-cache
+
+/model-settings-ui.js
+  Cache-Control: no-cache
+
+/skill-router.js
+  Cache-Control: no-cache
+
+/skill-discovery.js
+  Cache-Control: no-cache
+
+/document-export-intent.js
+  Cache-Control: no-cache
+
+/reply-pdf.js
+  Cache-Control: no-cache
+
+/vendor/reply-pdf/NotoSerifSC-Regular.ttf
+  Cache-Control: public, max-age=604800
+
+/vendor/reply-pdf/NotoSerifSC-OFL.txt
+  Cache-Control: public, max-age=604800
+
+/vendor/reply-pdf/manifest.json
+  Cache-Control: no-cache
+
+/review-docx.js
+  Cache-Control: no-cache
+
+/figure-skills.js
+  Cache-Control: no-cache
+
+/multi-skills.css
+  Cache-Control: no-cache
+
+/claws-theme.css
+  Cache-Control: no-cache
+
+/model-overview.js
+  Cache-Control: no-cache
+
+/model-settings-ui.js
+  Cache-Control: no-cache
+
+/model-settings.css
+  Cache-Control: no-cache
+
+/chat.css
+  Cache-Control: no-cache
+
+/composer-compact.css
+  Cache-Control: no-cache
+
+/gaussian-*
+  Cache-Control: no-cache
+
+/figure-image-prompt.js
+  Cache-Control: no-cache
+
+/figure-reference-design.js
+  Cache-Control: no-cache
+
+/figure-vectorize.js
+  Cache-Control: no-cache
+
+/figure-workbench.css
+  Cache-Control: no-cache
+
+/model-reasoning.js
+  Cache-Control: no-cache
+
+/model-identity.js
+  Cache-Control: no-cache
+
+/model-store.js
+  Cache-Control: no-cache
+
+/model-client.js
+  Cache-Control: no-cache
+
+/model-credentials.js
+  Cache-Control: no-cache
+
+/knowledge-auto-reader.js
+  Cache-Control: no-cache
+
+/knowledge-reading-model.js
+  Cache-Control: no-cache
+
+/knowledge-card-retrieval.js
+  Cache-Control: no-cache
+
+/knowledge-analysis.css
+  Cache-Control: no-cache
+
+/prompt-enhancer.js
+  Cache-Control: no-cache
+
+/knowledge-analysis.js
+  Cache-Control: no-cache
+
+/knowledge-analysis-ui.js
+  Cache-Control: no-cache
+
+/composer-picker.css
+  Cache-Control: no-cache
+
+/knowledge-ui.js
+  Cache-Control: no-cache
+
+/knowledge.css
+  Cache-Control: no-cache
+
+/cell-*
+  Cache-Control: no-cache
+
+/atcc-workbench.*
+  Cache-Control: no-cache
+
+/knowledge-retrieval.js
+  Cache-Control: no-cache
+
+/research-sources.js
+  Cache-Control: no-cache
+
+/knowledge-overview.js
+  Cache-Control: no-cache
+
+/knowledge-store.js
+  Cache-Control: no-cache
+
+/literature-query.js
+  Cache-Control: no-cache
+
+/knowledge-remote-store.js
+  Cache-Control: no-cache
+
+/knowledge-local-store.js
+  Cache-Control: no-cache
+
+/knowledge-local-analysis-store.js
+  Cache-Control: no-cache
+
+/knowledge-analysis-store.js
+  Cache-Control: no-cache
+
+/team-client.js
+  Cache-Control: no-cache
+
+/team-ui.js
+  Cache-Control: no-cache
+
+/auth-art.js
+  Cache-Control: no-cache
+
+/auth.css
+  Cache-Control: no-cache
+
+/welcome-*.js
+  Cache-Control: no-cache
+
+/team.css
+  Cache-Control: no-cache
+
+/chat-html-preview.js
+  Cache-Control: no-cache
+
+/review-*
+  Cache-Control: no-cache
+
+/writing-*
+  Cache-Control: no-cache
+
+/academic-*
+  Cache-Control: no-cache
+
+/thesis-*
+  Cache-Control: no-cache

@@ -1,0 +1,84 @@
+Yanji browser-local PDF export dependencies
+==========================================
+
+pdf-lib 1.17.1
+Official source: https://github.com/Hopding/pdf-lib
+Published artifact: https://registry.npmjs.org/pdf-lib/-/pdf-lib-1.17.1.tgz
+Included file: dist/pdf-lib.esm.min.js (unchanged, renamed with version).
+License: MIT; full upstream license is pdf-lib-LICENSE.md.
+
+@pdf-lib/fontkit 1.1.1
+Official source: https://github.com/Hopding/fontkit
+Published artifact: https://registry.npmjs.org/@pdf-lib/fontkit/-/fontkit-1.1.1.tgz
+Included file: dist/fontkit.umd.js with a local ESM/CommonJS wrapper.
+The complete unminified upstream build is retained, including its bundled
+third-party source notices. The wrapper does not change font parsing.
+License: MIT, as declared by the published package metadata and README.
+The npm artifact does not provide a separate root LICENSE file. Its exact
+package metadata and README are retained as fontkit-package.json and
+fontkit-README.md. The declared MIT license text and metadata attribution
+are reproduced in fontkit-LICENSE.txt; no publication year is invented.
+The complete bundle retains notices for its bundled dependencies, including
+Brotli/Google, Buffer/ieee754, pako, and Node polyfills.
+
+Noto Sans SC, Noto Sans CJK version 2.004 (tag Sans2.004)
+Official source: https://github.com/notofonts/noto-cjk
+Original font:
+https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/Variable/TTF/Subset/NotoSansSC-VF.ttf
+Original license:
+https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/LICENSE
+License: SIL Open Font License 1.1, retained as NotoSansSC-OFL.txt.
+Local derivation: fontTools 4.68.0 instantiated the variable TTF at wght=400,
+retaining all 30,890 mapped Unicode characters and 31,036 glyphs. Font family
+and PostScript names were changed to Yanji Sans SC Regular to identify the
+static derivative. Original copyright/license records remain in its name
+table. The file is NotoSansSC-Regular.ttf for compatibility with this app.
+
+The complete static font is embedded in CJK PDFs because the pinned fontkit
+subset writer can omit composite outlines. Actual drawn glyphs get an exact
+ToUnicode map, including GSUB alternate digits. This is a selectable-text
+PDF export, not a screenshot or print-dialog shortcut.
+
+Fonts and libraries are requested only from the same site when exporting.
+No prose, citation text, credentials, or attachments are sent to a third-party
+service by this export module. Fixed artifact hashes and npm integrity values
+are recorded in manifest.json in this directory.
+
+Noto Serif SC, Noto Serif CJK version 2.003 (tag Serif2.003)
+Official source: https://github.com/notofonts/noto-cjk
+Original font:
+https://raw.githubusercontent.com/notofonts/noto-cjk/Serif2.003/Serif/Variable/TTF/Subset/NotoSerifSC-VF.ttf
+Original license:
+https://raw.githubusercontent.com/notofonts/noto-cjk/Serif2.003/Serif/LICENSE
+License: SIL Open Font License 1.1, retained as NotoSerifSC-OFL.txt.
+Local derivation: fontTools 4.66.0 instantiated the variable TTF at wght=400,
+retaining all 30,928 mapped Unicode characters and 31,058 glyphs. Font family
+and PostScript names were changed to Yanji Serif SC Regular to identify the
+static derivative. Original copyright/license name records remain intact.
+The file is NotoSerifSC-Regular.ttf. Journal-style PDF body text uses this
+open serif font as a visual alternative to the sample's Song/Kai fonts,
+not as an exact reproduction of those proprietary typefaces. Headings reuse
+the existing Yanji Sans SC Regular. Both are embedded in full and their
+actual drawn glyphs receive exact ToUnicode maps, as described above.
+The font is requested only from this site when exporting a journal-style
+PDF, and is not loaded for ordinary chat PDF exports.
+
+Yanji PDF Symbols Regular, derived from DejaVu Sans version 2.35
+Official project: https://dejavu-fonts.github.io/
+Local source: DejaVuSans.ttf distributed with Matplotlib 3.11.2; source
+SHA-256 is recorded in manifest.json. The bundled license is retained
+unchanged as DejaVu-LICENSE.txt (Bitstream Vera/Arev notices).
+FontTools 4.66.0 extracted script and math glyph ranges U+02B0–02FF,
+U+1D2C–1D6A, U+1D9B–1DBF, U+2070–209F and U+2200–22FF, retaining 459
+Unicode mappings and renaming the derivative to Yanji PDF Symbols.
+The font is served locally and embedded only when the normal PDF text
+fonts do not cover a formula character. The glyphs retain their original
+Unicode code points in the PDF's selectable text map.
+
+DejaVu Sans version 2.35
+The complete DejaVuSans.ttf included here is the unmodified font distributed
+with Matplotlib 3.11.2. It supplies additional glyphs for local PDF export,
+including accented names, extended Latin, phonetic and mathematical text.
+Its 5,906 Unicode mappings and 6,241 glyphs include composite outlines.
+The upstream license and copyright notices are retained verbatim in
+DejaVu-LICENSE.txt. See manifest.json for its exact size and SHA-256.

@@ -1,0 +1,27 @@
+/* Conversation titles remain in navigation, with their own bounded scroll area. */
+.sidebar>nav{display:flex;flex-direction:column;flex:0 0 auto}
+.sidebar>nav>.nav-item{flex-shrink:0}
+.sidebar .sidebar-history-toggle{gap:10px}
+.sidebar .sidebar-history-toggle .history-count{margin-left:auto}
+.sidebar .sidebar-history-toggle>.sidebar-history-chevron{width:12px;height:12px;margin-left:auto;transform:rotate(-90deg);transition:transform 120ms ease;color:#91a0b7}
+.sidebar .sidebar-history-toggle .history-count+.sidebar-history-chevron{margin-left:0}
+.sidebar .sidebar-history-toggle[aria-expanded="true"]>.sidebar-history-chevron{transform:rotate(0)}
+.sidebar-history{min-height:0;max-height:min(34dvh,320px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cdd7e8 transparent;margin:0 0 8px;padding:2px 3px 2px 17px}
+.sidebar-history[hidden]{display:none}
+.sidebar-history-list{list-style:none;padding:0;margin:0;border-left:1px solid #e0e7f2}
+.sidebar-history-list>li{margin:2px 0 2px 8px;min-width:0}
+.sidebar-chat-item{display:flex;align-items:center;gap:2px;min-width:0}
+.sidebar-chat{display:flex;align-items:center;flex:1 1 auto;min-width:0;min-height:33px;padding:7px 9px;border-radius:6px;text-align:left;font-size:12px;line-height:1.6;color:#8290a7}
+.sidebar-chat>span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-chat:hover{color:#496eaa;background:#edf2fa}
+.sidebar-chat.is-current{color:#416eb8;background:#e7eefb;font-weight:500}
+.sidebar-chat:focus-visible{outline:2px solid #85a8e6;outline-offset:-2px;background:#eaf1fd}
+.sidebar-chat-delete{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;border-radius:6px;background:transparent;color:#a7b3c6;opacity:0;transition:opacity 120ms ease,color 120ms ease,background 120ms ease;cursor:pointer}
+.sidebar-chat-delete svg{width:13px;height:13px}
+.sidebar-chat-item:hover>.sidebar-chat-delete,.sidebar-chat-item:focus-within>.sidebar-chat-delete,.sidebar-chat-delete:focus-visible{opacity:1}
+.sidebar-chat-delete:hover{color:#c0435a;background:#fdeef1}
+.sidebar-chat-delete:focus-visible{outline:2px solid #85a8e6;outline-offset:-2px}
+@media(hover:none){.sidebar-chat-delete{opacity:.6}}
+.sidebar-history-empty{padding:7px 10px 7px 8px;font-size:11px;line-height:1.8;color:#96a1b4}
+@media(max-width:760px){.sidebar-history{max-height:min(38dvh,300px)}.sidebar-chat{min-height:36px}}
+@media(prefers-reduced-motion:reduce){.sidebar .sidebar-history-toggle>.sidebar-history-chevron{transition:none}}

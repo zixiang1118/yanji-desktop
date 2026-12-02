@@ -1,0 +1,597 @@
+// SPDX-License-Identifier: 0BSD
+/*
+ * docToText — pure-JavaScript text extractor for legacy Microsoft Word
+ * 97-2003 binary ".doc" files (the OLE2 / Compound File Binary container).
+ *
+ * Clean-room implementation written from Microsoft's free, openly published
+ * specifications:
+ *   - [MS-CFB]  Compound File Binary File Format
+ *               https://learn.microsoft.com/openspecs/windows_protocols/ms-cfb/
+ *   - [MS-DOC]  Word (.doc) Binary File Format
+ *               https://learn.microsoft.com/openspecs/office_file_formats/ms-doc/
+ * No code was read, ported, or translated from GPL tools (e.g. catdoc/antiword).
+ * File formats and the algorithms that read them are not copyrightable, so this
+ * from-spec implementation may be licensed permissively (0BSD).
+ *
+ * Public API — a single pure function, no DOM and no network:
+ *
+ *     docToText(input) -> string | null
+ *
+ *   input : ArrayBuffer | Uint8Array | Node Buffer of a .doc file.
+ *   returns: the extracted main-body text, or null when the file is
+ *            unsupported or unreadable (not a CFB, Word 6/95 or older,
+ *            encrypted/obfuscated, or any parse error). null is the signal
+ *            for the host to fall back to its download / handoff path.
+ *
+ * Scope (lossy by design, like a plain-text/RTF view): main document body
+ * text and paragraph breaks. No fonts, images, or styles. Tables collapse to
+ * tab/newline text. Headers, footers, footnotes (and endnotes, comments,
+ * textboxes) are available as separate stories via docToText.sections().
+ * Tracked-change *deletions* are dropped (their text is identified via the
+ * sprmCFRMarkDel revision mark in the CHPX bin table); tracked *insertions* are
+ * kept, so the output reflects the document with all changes accepted.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.docToText = factory();
+}(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  // ---- [MS-CFB] constants -------------------------------------------------
+  var CFB_SIGNATURE = [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1];
+  var ENDOFCHAIN = 0xFFFFFFFE;
+  var FREESECT = 0xFFFFFFFF;
+  // (FATSECT 0xFFFFFFFD and DIFSECT 0xFFFFFFFC never appear as chain links.)
+
+  // Byte -> Unicode mapping for compressed (8-bit) text, transcribed verbatim
+  // from the table in [MS-DOC] "FcCompressed": a compressed character is
+  // its own code point (Latin-1 identity), EXCEPT the bytes listed here. Note
+  // this is *not* full Windows-1252 — 0x80, 0x8E and 0x9E are NOT remapped by
+  // the spec (they stay U+0080/U+008E/U+009E). Indices below are byte - 0x80.
+  var FC_COMPRESSED_MAP = [
+    0x0080, 0x0081, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021, // 80-87
+    0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, 0x008D, 0x008E, 0x008F, // 88-8F
+    0x0090, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, // 90-97
+    0x02DC, 0x2122, 0x0161, 0x203A, 0x0153, 0x009D, 0x009E, 0x0178  // 98-9F
+  ];
+
+  // ------------------------------------------------------------------------
+  // Public entry points
+  // ------------------------------------------------------------------------
+
+  // Parse the whole document into its text stories, or null on failure.
+  function parse(input) {
+    try {
+      var bytes = toUint8(input);
+      if (!bytes || bytes.length < 512) return null;
+      var cfb = parseCfb(bytes);
+      if (!cfb) return null;
+      var wordDocument = cfb.byName['WordDocument'];
+      if (!wordDocument) return null;
+      return parseWord(cfb.getStream(wordDocument), cfb);
+    } catch (e) {
+      return null; // any failure -> graceful handoff
+    }
+  }
+
+  // docToText(input) -> main-body text, or null (unchanged, back-compatible).
+  function docToText(input) {
+    var doc = parse(input);
+    return doc ? doc.body : null;
+  }
+
+  // docToText.sections(input) -> { body, footnotes, headers, annotations,
+  // endnotes, textboxes, headerTextboxes } (each a string; "" when empty), or
+  // null. These are the document's separate text stories, which follow the
+  // main body consecutively in the same piece table. `body` === docToText().
+  docToText.sections = parse;
+
+  // ------------------------------------------------------------------------
+  // Layer 1 — [MS-CFB] OLE2 container
+  // ------------------------------------------------------------------------
+  function parseCfb(bytes) {
+    var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+
+    for (var i = 0; i < 8; i++) {
+      if (bytes[i] !== CFB_SIGNATURE[i]) return null; // not a compound file
+    }
+
+    var sectorShift = dv.getUint16(30, true);
+    var miniSectorShift = dv.getUint16(32, true);
+    var sectorSize = 1 << sectorShift;       // 512 (v3) or 4096 (v4)
+    var miniSectorSize = 1 << miniSectorShift; // 64
+    if ((sectorShift !== 9 && sectorShift !== 12) || miniSectorShift !== 6) return null;
+    var sectorCount = Math.floor(bytes.length / sectorSize) - 1;
+
+    var firstDirSector = dv.getUint32(48, true);
+    var miniStreamCutoff = dv.getUint32(56, true);   // usually 4096
+    var firstMiniFatSector = dv.getUint32(60, true);
+    var numMiniFatSectors = dv.getUint32(64, true);
+    var firstDifatSector = dv.getUint32(68, true);
+    var numDifatSectors = dv.getUint32(72, true);
+
+    function sectorOffset(sid) { return (sid + 1) * sectorSize; }
+
+    // -- Collect FAT sector locations: 109 in the header DIFAT, then chain. --
+    var fatSectorLocs = [];
+    for (var d = 0; d < 109; d++) {
+      var loc = dv.getUint32(76 + d * 4, true);
+      if (loc === FREESECT || loc === ENDOFCHAIN) break;
+      fatSectorLocs.push(loc);
+    }
+    var entriesPerDifat = (sectorSize / 4) - 1; // last slot links to next DIFAT
+    var difatSid = firstDifatSector;
+    if (numDifatSectors > sectorCount) return null;
+    var difatGuard = numDifatSectors + 1, seenDifat = new Set();
+    while (difatSid !== ENDOFCHAIN && difatSid !== FREESECT && difatGuard-- > 0) {
+      if (seenDifat.has(difatSid) || difatSid >= sectorCount) return null;
+      seenDifat.add(difatSid);
+      var dbase = sectorOffset(difatSid);
+      if (dbase + sectorSize > bytes.length) break;
+      for (var k = 0; k < entriesPerDifat; k++) {
+        var fl = dv.getUint32(dbase + k * 4, true);
+        if (fl !== FREESECT && fl !== ENDOFCHAIN) fatSectorLocs.push(fl);
+      }
+      difatSid = dv.getUint32(dbase + entriesPerDifat * 4, true);
+      if (fatSectorLocs.length > sectorCount) return null;
+    }
+
+    // -- Read the FAT into one flat Uint32Array. --
+    var entriesPerSector = sectorSize / 4;
+    if (fatSectorLocs.length > sectorCount || new Set(fatSectorLocs).size !== fatSectorLocs.length) return null;
+    var fat = new Uint32Array(fatSectorLocs.length * entriesPerSector);
+    var fi = 0;
+    for (var f = 0; f < fatSectorLocs.length; f++) {
+      var foff = sectorOffset(fatSectorLocs[f]);
+      for (var e = 0; e < entriesPerSector; e++) {
+        fat[fi++] = (foff + e * 4 + 4 <= bytes.length)
+          ? dv.getUint32(foff + e * 4, true) : FREESECT;
+      }
+    }
+
+    // -- Follow a FAT chain, returning its bytes (clamped to sizeLimit). --
+    function readChain(startSid, sizeLimit) {
+      var chunks = [];
+      var sid = startSid;
+      var seen = new Set();
+      var collected = 0;
+      while (sid !== ENDOFCHAIN && sid !== FREESECT) {
+        if (seen.has(sid)) throw new Error('Cyclic sector chain');
+        seen.add(sid);
+        if (sid >= fat.length) break;
+        var off = sectorOffset(sid);
+        if (off >= bytes.length) break;
+        var endOff = Math.min(off + sectorSize, bytes.length);
+        chunks.push(bytes.subarray(off, endOff));
+        collected += endOff - off;
+        if (sizeLimit != null && collected >= sizeLimit) break;
+        sid = fat[sid];
+      }
+      return concat(chunks, sizeLimit);
+    }
+
+    // -- Directory. --
+    var dirBytes = readChain(firstDirSector, null);
+    var dirDv = new DataView(dirBytes.buffer, dirBytes.byteOffset, dirBytes.byteLength);
+    var numEntries = Math.floor(dirBytes.length / 128);
+    var root = null;
+    var byName = Object.create(null);
+    for (var n = 0; n < numEntries; n++) {
+      var base = n * 128;
+      var type = dirBytes[base + 66]; // 0 unalloc, 1 storage, 2 stream, 5 root
+      if (type !== 1 && type !== 2 && type !== 5) continue;
+      var nameLen = dirDv.getUint16(base + 64, true); // bytes incl. terminator
+      if (nameLen > 64 || nameLen % 2 !== 0) return null;
+      var name = '';
+      if (nameLen > 2) {
+        var chars = (nameLen >> 1) - 1;
+        for (var c = 0; c < chars; c++) {
+          name += String.fromCharCode(dirDv.getUint16(base + c * 2, true));
+        }
+      }
+      var start = dirDv.getUint32(base + 116, true);
+      var sizeLow = dirDv.getUint32(base + 120, true);
+      var sizeHigh = dirDv.getUint32(base + 124, true); // 0 for v3
+      var entry = { name: name, type: type, start: start,
+                    size: sizeHigh * 0x100000000 + sizeLow };
+      if (type === 5) root = entry;
+      else if (type === 2) byName[name] = entry;
+    }
+    if (!root) return null;
+
+    // -- Mini-FAT + mini stream (small streams live here). --
+    var miniStream = readChain(root.start, root.size);
+    var miniFatBytes = (numMiniFatSectors > 0 && firstMiniFatSector !== ENDOFCHAIN)
+      ? readChain(firstMiniFatSector, null) : new Uint8Array(0);
+    var miniFat = new Uint32Array(miniFatBytes.length >> 2);
+    var mfDv = new DataView(miniFatBytes.buffer, miniFatBytes.byteOffset, miniFatBytes.byteLength);
+    for (var mi = 0; mi < miniFat.length; mi++) miniFat[mi] = mfDv.getUint32(mi * 4, true);
+
+    function readMiniChain(startSid, sizeLimit) {
+      var chunks = [];
+      var sid = startSid;
+      var seen = new Set();
+      var collected = 0;
+      while (sid !== ENDOFCHAIN && sid !== FREESECT) {
+        if (seen.has(sid)) throw new Error('Cyclic mini sector chain');
+        seen.add(sid);
+        var off = sid * miniSectorSize;
+        if (off >= miniStream.length) break;
+        var endOff = Math.min(off + miniSectorSize, miniStream.length);
+        chunks.push(miniStream.subarray(off, endOff));
+        collected += endOff - off;
+        if (sizeLimit != null && collected >= sizeLimit) break;
+        sid = (sid < miniFat.length) ? miniFat[sid] : ENDOFCHAIN;
+      }
+      return concat(chunks, sizeLimit);
+    }
+
+    function getStream(entry) {
+      // The mini stream itself is always in the FAT; everything else picks a
+      // home by size relative to the cutoff.
+      return (entry.size >= miniStreamCutoff)
+        ? readChain(entry.start, entry.size)
+        : readMiniChain(entry.start, entry.size);
+    }
+
+    return { byName: byName, getStream: getStream };
+  }
+
+  // ------------------------------------------------------------------------
+  // Layer 2 — [MS-DOC] Word stream: FIB -> CLX (piece table) -> text
+  // ------------------------------------------------------------------------
+  function parseWord(wd, cfb) {
+    if (wd.length < 0x20) return null;
+    var dv = new DataView(wd.buffer, wd.byteOffset, wd.byteLength);
+
+    // FibBase
+    if (dv.getUint16(0, true) !== 0xA5EC) return null;   // wIdent
+    var nFib = dv.getUint16(2, true);
+    if (nFib < 0x00C1) return null;                       // Word 6/95 or older
+
+    var flags = dv.getUint16(10, true);
+    var fEncrypted = (flags & 0x0100) !== 0;  // bit 8
+    var fWhichTblStm = (flags & 0x0200) !== 0; // bit 9
+    var fObfuscated = (flags & 0x8000) !== 0;  // bit 15 (XOR obfuscation)
+    if (fEncrypted || fObfuscated) return null;           // we do not decrypt
+
+    // Walk the variable-length FIB to find fibRgLw (for ccpText) and the
+    // FibRgFcLcb blob (for fcClx/lcbClx). Counts are read from the file rather
+    // than hard-coded, so the same code works for the Word 97/2000/2002/2003
+    // FIB variants (which only ever extend this prefix).
+    var pos = 0x20;
+    var csw = dv.getUint16(pos, true); pos += 2;          // count of 16-bit
+    pos += csw * 2;                                        // skip fibRgW
+    var cslw = dv.getUint16(pos, true); pos += 2;          // count of 32-bit
+    var fibRgLwStart = pos;
+    pos += cslw * 4;                                        // skip fibRgLw
+    /* cbRgFcLcb */ dv.getUint16(pos, true); pos += 2;
+    var fibRgFcLcbStart = pos;
+
+    // Character counts of each text "story". They sit consecutively in the
+    // piece table after the main body, in this order (ccpMcr at index 6 is
+    // reserved and not part of the chain). [MS-DOC] FibRgLw97 + the PlcPcd
+    // aCP note (last CP = ccpText + sum of these + 1).
+    if (fibRgLwStart + 16 > wd.length) return null;
+    function rgLw(i) { var o = fibRgLwStart + i * 4; return o + 4 <= wd.length ? dv.getUint32(o, true) : 0; }
+    var ccpText = rgLw(3); if (ccpText < 0) ccpText = 0;
+    var ccpFtn = rgLw(4), ccpHdd = rgLw(5), ccpAtn = rgLw(7),
+        ccpEdn = rgLw(8), ccpTxbx = rgLw(9), ccpHdrTxbx = rgLw(10);
+
+    // fcClx / lcbClx = pair index 33 of FibRgFcLcb97.
+    var clxPair = fibRgFcLcbStart + 33 * 8;
+    if (clxPair + 8 > wd.length) return null;
+    var fcClx = dv.getUint32(clxPair, true);
+    var lcbClx = dv.getUint32(clxPair + 4, true);
+    if (lcbClx === 0) return null;                         // no piece table
+
+    // The CLX lives in the table stream chosen by fWhichTblStm.
+    var table = cfb.byName[fWhichTblStm ? '1Table' : '0Table'];
+    if (!table) table = cfb.byName[fWhichTblStm ? '0Table' : '1Table'];
+    if (!table) return null;
+    var tableBytes = cfb.getStream(table);
+    if (fcClx >= tableBytes.length) return null;
+    if (fcClx + lcbClx > tableBytes.length) lcbClx = tableBytes.length - fcClx;
+
+    var pieces = parsePieceTable(tableBytes, fcClx, lcbClx);
+    if (!pieces || pieces[pieces.length - 1].cpEnd > wd.length) return null;
+    for (var i = 0; i < pieces.length; i++) {
+      var piece = pieces[i], count = piece.cpEnd - piece.cpStart;
+      if (count < 0 || piece.offset + count * (piece.compressed ? 1 : 2) > wd.length) return null;
+    }
+
+    // Tracked-change deletions are dropped from every story.
+    var isDeleted = makeIsDeleted(parseDeletedRanges(wd, tableBytes, fibRgFcLcbStart, dv));
+
+    // The body is [0, ccpText); each subsequent story is the next CP range.
+    var cp = ccpText;
+    function story(len) { var s = extractRange(wd, pieces, cp, cp + len, isDeleted); cp += len; return s; }
+    return {
+      body: extractRange(wd, pieces, 0, ccpText, isDeleted),
+      footnotes: story(ccpFtn),
+      headers: story(ccpHdd),
+      annotations: story(ccpAtn),
+      endnotes: story(ccpEdn),
+      textboxes: story(ccpTxbx),
+      headerTextboxes: story(ccpHdrTxbx)
+    };
+  }
+
+  // Parse the CLX: zero or more Prc records, then a Pcdt holding the PlcPcd
+  // (the piece table). See [MS-DOC] structures "Clx", "Pcdt", "PlcPcd", "Pcd",
+  // "FcCompressed", and the master algorithm [MS-DOC] 2.4.1 "Retrieving Text".
+  function parsePieceTable(table, fcClx, lcbClx) {
+    var dv = new DataView(table.buffer, table.byteOffset, table.byteLength);
+    var p = fcClx;
+    var end = fcClx + lcbClx;
+    var plcOff = -1, plcLen = 0;
+
+    while (p < end) {
+      var clxt = table[p];
+      if (clxt === 0x01) {              // Prc: 1 + 2 + cbGrpprl bytes
+        if (p + 3 > end) break;
+        var cbGrpprl = dv.getInt16(p + 1, true);
+        p += 3 + cbGrpprl;
+      } else if (clxt === 0x02) {       // Pcdt: clxt + lcb(4) + PlcPcd(lcb)
+        if (p + 5 > end) break;
+        plcLen = dv.getUint32(p + 1, true);
+        plcOff = p + 5;
+        break;
+      } else {
+        break;
+      }
+    }
+    if (plcOff < 0) return null;
+    if (plcOff + plcLen > table.length) plcLen = table.length - plcOff;
+
+    // PlcPcd = (n+1) CPs (4 bytes each) followed by n PCDs (8 bytes each).
+    var n = Math.floor((plcLen - 4) / 12);
+    if (n < 1) return null;
+
+    var cps = new Array(n + 1);
+    for (var i = 0; i <= n; i++) cps[i] = dv.getUint32(plcOff + i * 4, true);
+    var pcdBase = plcOff + (n + 1) * 4;
+
+    var pieces = [];
+    for (var j = 0; j < n; j++) {
+      var fcVal = dv.getUint32(pcdBase + j * 8 + 2, true); // Pcd.fc (FcCompressed)
+      var compressed = (fcVal & 0x40000000) !== 0;          // bit 30 = fCompressed
+      var fc = fcVal & 0x3FFFFFFF;
+      pieces.push({
+        cpStart: cps[j],
+        cpEnd: cps[j + 1],
+        // compressed: 1 cp1252 byte/char at fc/2; else 2 UTF-16LE bytes/char at fc
+        offset: compressed ? (fc >>> 1) : fc,
+        compressed: compressed
+      });
+    }
+    return pieces;
+  }
+
+  // ---- tracked-change deletions ([MS-DOC] CHPX bin table) -----------------
+  // The character formatting of every run lives in CHPX FKP "pages" indexed by
+  // PlcfBteChpx. A run marked with sprmCFRMarkDel (0x0801 = 1) is tracked-change
+  // deleted text; we collect those runs' WordDocument byte ranges so extraction
+  // can drop them. FibRgFcLcb97 #12 = fcPlcfBteChpx/lcbPlcfBteChpx (table stream).
+  function parseDeletedRanges(wd, table, fibRgFcLcbStart, fibDv) {
+    try {
+      var pair = fibRgFcLcbStart + 12 * 8;
+      if (pair + 8 > wd.length) return null;
+      var fc = fibDv.getUint32(pair, true);
+      var lcb = fibDv.getUint32(pair + 4, true);
+      if (lcb < 4 || fc < 0 || fc + lcb > table.length) return null;
+      var tdv = new DataView(table.buffer, table.byteOffset, table.byteLength);
+      var n = Math.floor((lcb - 4) / 8);          // PlcfBteChpx: n+1 FCs + n PNs
+      if (n < 1) return null;
+      var pnBase = fc + (n + 1) * 4;
+      var ranges = [];
+      for (var i = 0; i < n; i++) {
+        var pn = tdv.getUint32(pnBase + i * 4, true) & 0x003FFFFF; // PnFkpChpx.pn
+        collectFkpDeletions(wd, pn * 512, ranges);
+      }
+      if (!ranges.length) return [];
+      ranges.sort(function (a, b) { return a[0] - b[0]; });
+      var merged = [ranges[0]];
+      for (var j = 1; j < ranges.length; j++) {
+        var last = merged[merged.length - 1];
+        if (ranges[j][0] <= last[1]) { if (ranges[j][1] > last[1]) last[1] = ranges[j][1]; }
+        else merged.push(ranges[j]);
+      }
+      return merged;
+    } catch (e) { return null; }
+  }
+
+  // One ChpxFkp page (512 bytes at pn*512): crun at byte 511, rgfc[crun+1],
+  // then rgb[crun] (word offsets to each Chpx; 0 = default props).
+  function collectFkpDeletions(wd, pageOff, ranges) {
+    if (pageOff < 0 || pageOff + 512 > wd.length) return;
+    var dv = new DataView(wd.buffer, wd.byteOffset, wd.byteLength);
+    var crun = wd[pageOff + 511];
+    if (!crun) return;
+    var rgbBase = pageOff + 4 * (crun + 1);
+    for (var i = 0; i < crun; i++) {
+      var word = wd[rgbBase + i];
+      if (!word) continue;                          // default formatting
+      var chpxOff = pageOff + word * 2;             // Chpx: cb, then grpprl
+      if (chpxOff < pageOff || chpxOff >= pageOff + 512) continue;
+      var cb = wd[chpxOff];
+      if (chpxOff + 1 + cb > pageOff + 512) continue;
+      if (grpprlHasDelete(wd, chpxOff + 1, cb)) {
+        var s = dv.getUint32(pageOff + i * 4, true);
+        var e = dv.getUint32(pageOff + (i + 1) * 4, true);
+        if (e > s) ranges.push([s, e]);
+      }
+    }
+  }
+
+  // Scan a grpprl for sprmCFRMarkDel (0x0800 = the deletion revision mark;
+  // 0x0801 is sprmCFRMark, an *insertion*, which we keep). Its operand is a
+  // ToggleOperand: 0x01 = on, 0x81 = invert the (off) style default = on — both
+  // mean deleted, so the property is "on" exactly when bit 0 is set.
+  function grpprlHasDelete(wd, off, len) {
+    var p = off, end = off + len;
+    while (p + 2 <= end) {
+      var sprm = wd[p] | (wd[p + 1] << 8);
+      p += 2;
+      if (sprm === 0x0800) return (wd[p] & 1) === 1;
+      p += sprmOperandLen(sprm, wd, p);
+    }
+    return false;
+  }
+
+  // Operand size from the sprm's spra field (bits 13-15). spra 6 is variable:
+  // a 1-byte length precedes the operand (table sprms with 2-byte lengths don't
+  // occur in CHPX grpprls).
+  function sprmOperandLen(sprm, buf, pos) {
+    switch ((sprm >> 13) & 7) {
+      case 0: case 1: return 1;
+      case 2: case 4: case 5: return 2;
+      case 3: return 4;
+      case 7: return 3;
+      case 6: return 1 + (buf[pos] || 0);
+      default: return 1;
+    }
+  }
+
+  // Binary-search predicate over sorted, merged deleted [start, end) ranges.
+  function makeIsDeleted(ranges) {
+    if (!ranges || !ranges.length) return null;
+    return function (fc) {
+      var lo = 0, hi = ranges.length - 1;
+      while (lo <= hi) {
+        var mid = (lo + hi) >> 1;
+        if (fc < ranges[mid][0]) hi = mid - 1;
+        else if (fc >= ranges[mid][1]) lo = mid + 1;
+        else return true;
+      }
+      return false;
+    };
+  }
+
+  // Extract the text of one CP range [lo, hi): the body uses [0, ccpText) and
+  // each trailing story (footnotes, headers, ...) its own range. Pieces are in
+  // CP order (PlcPcd aCP is sorted), so we take each piece's overlap with the
+  // range. Decodes, strips field codes/control marks, and drops any chars whose
+  // WordDocument offset is in a tracked-deletion range (isDeleted).
+  function extractRange(wd, pieces, lo, hi, isDeleted) {
+    if (hi <= lo) return '';
+    var out = [];
+    var fieldStack = []; // per open field: true while inside its instruction
+    var state = { cells: 0 }; // run of pending table cell marks (0x07)
+
+    for (var i = 0; i < pieces.length; i++) {
+      var pc = pieces[i];
+      var a = lo > pc.cpStart ? lo : pc.cpStart;
+      var b = hi < pc.cpEnd ? hi : pc.cpEnd;
+      if (a >= b) continue;
+      var start = a - pc.cpStart; // first char index within this piece
+      var count = b - a;
+
+      if (pc.compressed) {
+        var base = pc.offset + start;
+        for (var k = 0; k < count; k++) {
+          if (isDeleted && isDeleted(base + k)) continue; // tracked-change deletion
+          var byte = wd[base + k];
+          if (byte === undefined) break;
+          emit(out, fieldStack, state,
+            byte < 0x80 ? byte : (byte <= 0x9F ? FC_COMPRESSED_MAP[byte - 0x80] : byte));
+        }
+      } else {
+        var u = pc.offset + start * 2;
+        for (var m = 0; m < count; m++) {
+          if (isDeleted && isDeleted(u + m * 2)) continue; // tracked-change deletion
+          var loB = wd[u + m * 2];
+          if (loB === undefined) break;
+          emit(out, fieldStack, state, loB | ((wd[u + m * 2 + 1] || 0) << 8));
+        }
+      }
+    }
+    flushCells(out, state); // a row mark may be the very last thing in a story
+    return out.join('');
+  }
+
+  // Field markers ([MS-DOC] "Special Characters"): 0x13 begin, 0x14 separator,
+  // 0x15 end. Text in the instruction region (0x13..0x14) is the field code ->
+  // dropped; the result region (0x14..0x15) is kept. Nesting is tracked with a
+  // stack so a nested field inside an outer instruction is dropped too.
+  //
+  // Table cell marks (0x07) are buffered as a run: in the binary format every
+  // cell ends with a 0x07 and the row terminator adds one more, so a single
+  // 0x07 is a column separator (-> tab) while two or more together mark the end
+  // of a table row (-> newline). Empty cells can blur this; a fully accurate
+  // split would need paragraph properties (sprmPFTtp), but this matches Word for
+  // the common case and keeps tables readable instead of one endless line.
+  function emit(out, fieldStack, state, code) {
+    if (code === 0x13) { flushCells(out, state); fieldStack.push(true); return; }
+    if (code === 0x14) { flushCells(out, state); if (fieldStack.length) fieldStack[fieldStack.length - 1] = false; return; }
+    if (code === 0x15) { flushCells(out, state); if (fieldStack.length) fieldStack.pop(); return; }
+    for (var i = 0; i < fieldStack.length; i++) {
+      if (fieldStack[i]) return; // inside some field's instruction
+    }
+    if (code === 0x07) { state.cells++; return; } // buffer the cell-mark run
+    flushCells(out, state);
+    var ch = mapChar(code);
+    if (ch !== '') out.push(ch);
+  }
+
+  // Flush a pending run of cell marks: one -> column tab, two or more -> newline.
+  function flushCells(out, state) {
+    if (state.cells === 1) out.push('\t');
+    else if (state.cells >= 2) out.push('\n');
+    state.cells = 0;
+  }
+
+  // Map a decoded character to output text. Structural control marks become
+  // whitespace; special placeholders are dropped.
+  function mapChar(code) {
+    switch (code) {
+      // 0x07 (cell mark) is handled as a run in emit()/flushCells(), not here.
+      case 0x09: return '\t';     // tab
+      case 0x0A: return '\n';     // line feed
+      case 0x0B: return '\n';     // manual line break (Shift+Enter)
+      case 0x0C: return '\n';     // page/section break
+      case 0x0D: return '\n';     // paragraph mark
+      case 0x1E: return '-';      // non-breaking hyphen
+      case 0x1F: return '';       // optional (soft) hyphen
+      case 0xA0: return ' '; // non-breaking space
+      case 0x0001: return '';     // embedded object / picture placeholder
+      case 0x0002: return '';     // auto-numbered footnote reference
+      case 0x0003: return '';     // short horizontal line (rare)
+      case 0x0004: return '';     // reserved
+      case 0x0005: return '';     // annotation reference
+      case 0x0008: return '';     // drawn object anchor
+    }
+    if (code < 0x20) return '';   // drop any other control character
+    return String.fromCharCode(code);
+  }
+
+  // ---- helpers ------------------------------------------------------------
+  function toUint8(input) {
+    if (input == null) return null;
+    if (input instanceof Uint8Array) return input; // also covers Node Buffer
+    if (typeof ArrayBuffer !== 'undefined' && input instanceof ArrayBuffer) {
+      return new Uint8Array(input);
+    }
+    if (input.buffer && typeof input.byteLength === 'number') {
+      return new Uint8Array(input.buffer, input.byteOffset || 0, input.byteLength);
+    }
+    return null;
+  }
+
+  function concat(chunks, limit) {
+    var total = 0, i;
+    for (i = 0; i < chunks.length; i++) total += chunks[i].length;
+    if (limit != null && limit < total) total = limit;
+    var out = new Uint8Array(total);
+    var pos = 0;
+    for (i = 0; i < chunks.length && pos < total; i++) {
+      var ch = chunks[i];
+      var take = Math.min(ch.length, total - pos);
+      out.set(take === ch.length ? ch : ch.subarray(0, take), pos);
+      pos += take;
+    }
+    return out;
+  }
+
+  return docToText;
+}));

@@ -1,0 +1,110 @@
+/* Account screens use the reference's two equal panels; authentication stays in team-ui. */
+#modal-root .modal-overlay:has(.team-auth-branded) { background: #171717; backdrop-filter: none; padding: 24px; }
+#modal-root .team-auth-modal.team-auth-branded {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto 1fr;
+  align-items: start; gap: 24px 0; position: relative;
+  width: 896px; max-width: 100%; min-height: min(512px, calc(100dvh - 48px)); max-height: calc(100dvh - 48px);
+  padding: 0; overflow-x: hidden; overflow-y: auto; border-radius: 24px;
+  background: #1e1e1e; border: 1px solid #ffffff14; box-shadow: 0 24px 80px #0009;
+}
+#modal-root .team-auth-branded .auth-art {
+  grid-column: 1; grid-row: 1 / 4; align-self: stretch; position: relative;
+  display: block; min-height: 512px; overflow: hidden;
+  background: linear-gradient(160deg, #251b4d, #3b2a8f 55%, #1a1240);
+}
+#modal-root .team-auth-branded .auth-art-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#modal-root .team-auth-branded .auth-art-veil { position: absolute; inset: 0; background: linear-gradient(#0006 0%, transparent 50%, #000a 100%); pointer-events: none; }
+#modal-root .team-auth-branded .auth-art-top { position: absolute; top: 36px; left: 36px; right: 36px; }
+#modal-root .team-auth-branded .auth-art-brand { color: #fff; font-size: 20px; font-weight: 600; letter-spacing: -.4px; }
+#modal-root .team-auth-branded .auth-art-sub { margin-top: 4px; color: #ffffffbf; font-size: 14px; font-weight: 500; }
+#modal-root .team-auth-branded .auth-art-caption { position: absolute; left: 36px; right: 36px; bottom: 36px; }
+#modal-root .team-auth-branded .auth-art-caption h2 { color: #fff; font-size: 30px; font-weight: 500; line-height: 1.4; letter-spacing: -.6px; }
+#modal-root .team-auth-branded .auth-art-line { margin-top: 24px; width: 48px; height: 1px; background: #fff6; }
+#modal-root .team-auth-branded .auth-art-caption p { color: #ffffffbf; font-size: 14px; font-weight: 500; line-height: 1.8; margin-top: 20px; }
+#modal-root .team-auth-branded > .modal-header { grid-column: 2; align-self: end; margin: 0; padding: 28px 36px 0; gap: 0; }
+#modal-root .team-auth-branded > .modal-header > .folder-icon { display: none; }
+#modal-root .team-auth-branded > .modal-header h2 { color: #fafafa; font-size: 20px; font-weight: 600; line-height: 1.5; letter-spacing: -.2px; }
+#modal-root .team-auth-branded > .modal-header p { font-size: 14px; color: #a3a3a3; line-height: 1.6; margin-top: 6px; }
+#modal-root .team-auth-branded > .modal-header > .icon-button { position: absolute; right: 16px; top: 16px; margin: 0; color: #a3a3a3; }
+#modal-root .team-auth-branded > .team-auth-form { grid-column: 2; margin: 0; padding: 0 36px; min-width: 0; gap: 16px; }
+#modal-root .team-auth-branded .auth-tabs { display: flex; width: 100%; padding: 3px; border-radius: 14px; background: #222; border: 1px solid #ffffff14; }
+#modal-root .team-auth-branded .auth-tab { flex: 1; min-width: 0; height: 38px; padding: 0 10px; border-radius: 11px; color: #a3a3a3; font-size: 14px; font-weight: 500; }
+#modal-root .team-auth-branded .auth-tab:hover { color: #fafafa; background: #ffffff08; }
+#modal-root .team-auth-branded .auth-tab.active { color: #171717; background: #e5e5e5; }
+#modal-root .team-auth-branded .form-field label { color: #fafafa; font-size: 14px; font-weight: 500; }
+#modal-root .team-auth-branded .form-field input { height: 46px; padding: 0 16px; border-radius: 14px; border: 1px solid transparent; background: #262626; color: #fafafa; font-size: 14px; }
+#modal-root .team-auth-branded .form-field input:focus { border-color: #ffffff38 !important; box-shadow: 0 0 0 2px #b6a6ff1f; }
+#modal-root .team-auth-branded .form-field input::placeholder { color: #858585; }
+#modal-root .team-auth-branded .team-auth-form > .primary-button { height: 48px; margin-top: 4px; border-radius: 14px; font-size: 15px; font-weight: 600; background: #e5e5e5; color: #171717; }
+#modal-root .team-auth-branded .team-auth-form > .primary-button:hover { background: #f5f5f5; }
+#modal-root .team-auth-branded > .auth-footnote { grid-column: 2; align-self: start; margin: 0; padding: 0 36px 32px; text-align: center; font-size: 12px; line-height: 1.7; color: #858585; }
+#modal-root .team-auth-branded:has([data-team-form="register"]) { min-height: min(660px, calc(100dvh - 48px)); }
+#modal-root .team-auth-branded .team-identity-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#modal-root .team-auth-branded .team-role-option { padding: 10px; gap: 7px; border-radius: 11px; }
+#modal-root .team-auth-branded .team-role-option small { font-size: 10px; line-height: 1.6; }
+#modal-root .team-auth-branded .team-identity-note { font-size: 11px; line-height: 1.6; }
+@media (max-width: 767px) {
+  #modal-root .modal-overlay:has(.team-auth-branded) { padding: 20px; }
+  #modal-root .team-auth-modal.team-auth-branded { display: block; width: 448px; min-height: 0; max-height: calc(100dvh - 40px); padding: 52px 28px 28px; border-radius: 24px; }
+  #modal-root .team-auth-branded .auth-art { display: none; }
+  #modal-root .team-auth-branded > .modal-header { padding: 0; margin: 0 0 24px; }
+  #modal-root .team-auth-branded > .team-auth-form { padding: 0; }
+  #modal-root .team-auth-branded > .auth-footnote { padding: 0; margin-top: 24px; }
+  #modal-root .team-auth-branded:has([data-team-form="register"]) { min-height: 0; }
+}
+@media (max-width: 359px) {
+  #modal-root .modal-overlay:has(.team-auth-branded) { padding: 12px; }
+  #modal-root .team-auth-modal.team-auth-branded { max-height: calc(100dvh - 24px); padding: 48px 20px 24px; }
+  #modal-root .team-auth-branded > .modal-header h2 { font-size: 18px; }
+}
+
+body:has(.welcome-intro[open]) { overflow: hidden; }
+.welcome-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 28% 46%, #1a1423 0%, transparent 55%),
+    radial-gradient(ellipse at 74% 55%, #101a28 0%, transparent 52%),
+    #0b0b12;
+  color: #c0bec9;
+}
+.welcome-intro[open] { display: grid; place-items: center; }
+.welcome-intro::backdrop { background: transparent; }
+.welcome-intro.is-expanding .welcome-intro-lettering { visibility: hidden; }
+.welcome-intro.is-blackout { background: #000; }
+.welcome-intro.is-blackout > * { visibility: hidden; }
+.welcome-intro-expansion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.welcome-intro-lettering {
+  display: block;
+  width: min(78vw, 816px);
+  height: auto;
+  aspect-ratio: 6 / 1;
+  filter: drop-shadow(0 3px 12px #b8a2f227);
+}
+.welcome-intro-skip {
+  position: absolute;
+  inset-inline-end: max(18px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  min-width: 64px;
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.welcome-intro-skip:hover { background: #ffffff12; color: #fff; }
+.welcome-intro-skip:focus-visible { outline: 2px solid #b8a2f2; outline-offset: -2px; }
+@media (max-width: 767px) {
+  .welcome-intro-lettering { width: min(96vw, 588px); }
+}

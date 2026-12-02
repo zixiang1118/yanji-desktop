@@ -1,0 +1,58 @@
+.thesis-page-sheets { display: none; }
+
+.thesis-paper-scroll:has(> .thesis-paper[data-thesis-paginated]) { overflow-anchor: none; }
+
+.thesis-paper[data-thesis-paginated] {
+  position: relative;
+  isolation: isolate;
+  min-block-size: var(--thesis-page-stack-height, 650px);
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.thesis-paper[data-thesis-paginated] > .thesis-page-sheets {
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  display: block;
+  pointer-events: none;
+}
+
+.thesis-page-sheet {
+  position: absolute;
+  inset-inline: 0;
+  border: 1px solid var(--tw-line);
+  border-radius: 2px;
+  background: var(--tw-panel);
+  box-shadow: 0 3px 11px #0005;
+}
+
+.thesis-paper[data-thesis-paginated] .thesis-prose {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.thesis-page-break {
+  display: block;
+  flex: none;
+  min-block-size: 0;
+  block-size: 0;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+.thesis-paper[data-thesis-paginated] :is([data-thesis-bibliography], .thesis-reference-list > li) {
+  /* A break before the bibliography must only move the list once. */
+  --thesis-page-leading: 0px;
+  padding-block-start: var(--thesis-page-leading);
+}
+
+.thesis-paper[data-thesis-page-measuring] .thesis-page-break { display: none; }
+.thesis-paper[data-thesis-page-measuring] :is([data-thesis-bibliography], .thesis-reference-list > li) { padding-block-start: 0; }

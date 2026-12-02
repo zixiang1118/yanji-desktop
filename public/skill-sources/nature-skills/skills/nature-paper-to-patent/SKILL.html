@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nature 技术交底与专利草稿 · 研迹 Skill 来源</title><style>body{max-width:1000px;margin:40px auto;padding:0 24px;font:14px/1.9 system-ui,sans-serif;color:#40526d;background:#fafbfe}h1{font-size:24px}a{color:#396ab4}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #e1e8f3;padding:22px;border-radius:12px;font:12px/1.8 ui-monospace,monospace}code{overflow-wrap:anywhere}.note{padding:16px;background:#eef3fd;border-radius:10px}li{margin-bottom:9px}</style><a href="../../index.html">全部 Nature Skills 来源</a><h1>Nature 技术交底与专利草稿 · 原始指令快照</h1><p class="note">这是用户提供的本地副本，仅作为来源资料展示。研迹已对其方法做浏览器适配；下方原始内容不会直接运行或作为网页操作指令。此社区项目与 Nature 期刊无官方隶属关系。</p><p>版本：1.0.0 · SHA256：<code>b65243157addf3e4e38de4cb35136d95478c2c997bdd5600e6ae21f91f4d06f0</code></p><p><a href="./SKILL.md">下载原始 SKILL.md</a> · <a href="https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-paper-to-patent" rel="noopener noreferrer">上游项目参考</a></p><pre>---
+name: nature-paper-to-patent
+description: &quot;Turn research papers or inventor materials into evidence-grounded Chinese invention patent drafts and technical disclosures. Use for 技术交底书、专利撰写、现有技术对比 and Chinese DOCX patent packages; not general manuscript writing.&quot;
+---
+
+# Paper to Chinese Patent
+
+Use this file as the router for the patent-drafting workflow. Do not draft the
+application directly from the paper abstract or contribution list.
+
+## 1. Load the workflow
+
+Read `manifest.yaml`, then read every file under `always_load`.
+
+Detect these axes from the user&#39;s files and request:
+
+- `source_format`: selectable PDF, scanned PDF, pasted text, or mixed project;
+- `task_mode`: full draft, claim set, disclosure analysis, technical
+  disclosure, disclosure iteration, or paper-patent audit;
+- `invention_type`: algorithm/software, apparatus/system, process/material, or mixed.
+
+State the detected values in one short line. Load only the matching fragments
+declared in the manifest. Load detailed references only when their condition
+applies.
+
+## 2. Preserve source grounding
+
+Create stable source IDs before drafting:
+
+- `P001...` for paper text blocks;
+- `E001...` for equations;
+- `F001...` for source figures;
+- `C001...` for source-code or supplementary evidence.
+
+Every material feature in a formal claim must map to one or more source IDs.
+Use only `explicit`, `inherent`, `needs-confirmation`, or `unsupported` as
+support states. Exclude `unsupported` features from formal claims.
+
+Never infer inventorship, ownership, unpublished implementation details,
+publication dates, prior-art conclusions, or legal sufficiency. Use
+`[TO CONFIRM: specific question]` outside formal claims when facts are missing.
+
+## 3. Draft through stage gates
+
+For `full-draft`, `claim-set`, `disclosure-analysis`, and `paper-patent-audit`,
+complete the stages in `static/core/workflow.md` in order. Persist the
+intermediate artifacts specified there. Do not move to formal claims until the
+source map, terminology ledger, inventories, evidence ledger, and invention
+concept pass their gates.
+
+For `technical-disclosure`, follow the ordered prompt references in
+`static/fragments/task/technical-disclosure.md`. For `disclosure-iteration`,
+follow `static/fragments/task/disclosure-iteration.md` and preserve the prior
+draft instead of restarting the formal application workflow.
+
+For a full application, draft claims first, then align the specification,
+figures, embodiments, and abstract to the claim terminology and step order.
+
+## 4. Produce Chinese formal documents
+
+Agent-facing analysis may use the user&#39;s preferred language. Produce formal
+Chinese patent deliverables in Chinese when the task is a formal application
+package:
+
+- 权利要求书;
+- 说明书;
+- 说明书摘要;
+- 摘要附图;
+- figure labels and descriptions.
+
+For `technical-disclosure` and `disclosure-iteration`, produce the Chinese
+technical disclosure (`技术交底书`) as timestamped Markdown plus matching DOCX,
+with Mermaid system/process diagrams rendered through `scripts/disclosure/`.
+
+For algorithmic inventions, retain source-supported core formulas, define every
+symbol, explain each formula&#39;s technical operation, and render formulas as
+native editable Office Math in DOCX. Do not use plain LaTeX strings as the
+visible formula.
+
+Generate the main flowchart from the ordered steps of the principal method
+claim. Its final node must name the concrete domain output, such as a defect
+detection result, target pose, state estimate, or control instruction. Reuse
+the same main figure as the abstract figure and a specification figure.
+
+## 5. Validate before delivery
+
+For formal application packages, populate the structured draft described in
+`references/draft-schema.md`, then run:
+
+```bash
+python scripts/validate_patent_draft.py draft.json
+python scripts/build_patent_package.py draft.json --output-dir outputs --prefix patent
+```
+
+Resolve all validation `ERROR` findings. Review every `WARNING` against the
+source. Label the result `incomplete draft` when a required quality threshold
+in `static/core/output-contract.md` is not met.
+
+For technical disclosures, run the internal checks in
+`references/disclosure/disclosure_self_check.md`, render Mermaid/Word outputs
+with `scripts/disclosure/mermaid_render.py`, and resolve formula, parameter,
+prior-art URL, and chapter-consistency issues before delivery.
+
+The generated package is a drafting aid for inventor and patent-professional
+review, not a patentability opinion, infringement opinion, or filing guarantee.
+</pre></html>

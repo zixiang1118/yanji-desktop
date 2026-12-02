@@ -1,0 +1,102 @@
+{
+  "name": "yanji-desktop",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev --local --ip 127.0.0.1 --port 8787 --persist-to .wrangler/state",
+    "check": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "test": "node --test tests/*.test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "login": "wrangler login",
+    "db:create": "wrangler d1 create yanji-literature --update-config=false",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local --persist-to .wrangler/state",
+    "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "deploy": "node scripts/deploy.mjs",
+    "desktop": "electron .",
+    "desktop:pack": "electron-builder --win dir --x64 --publish never",
+    "desktop:dist": "electron-builder --win nsis --x64 --publish never",
+    "desktop:test-access": "node scripts/desktop-access-smoke.cjs",
+    "desktop:test-activity": "node scripts/desktop-activity-smoke.cjs"
+  },
+  "dependencies": {
+    "fast-xml-parser": "5.11.2",
+    "playwright-core": "1.64.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20260515.1",
+    "fake-indexeddb": "6.2.6",
+    "typescript": "5.9.3",
+    "wrangler": "4.92.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.1"
+  },
+  "productName": "研迹",
+  "description": "研迹 Windows 桌面科研工作台",
+  "author": "研迹",
+  "main": "desktop/main.cjs",
+  "build": {
+    "appId": "science.yanji.desktop",
+    "directories": {
+      "output": "release"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "desktop/file-parser.cjs",
+      "public/vendor/pdfjs-6.4.299/**/*",
+      "public/vendor/mammoth-1.13.0/**/*",
+      "desktop/agent-child.cjs",
+      "desktop/agent.mjs",
+      "desktop/tool-catalog.cjs",
+      "desktop/native/**/*",
+      "node_modules/playwright-core/**/*",
+      "desktop/vendor-harness/runtime.mjs",
+      "desktop/local-converter/*.py"
+    ],
+    "files": [
+      "public/**/*",
+      "desktop/*.cjs",
+      "desktop/native/**/*",
+      "desktop/agent.mjs",
+      "desktop/local-api.mjs",
+      "desktop/thesis-dataset-file.mjs",
+      "desktop/local-converter.mjs",
+      "desktop/local-converter/*.py",
+      "desktop/yanji.ico",
+      "desktop/vendor-harness/runtime.mjs",
+      "desktop/vendor-harness/THIRD-PARTY-NOTICES.txt",
+      "server/multi-literature-search.mjs",
+      "server/literature-search.mjs",
+      "server/literature-lease-wait.mjs",
+      "server/literature-providers.mjs",
+      "server/literature-fulltext.mjs",
+      "server/literature-figures.mjs",
+      "server/thesis-web-search.mjs",
+      "server/skill-discovery.mjs",
+      "server/atcc-search.mjs",
+      "server/bailian-images.mjs",
+      "server/zhipu-chat.mjs",
+      "server/document-conversion.mjs",
+      "server/team-auth.mjs",
+      "package.json",
+      "!**/*.test.*",
+      "!**/*.map"
+    ],
+    "win": {
+      "target": "nsis",
+      "executableName": "研迹",
+      "icon": "desktop/yanji.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "研迹"
+    },
+    "artifactName": "研迹-安装程序-${version}-${arch}.${ext}"
+  }
+}

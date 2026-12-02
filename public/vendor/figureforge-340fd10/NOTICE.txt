@@ -1,0 +1,8 @@
+FigureForge editable OOXML exporter
+Source: https://github.com/qwdwqfwq/topconf-paper-figure-gallery
+Pinned revision: 340fd10ce5a22162a66e7fbe4b4dac5ee3f75557
+Files: forge/editable-native.mjs, forge/editable-text-layout.mjs, forge/pptx-template.json
+License: MIT; see LICENSE. Paper images are not included in this dependency.
+Yanji changes: module-relative template fetch and retry; semantic object names and
+contiguous native grouping; alpha channels; arrowhead styles; East Asian fonts.
+The upstream bitmap reconstruction service and model/provider presets are not used.

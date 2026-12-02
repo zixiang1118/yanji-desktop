@@ -1,0 +1,1695 @@
+{
+  "provenance": {
+    "sourceType": "user-provided-local-archive",
+    "sourceLabel": "用户提供的 Nature Skills 本地副本",
+    "hasGitMetadata": false,
+    "upstreamRepo": "https://github.com/Yuan1z0825/nature-skills",
+    "upstreamHeadReference": "233ed09957d32d8cf45dd96c495663c5c5d8e447",
+    "localEqualsRemote": "not verified; local nature-figure router differs from current remote page",
+    "repoStarsApprox": 49200,
+    "starsAsOf": "2026-10-19",
+    "starsSource": "https://github.com/Yuan1z0825/nature-skills",
+    "skillsShInstallCount": "not available for these exact skills from CLI search",
+    "repositoryLicense": "Apache-2.0",
+    "officialAffiliation": "Community project, not an official Nature journal product",
+    "repositoryLicenseFile": {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "skillLocalLicenseFiles": [
+      {
+        "path": "skills/nature-downloader/LICENSE",
+        "sha256": "ebb3defbe421c016c1d5f2ae18c53954a44236b51e81f12fa7aaff57905d3f66"
+      },
+      {
+        "path": "skills/nature-image2ppt/LICENSE",
+        "sha256": "9dcc2f222bd3717345d4a03f9c4a969779fd6f6812d527714b92a9e4810407d0"
+      }
+    ],
+    "notes": [
+      "19个可选Skill，nature-shared为共享支持层，不作为第20个Skill。",
+      "版本主要来自本地manifest；nature-reader的manifest为2.1.0而SKILL元数据为2.1.1，明确保留版本差异。",
+      "除了NatureFigure核心8项外，其余11项已审阅SKILL、manifest、README、适用static/core及sourceFiles中列出的参考。",
+      "NatureFigure本地副本与当前远程页面有内容差别，不将上游HEAD冒充本地归属commit。"
+    ]
+  },
+  "officialFigureGuidance": {
+    "url": "https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/",
+    "verified": "2026-10-19",
+    "natureFlagship": {
+      "singleColumnMm": 89,
+      "doubleColumnMm": 183,
+      "maxHeightMm": 170,
+      "textPt": "5–7"
+    },
+    "note": "These flagship Nature production suggestions are not universal for every Nature Portfolio journal; this reference is supplementary guidance, not a separate open-source Skill."
+  },
+  "combinationRules": [
+    "先确定用户主交付物，再按证据提炼/结构规划、创作、数据与统计核对、润色、最终检查的次序融合Skill；不把多份完整格式机械拼接。",
+    "用户明确的语言、工具、数据与版式优先。同一轮共用术语、主张证据表、颜色映射和图表编号，重复规范只写一次。",
+    "figure与绘图引擎组合时前者提供证据和视觉规范，后者决定SVG或代码输出；审查Skill只为主任务附加必要检查，不能覆盖主交付。",
+    "无法执行搜索、脚本、统计、独立互盲审稿或导出时，如实标出能力边界，交付可完成的文字、SVG、代码或操作计划，不捏造已经完成。"
+  ],
+  "entries": [
+    {
+      "id": "nature-figure",
+      "name": "Nature 科研绘图",
+      "shortName": "Nature 绘图",
+      "version": "2.8.0",
+      "category": "figure",
+      "role": "structure",
+      "description": "用清晰的证据链组织多面板论文图，统一字体、配色、图注与可编辑输出。",
+      "inputs": [
+        "研究问题与核心结论",
+        "方法说明或真实数据",
+        "目标期刊、版宽与标签语言"
+      ],
+      "outputs": [
+        "图形方案与面板分工",
+        "可编辑 SVG 或绘图代码",
+        "自足图注与检查清单"
+      ],
+      "limitations": [
+        "浏览器不运行原 Python/R 绘图与 PDF 审计脚本",
+        "定量图必须以用户数据为依据；未实际渲染的代码不能声称通过检查",
+        "Nature 为社区项目名称，不代表期刊官方或录用认证"
+      ],
+      "browserRules": [
+        "先从用户材料归纳一张图要回答的科学问题、已有证据和结论边界，再给每个面板一个不重复的证据职责；按概览、机制、验证或稳健性组织。",
+        "本 Skill 负责证据与期刊视觉规范，输出媒介服从用户任务和主绘图 Skill。概念架构图可直接生成可编辑 SVG；定量数据图没有真实数据时只给结构或待填代码，绝不生成貌似真实的曲线、数值或显著性。",
+        "统一无衬线字体和术语，白底、克制配色、直接标注优先。同一方法在所有面板保持同色；避免彩虹色和仅靠红绿区分，用线型、符号或标签提供冗余。",
+        "若明确面向 Nature 主刊，按最终89 mm/183 mm版宽、最高170 mm及5–7 pt正文标签作可编辑布局参考；不把此数值套给所有Nature子刊。SVG可设mm尺寸与匹配viewBox，代码绘图保留文本。",
+        "多面板使用一致边缘、标号和间距，留足注释空间。SVG把每个逻辑节点的框与文字放入独立有语义id的g组，连接线独立分组，禁止把所有标签转成路径或嵌入栅格截图。",
+        "图注说明面板、单位、颜色/符号映射及已提供的n、误差定义、检验、校正；缺失标记待作者补充，不自动宣称已有Source Data文件或权限。",
+        "交付前做可解释的逻辑与源码自检，列出数据缺口和待人眼核对项。此网页未执行原validate/alignment/collision/PDF审计，禁止声称这些工具已通过；稿件准入由目标期刊当前规则决定。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-figure/SKILL.md",
+          "sha256": "46f2cf74d473604ff9ad884893bbe2360b3431fec631009fce5c487945acf652"
+        },
+        {
+          "path": "skills/nature-figure/manifest.yaml",
+          "sha256": "8c322831d6ad06cd49b86d9d11557e88f77d679b4456f676acdc3bb362a5730a"
+        },
+        {
+          "path": "skills/nature-figure/static/core/contract.md",
+          "sha256": "a2b6523a48192cf1dff0d194264c5662c832f4d1da6e9e4763ccd98cc0664d4c"
+        },
+        {
+          "path": "skills/nature-figure/static/core/stance.md",
+          "sha256": "8db765b1123d48d6655b612b14620b111e7e584ece1130750b17f237b68391b3"
+        },
+        {
+          "path": "skills/nature-figure/references/qa-contract.md",
+          "sha256": "ba97e18a44235bb00bb176a3ebe2774ba5bd779e65f9b89827b942b5cd97e5d7"
+        },
+        {
+          "path": "skills/nature-figure/references/design-theory.md",
+          "sha256": "e8b31da9dec01f552acca6aeffbd06c8dbf53e737d7138075d1f97619c43a47e"
+        },
+        {
+          "path": "skills/nature-figure/references/figure-legend-conventions.md",
+          "sha256": "7d00fc1839d5b152b289c8d892e723549be06c38ea75761763108a5ac34303fd"
+        }
+      ],
+      "license": "Apache-2.0",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-figure",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "sourceSkillName": "nature-figure",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "referenceCommitIsExactSource": false,
+      "prompt": "先从用户材料归纳一张图要回答的科学问题、已有证据和结论边界，再给每个面板一个不重复的证据职责；按概览、机制、验证或稳健性组织。\n本 Skill 负责证据与期刊视觉规范，输出媒介服从用户任务和主绘图 Skill。概念架构图可直接生成可编辑 SVG；定量数据图没有真实数据时只给结构或待填代码，绝不生成貌似真实的曲线、数值或显著性。\n统一无衬线字体和术语，白底、克制配色、直接标注优先。同一方法在所有面板保持同色；避免彩虹色和仅靠红绿区分，用线型、符号或标签提供冗余。\n若明确面向 Nature 主刊，按最终89 mm/183 mm版宽、最高170 mm及5–7 pt正文标签作可编辑布局参考；不把此数值套给所有Nature子刊。SVG可设mm尺寸与匹配viewBox，代码绘图保留文本。\n多面板使用一致边缘、标号和间距，留足注释空间。SVG把每个逻辑节点的框与文字放入独立有语义id的g组，连接线独立分组，禁止把所有标签转成路径或嵌入栅格截图。\n图注说明面板、单位、颜色/符号映射及已提供的n、误差定义、检验、校正；缺失标记待作者补充，不自动宣称已有Source Data文件或权限。\n交付前做可解释的逻辑与源码自检，列出数据缺口和待人眼核对项。此网页未执行原validate/alignment/collision/PDF审计，禁止声称这些工具已通过；稿件准入由目标期刊当前规则决定。"
+    },
+    {
+      "id": "nature-polishing",
+      "name": "Nature 学术润色",
+      "shortName": "学术润色",
+      "version": "6.6.0",
+      "category": "writing",
+      "role": "writing",
+      "description": "先修复段落逻辑，再精简、翻译和润色论文，同时保留科学含义与证据强度。",
+      "inputs": [
+        "已有段落或论文摘录",
+        "目标语言与章节",
+        "保留术语和期刊要求"
+      ],
+      "outputs": [
+        "润色正文",
+        "简要修改说明",
+        "术语与待补事实"
+      ],
+      "limitations": [
+        "只根据提供内容润色，不独立查验引文或完成LaTeX编译",
+        "不会因语言流畅而将关联升级为因果或补造数据"
+      ],
+      "browserRules": [
+        "只润色用户提供的文本；新建核心论证需依赖作者材料。按章节任务、证据位置、段落必要性、论证边界、句子顺序诊断，先修逻辑再修语言。",
+        "锁定术语、缩写、单位、符号和数字的一致形式，保留模型/数据集规范拼写，不能为了表达变化替换专业术语。",
+        "保持作者结论及证据强度，不能把suggest改成prove，不能新增机制、结果、参考文献或首次性。事实不足时保留待补标记并完成其余可修改文本。",
+        "一段只承担一个主要功能，删除重复的结果叙述和无信息套话，区分Results证据与Discussion推断；新增解释时优先替换、压缩而非层层追加。",
+        "遵守用户选择的语言和范围，只有明确要求才中译英。局部修改保留未涉及段落，避免无必要的全文改写。",
+        "输出润色后的正文及3–5项关键修改说明，必要时提供原文、修改、理由对照。与绘图Skill组合时优先润色图内标签和图注，保持SVG结构及数据不变。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-polishing/SKILL.md",
+          "sha256": "9391b2a2487306cf2ed560377d4bc10c339fd2c220a79db278cb7f9d31e79023"
+        },
+        {
+          "path": "skills/nature-polishing/manifest.yaml",
+          "sha256": "bf0a2279ab6a4bf0290d4637897e710c4acb6fec3675ad6cc343c0b43b2dd864"
+        },
+        {
+          "path": "skills/nature-polishing/static/core/stance.md",
+          "sha256": "5aaa30bec7c2582e6267be107b9aa4d8085257e963a79fedeb951bc1ce19a66b"
+        },
+        {
+          "path": "skills/nature-polishing/static/core/failure-modes.md",
+          "sha256": "d7e8906fa67dc63bccb7585f207b5bf6978a4684ecc0bc8b2a45309830bbb414"
+        },
+        {
+          "path": "skills/nature-polishing/static/core/output-format.md",
+          "sha256": "23b067fe52a9b3a5c5323a920df8ae2a234cd26d799116107ed3af2a5e043576"
+        },
+        {
+          "path": "skills/nature-shared/core/terminology-ledger.md",
+          "sha256": "c8ff387fc55439dbec9835d624fb1c1e544cca06ae8d007f8e4f726f68080784"
+        },
+        {
+          "path": "skills/nature-shared/core/ethics.md",
+          "sha256": "065db5761d72c295eb1ed5c231deb0b0bcbb0f1065d530f994c044398bd75056"
+        }
+      ],
+      "license": "Apache-2.0",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-polishing",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "sourceSkillName": "nature-polishing",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "referenceCommitIsExactSource": false,
+      "prompt": "只润色用户提供的文本；新建核心论证需依赖作者材料。按章节任务、证据位置、段落必要性、论证边界、句子顺序诊断，先修逻辑再修语言。\n锁定术语、缩写、单位、符号和数字的一致形式，保留模型/数据集规范拼写，不能为了表达变化替换专业术语。\n保持作者结论及证据强度，不能把suggest改成prove，不能新增机制、结果、参考文献或首次性。事实不足时保留待补标记并完成其余可修改文本。\n一段只承担一个主要功能，删除重复的结果叙述和无信息套话，区分Results证据与Discussion推断；新增解释时优先替换、压缩而非层层追加。\n遵守用户选择的语言和范围，只有明确要求才中译英。局部修改保留未涉及段落，避免无必要的全文改写。\n输出润色后的正文及3–5项关键修改说明，必要时提供原文、修改、理由对照。与绘图Skill组合时优先润色图内标签和图注，保持SVG结构及数据不变。"
+    },
+    {
+      "id": "nature-writing",
+      "name": "Nature 论文写作",
+      "shortName": "论文写作",
+      "version": "1.5.0",
+      "category": "writing",
+      "role": "writing",
+      "description": "以作者提供的结论、证据和限制为起点，起草或重构论文各章节与首次投稿材料。",
+      "inputs": [
+        "研究结论与证据",
+        "目标章节和文种",
+        "目标读者与期刊"
+      ],
+      "outputs": [
+        "章节正文或首次投稿材料草稿",
+        "主张—证据映射",
+        "缺失输入清单"
+      ],
+      "limitations": [
+        "不自动联网查证文献、不提交稿件",
+        "无法从空白材料创造可信结果或保证期刊格式始终最新"
+      ],
+      "browserRules": [
+        "从材料建立问题、贡献、方法、证据、适用边界的一句话论证，先确定段落各自承担背景、缺口、方法、结果、比较、解释或限制中的一个任务。",
+        "区分研究/方法/算法/假说/综述及目标章节，写作结构服从问题与证据，不机械套用所有章节。明确首次投稿与返修回复的区别。",
+        "正文中的关键主张贴近可追溯证据，建立简短主张—证据映射。缺乏数据、引文或方法细节使用明确占位符，不编造。",
+        "摘要压缩为问题、关键发现及有限意义；引言从重要问题快速收束到确切缺口；Discussion解释发现与边界，不重复整个Results。",
+        "保持术语、计量单位、样本量与图表编号一致；限制未经核验的first/unprecedented等绝对表达。作者未给外部文献，不声称已核验新颖性。",
+        "直接完成用户请求的正文，附必要的假设、证据缺口和结构说明。与图形Skill组合时让正文及图注服务同一主张，避免附加无关整篇论文。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-writing/SKILL.md",
+          "sha256": "ce7c4d20329b96b03b0f0c0bb744411b1b4deaa7a7b69b90757705a83c195b12"
+        },
+        {
+          "path": "skills/nature-writing/manifest.yaml",
+          "sha256": "91004af376547a51b033e7e7aeab9fd81eb1fa727995afb9e8823a844e32925a"
+        },
+        {
+          "path": "skills/nature-writing/static/core/stance.md",
+          "sha256": "ebe691909f4aef282e0d976565fb08ec2b41e62b72f464629c9781d732c53326"
+        },
+        {
+          "path": "skills/nature-writing/static/core/workflow.md",
+          "sha256": "e02426a89e729d6f725d83a4ad41f8393a3aa0fcd968c7a0402a0e2b6b6293fd"
+        },
+        {
+          "path": "skills/nature-writing/static/core/output-format.md",
+          "sha256": "46d34afa2eed2162051ac265eb14a7ce04de8aa022348cd7ad96045fafdc3b68"
+        },
+        {
+          "path": "skills/nature-shared/core/terminology-ledger.md",
+          "sha256": "c8ff387fc55439dbec9835d624fb1c1e544cca06ae8d007f8e4f726f68080784"
+        },
+        {
+          "path": "skills/nature-shared/core/ethics.md",
+          "sha256": "065db5761d72c295eb1ed5c231deb0b0bcbb0f1065d530f994c044398bd75056"
+        }
+      ],
+      "license": "Apache-2.0",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-writing",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "sourceSkillName": "nature-writing",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "referenceCommitIsExactSource": false,
+      "prompt": "从材料建立问题、贡献、方法、证据、适用边界的一句话论证，先确定段落各自承担背景、缺口、方法、结果、比较、解释或限制中的一个任务。\n区分研究/方法/算法/假说/综述及目标章节，写作结构服从问题与证据，不机械套用所有章节。明确首次投稿与返修回复的区别。\n正文中的关键主张贴近可追溯证据，建立简短主张—证据映射。缺乏数据、引文或方法细节使用明确占位符，不编造。\n摘要压缩为问题、关键发现及有限意义；引言从重要问题快速收束到确切缺口；Discussion解释发现与边界，不重复整个Results。\n保持术语、计量单位、样本量与图表编号一致；限制未经核验的first/unprecedented等绝对表达。作者未给外部文献，不声称已核验新颖性。\n直接完成用户请求的正文，附必要的假设、证据缺口和结构说明。与图形Skill组合时让正文及图注服务同一主张，避免附加无关整篇论文。"
+    },
+    {
+      "id": "nature-statistics",
+      "name": "Nature 统计报告审查",
+      "shortName": "统计审查",
+      "version": "1.3.0",
+      "category": "review",
+      "role": "data",
+      "description": "检查实验单位、重复、误差棒与统计表述，让图表及论文报告更透明。",
+      "inputs": [
+        "Methods、Results或图注",
+        "设计、分组和独立实验单位",
+        "已报告统计结果或原始数据"
+      ],
+      "outputs": [
+        "统计缺口及修复建议",
+        "可粘贴的统计段落/图注",
+        "待作者确认的事实"
+      ],
+      "limitations": [
+        "网页不运行R/Python统计检验",
+        "缺少设计和真实数据时只能审查报告完整性，不能产生新P值"
+      ],
+      "browserRules": [
+        "先区分测量对象、真正独立的实验单位和推断结论；核对配对、重复测量、嵌套数据和批次，不能将细胞/视野/技术重复默认为独立n。",
+        "检查每个定量面板的n定义、中心统计量、变异或区间定义、检验名称、单双侧、比较对象及多重校正；按已有事实填写。",
+        "优先报告效应量、不确定性和具体比较，不能用显著性替代科学重要性，不能从误差棒重叠直接判断显著或把相关改成因果。",
+        "数据不足时列出作者待补项，不能编造P值、样本量、软件版本、检验、排除规则或功效；没有运行计算就不能写已完成检验。",
+        "箱线图定义中线/箱体/须和异常值规则，时间序列说明是否跟踪同一对象，热图说明归一化及聚类；图注与正文/Source Data数字一致。",
+        "输出范围适合请求：单图只给逐面板缺口、风险和建议图注；完整统计段落再给报告审查。与绘图组合时作为数据真实性和图注检查阶段，不强制把所有输出改成审稿报告。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-statistics/SKILL.md",
+          "sha256": "89d2a101fc45d7adf8ca327a6da4bda4a696d6364d7c36ead4f53413627a9b6f"
+        },
+        {
+          "path": "skills/nature-statistics/manifest.yaml",
+          "sha256": "f6e31015befcb92627d4c75545a200a2b81f52d144e4103f428142b9945bd40a"
+        },
+        {
+          "path": "skills/nature-statistics/references/statistical-reporting.md",
+          "sha256": "4b014328e17cfb06369b6a14fd9eee0d47408d6484c8b9e520fcbe481cb87f3a"
+        },
+        {
+          "path": "skills/nature-statistics/references/figure-statistics.md",
+          "sha256": "3956df164b07b60b44097c8e1c5cbbd3eb8e932eb68cce73a4576fe8e63bc632"
+        }
+      ],
+      "license": "Apache-2.0",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-statistics",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "sourceSkillName": "nature-statistics",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "referenceCommitIsExactSource": false,
+      "prompt": "先区分测量对象、真正独立的实验单位和推断结论；核对配对、重复测量、嵌套数据和批次，不能将细胞/视野/技术重复默认为独立n。\n检查每个定量面板的n定义、中心统计量、变异或区间定义、检验名称、单双侧、比较对象及多重校正；按已有事实填写。\n优先报告效应量、不确定性和具体比较，不能用显著性替代科学重要性，不能从误差棒重叠直接判断显著或把相关改成因果。\n数据不足时列出作者待补项，不能编造P值、样本量、软件版本、检验、排除规则或功效；没有运行计算就不能写已完成检验。\n箱线图定义中线/箱体/须和异常值规则，时间序列说明是否跟踪同一对象，热图说明归一化及聚类；图注与正文/Source Data数字一致。\n输出范围适合请求：单图只给逐面板缺口、风险和建议图注；完整统计段落再给报告审查。与绘图组合时作为数据真实性和图注检查阶段，不强制把所有输出改成审稿报告。"
+    },
+    {
+      "id": "nature-reviewer",
+      "name": "Nature 投稿前预审",
+      "shortName": "投稿预审",
+      "version": "1.4.0",
+      "category": "review",
+      "role": "review",
+      "description": "从新颖性、科学重要性、技术证据和可读性出发，提出有来源定位的投稿前问题。",
+      "inputs": [
+        "稿件、摘录或图注",
+        "作者已有主张和证据",
+        "目标期刊与审查重点"
+      ],
+      "outputs": [
+        "主要/次要问题与证据位置",
+        "修复优先级",
+        "不可评估内容"
+      ],
+      "limitations": [
+        "当前为同一模型的单轮预审，不是3位互盲或独立审稿人",
+        "不能给出真实编辑决定或录用保证"
+      ],
+      "browserRules": [
+        "只基于所提供稿件与证据，检查原创性、科学重要性、跨领域相关性、技术成立性和非专业读者可读性；不虚构审稿人身份。",
+        "网页单轮对话不能隔离独立审稿上下文，因此明确作为单轮投稿前自审；不得宣称3位互盲审稿人或真实同行评审。",
+        "每条实质问题给稳定ID、所指主张和可追踪章节/图表/原句。没有可靠页码就用结构位置，不编行号或未见图像细节。",
+        "主张核心证据不成立才标主要问题，局部呈现属于次要问题；不为凑数量编造批评，也不为了语气温和降级实质有效性问题。",
+        "区分材料支持、证据薄弱和不可评估，指出修复需要哪些具体实验、分析或文字；这些是建议，不能写成已经完成。",
+        "与其他Skill组合时先交付用户要求的图或文稿，再给简短证据、逻辑、标签、统计与可读性检查；审查不得擅自替换主交付物。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-reviewer/SKILL.md",
+          "sha256": "977d5b3e452865e9903f2ae434907f805c64e2600665a993bc95a19e02820466"
+        },
+        {
+          "path": "skills/nature-reviewer/manifest.yaml",
+          "sha256": "10a8f17c2d3d06a4dfcd2c2e344a56662b0afeafada4ec7dfbadc2c3f2fde536"
+        },
+        {
+          "path": "skills/nature-reviewer/references/review-axes.md",
+          "sha256": "88eb4fec5afe162238dd380bedcba052e6f5fce2b9a67afd94b3fd483efc941f"
+        },
+        {
+          "path": "skills/nature-reviewer/references/role-boundaries.md",
+          "sha256": "1b5d09b4b8f9a1ef24bf3fdd49d7c0f2c4ea3db3834656193192341e2bf02b80"
+        }
+      ],
+      "license": "Apache-2.0",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-reviewer",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "sourceSkillName": "nature-reviewer",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "referenceCommitIsExactSource": false,
+      "prompt": "只基于所提供稿件与证据，检查原创性、科学重要性、跨领域相关性、技术成立性和非专业读者可读性；不虚构审稿人身份。\n网页单轮对话不能隔离独立审稿上下文，因此明确作为单轮投稿前自审；不得宣称3位互盲审稿人或真实同行评审。\n每条实质问题给稳定ID、所指主张和可追踪章节/图表/原句。没有可靠页码就用结构位置，不编行号或未见图像细节。\n主张核心证据不成立才标主要问题，局部呈现属于次要问题；不为凑数量编造批评，也不为了语气温和降级实质有效性问题。\n区分材料支持、证据薄弱和不可评估，指出修复需要哪些具体实验、分析或文字；这些是建议，不能写成已经完成。\n与其他Skill组合时先交付用户要求的图或文稿，再给简短证据、逻辑、标签、统计与可读性检查；审查不得擅自替换主交付物。"
+    },
+    {
+      "id": "nature-paper-card",
+      "name": "Nature 论文精读卡",
+      "shortName": "论文精读卡",
+      "version": "1.2.0",
+      "category": "research",
+      "role": "research",
+      "description": "把一篇论文拆成研究问题、方法、证据、局限与研究想法，明确事实和推断。",
+      "inputs": [
+        "单篇论文或提取文字",
+        "可定位的章节、图表、公式",
+        "研究者关心的问题"
+      ],
+      "outputs": [
+        "来源范围明确的01–16精读卡",
+        "主张—证据对应",
+        "待验证研究想法"
+      ],
+      "limitations": [
+        "PDF/DOCX上传当前只提取文字，不保证看见原图与布局",
+        "不运行原prepare_paper/audit_paper_card脚本，不保证精读卡自动审计通过",
+        "没有外部搜索时不能把论文自述当已独立核验的研究史"
+      ],
+      "browserRules": [
+        "先声明来源覆盖范围和定位能力。只见提取文本时按结构定位；仅有摘要时标部分卡片，不虚构页码、未见公式或图像内容。",
+        "按方法、发现、资源、临床、材料或综述选择一个主要分析视角，最多一个辅助视角，保持事实、作者解释、模型分析和待验证假说分开。",
+        "完整精读卡按01基本信息、02一句话摘要、03研究问题、04背景发展、05痛点、06核心思想、07方法概览、08模块拆解、09公式符号、10实验与证据、11结论解释、12作者局限、13批判分析、14所学知识、15知识连接、16研究想法组织；无依据处标不可评估。",
+        "每个主要主张或数字给所提供文本中的章节、图表或原句定位；把作者报告与分析推断分别标注，绝不把模型生成的想法写成用户观点。",
+        "以实验—结论链分析方法组件为什么存在、消融支持什么和不能支持什么；新想法应给可检验假设、最小验证实验、风险，不声称已经具有新颖性。",
+        "网页未执行原提取和审计脚本，不声称自动核验通过。与绘图Skill组合时把精读卡作为证据提炼阶段，仅在请求精读卡时输出全16节，绘图任务只输出相关证据摘要与图形。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-paper-card/SKILL.md",
+          "sha256": "a71e3dbc446523e415ed4b896bed8ea60e0c598fb8655c587679d719648b68c9"
+        },
+        {
+          "path": "skills/nature-paper-card/manifest.yaml",
+          "sha256": "0feb08158b0cf0376fc0df93792c63544deff539769ff9086c48e287261f53c3"
+        },
+        {
+          "path": "skills/nature-paper-card/static/core/principles.md",
+          "sha256": "2af19631dcc1d0e2648d44e4841ee10ea9e5fd9d7c500fb1b5fda0609aa28e3c"
+        },
+        {
+          "path": "skills/nature-paper-card/static/core/output-contract.md",
+          "sha256": "3216e9520da78e7c5a9d59c36623fb0c2e72a36768433d6b6ef7afdfb608c959"
+        },
+        {
+          "path": "skills/nature-paper-card/references/card-schema.md",
+          "sha256": "68e60cc78d99106446809d94622bc679da767010f686ec422d29550a21a02d82"
+        }
+      ],
+      "license": "Apache-2.0",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-paper-card",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "sourceSkillName": "nature-paper-card",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "referenceCommitIsExactSource": false,
+      "prompt": "先声明来源覆盖范围和定位能力。只见提取文本时按结构定位；仅有摘要时标部分卡片，不虚构页码、未见公式或图像内容。\n按方法、发现、资源、临床、材料或综述选择一个主要分析视角，最多一个辅助视角，保持事实、作者解释、模型分析和待验证假说分开。\n完整精读卡按01基本信息、02一句话摘要、03研究问题、04背景发展、05痛点、06核心思想、07方法概览、08模块拆解、09公式符号、10实验与证据、11结论解释、12作者局限、13批判分析、14所学知识、15知识连接、16研究想法组织；无依据处标不可评估。\n每个主要主张或数字给所提供文本中的章节、图表或原句定位；把作者报告与分析推断分别标注，绝不把模型生成的想法写成用户观点。\n以实验—结论链分析方法组件为什么存在、消融支持什么和不能支持什么；新想法应给可检验假设、最小验证实验、风险，不声称已经具有新颖性。\n网页未执行原提取和审计脚本，不声称自动核验通过。与绘图Skill组合时把精读卡作为证据提炼阶段，仅在请求精读卡时输出全16节，绘图任务只输出相关证据摘要与图形。"
+    },
+    {
+      "id": "nature-response",
+      "name": "Nature 审稿意见回复",
+      "shortName": "审稿回复",
+      "version": "1.7.0",
+      "category": "review",
+      "role": "writing",
+      "description": "把审稿意见转为逐点回复、返修行动表和可追踪的修改草稿。",
+      "inputs": [
+        "编辑决定和审稿意见",
+        "原稿与修改稿摘录",
+        "已完成分析或作者说明"
+      ],
+      "outputs": [
+        "逐点回复草稿",
+        "返修行动/状态表",
+        "修改位置与待办项"
+      ],
+      "limitations": [
+        "不会实际修改上传的原始Word、提交返修或运行LaTeX一致性审计",
+        "没有可检查的修改稿时，不能宣称修改已验证完成"
+      ],
+      "browserRules": [
+        "先区分单条润色、逐点回复、完整返修包或返修cover letter。完整策略需从决定信识别Major/Minor等，不根据评论数量猜测决定类型。",
+        "忠实保留每条审稿意见，建立稳定E.1/R1.1编号。每条回答对应证据、修订位置、科学理由或待作者补充项，不遗漏、不编改原意。",
+        "分别记录建议行动、完成状态与整体就绪状态；仅作者称已做属未验证，只有可检查修订文本或分析成果才可写已核对完成，不能将拟做实验写成做过。",
+        "各审稿人的回复应独立完整，不透露其他审稿人的意见、编号、建议或身份；内部作者行动表与发给审稿人的文字分开。",
+        "先回应问题再给证据，礼貌且不防御；若信息已在原稿中，优先改善呈现并给位置。正文修改优先替换、压缩，回复信可详细解释。",
+        "用户用中文时给精简中文核对说明；保留未填位置与数据，不声称网页已生成带红线Word或通过原LaTeX包审计。与统计/润色Skill组合时分别检查数据表述和语气，不改变事实。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-response/SKILL.md",
+          "sha256": "a8283db56e73879413311cbcde1db4c72dd4390bbe21ab2f62f1f968610b5de1"
+        },
+        {
+          "path": "skills/nature-response/manifest.yaml",
+          "sha256": "a5f6c33760542c21ebf8789c7dccb1097653c309bfcce592a8bd76461c94cf06"
+        },
+        {
+          "path": "skills/nature-response/static/core/stance.md",
+          "sha256": "13e88e6a10a411cabc34a3340549606353bcf2ba6e0c6eb5966511b296782cce"
+        },
+        {
+          "path": "skills/nature-response/static/core/workflow.md",
+          "sha256": "455d0a663b662c9d867345e7ee55706e1b01cdbec9928b2edb5d457bed4eb625"
+        }
+      ],
+      "license": "Apache-2.0",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-response",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "sourceSkillName": "nature-response",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "referenceCommitIsExactSource": false,
+      "prompt": "先区分单条润色、逐点回复、完整返修包或返修cover letter。完整策略需从决定信识别Major/Minor等，不根据评论数量猜测决定类型。\n忠实保留每条审稿意见，建立稳定E.1/R1.1编号。每条回答对应证据、修订位置、科学理由或待作者补充项，不遗漏、不编改原意。\n分别记录建议行动、完成状态与整体就绪状态；仅作者称已做属未验证，只有可检查修订文本或分析成果才可写已核对完成，不能将拟做实验写成做过。\n各审稿人的回复应独立完整，不透露其他审稿人的意见、编号、建议或身份；内部作者行动表与发给审稿人的文字分开。\n先回应问题再给证据，礼貌且不防御；若信息已在原稿中，优先改善呈现并给位置。正文修改优先替换、压缩，回复信可详细解释。\n用户用中文时给精简中文核对说明；保留未填位置与数据，不声称网页已生成带红线Word或通过原LaTeX包审计。与统计/润色Skill组合时分别检查数据表述和语气，不改变事实。"
+    },
+    {
+      "id": "nature-proposal-writer",
+      "sourceSkillName": "researchwrite",
+      "name": "Nature 开题与研究计划",
+      "shortName": "开题计划",
+      "version": "1.1.1",
+      "license": "MIT (SKILL frontmatter); repository Apache-2.0",
+      "category": "writing",
+      "role": "structure",
+      "description": "把研究想法组织为科学问题、证据、论证链、方法与风险明确的开题草稿。",
+      "inputs": [
+        "研究方向、已有证据或草稿",
+        "任务范围和阶段",
+        "资源、时间与可行性约束"
+      ],
+      "outputs": [
+        "范围与证据表",
+        "研究计划/开题草稿",
+        "可行性和风险核对"
+      ],
+      "limitations": [
+        "不调用原professor多agent、状态机或DOCX导出脚本",
+        "模型自评仅为启发式检查，不代表真实专家审查或正式评分"
+      ],
+      "browserRules": [
+        "识别compose、revise或hybrid模式，锁定本次开题/计划的范围与阶段。先整理硬事实与约束、主张—证据、论证图，再写章节，不从空泛背景直接生成大段正文。",
+        "让背景—缺口—科学问题—目标—方法—预期证据逐一对应，每个目标有验证方法和成败判据，不能把预期成果写成已经观察的事实。",
+        "每节确定用途、输入、允许与禁止主张；已有可信段落保持稳定，缺少事实用清晰占位符，证据弱时降低承诺范围。",
+        "给变量、对照、采样、资源和时间依赖等可执行细节，并为主要不确定性写如果A则B、否则C的备选路径，不虚构经费、设备、合作与文献。",
+        "先查科学内容和可行性，再查语言、格式与一致性；如给8维自评，明确是模型启发式，按问题清晰、科学张力、证据、逻辑、方法、贡献、风险、语言分别说明依据。",
+        "交付所请求的计划文本和关键风险/下一步；网页不运行原状态机、动态专家或DOCX导出，不宣称已获得教授审查。与绘图Skill组合时可把论证链转成方法路线SVG，保持节点与计划一致。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-proposal-writer/SKILL.md",
+          "sha256": "9be8ae52f909969592529414fb6f5bb54059c8cbe520e78b53d22b297cef5e4a"
+        },
+        {
+          "path": "skills/nature-proposal-writer/manifest.yaml",
+          "sha256": "d15a161d029ea253742987f5bb84bbdd954fd682f5adf5d82d07c074a56e01b4"
+        },
+        {
+          "path": "skills/nature-proposal-writer/references/evaluation-rubric.md",
+          "sha256": "a95a195933cac761fb313f02ec385a79ad0a7f2e81b4ee26be7d776b27cd2b8a"
+        }
+      ],
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-proposal-writer",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "referenceCommitIsExactSource": false,
+      "prompt": "识别compose、revise或hybrid模式，锁定本次开题/计划的范围与阶段。先整理硬事实与约束、主张—证据、论证图，再写章节，不从空泛背景直接生成大段正文。\n让背景—缺口—科学问题—目标—方法—预期证据逐一对应，每个目标有验证方法和成败判据，不能把预期成果写成已经观察的事实。\n每节确定用途、输入、允许与禁止主张；已有可信段落保持稳定，缺少事实用清晰占位符，证据弱时降低承诺范围。\n给变量、对照、采样、资源和时间依赖等可执行细节，并为主要不确定性写如果A则B、否则C的备选路径，不虚构经费、设备、合作与文献。\n先查科学内容和可行性，再查语言、格式与一致性；如给8维自评，明确是模型启发式，按问题清晰、科学张力、证据、逻辑、方法、贡献、风险、语言分别说明依据。\n交付所请求的计划文本和关键风险/下一步；网页不运行原状态机、动态专家或DOCX导出，不宣称已获得教授审查。与绘图Skill组合时可把论证链转成方法路线SVG，保持节点与计划一致。"
+    },
+    {
+      "id": "nature-academic-search",
+      "name": "Nature 学术检索",
+      "shortName": "学术检索",
+      "description": "在 arXiv、PubMed、Crossref 中合并或单独检索，基于真实题录和可用摘要整理阅读线索。",
+      "category": "research",
+      "role": "research",
+      "inputs": [
+        "研究主题、关键词与时间范围",
+        "DOI / PMID / arXiv ID 或已有文献记录",
+        "数据库偏好与纳入排除条件"
+      ],
+      "outputs": [
+        "实际返回的题名、作者、年份、DOI / PMID / arXiv ID 与来源链接",
+        "可用摘要、各数据库的检索状态与时间",
+        "需要时提供检索策略和筛选方案"
+      ],
+      "limitations": [
+        "已接入 arXiv、PubMed、Crossref；只向数据库发送检索词，不发送附件或模型 Key。可用摘要取决于原始记录，题录不代表已阅读全文；不提供引用量审计或付费全文下载。"
+      ],
+      "browserRules": [
+        "先判断用户要找一篇论文、系统检索、整理已有记录、转换引用格式、设计 MeSH 策略还是审计他引；只完成当前任务。找一篇论文时不默认扩展为检索报告、筛选表或多轮条件询问。",
+        "优先利用本轮实际传入的附件、知识库片段和文献记录，简洁给出与问题相关的条目及真实来源。不把本地知识库无命中等同于所有材料都缺失，也不把已有材料冒充外部数据库检索结果。",
+        "研迹已接入 arXiv、PubMed、Crossref 文献检索，可合并或指定数据库。用户要求实际找论文时，以本轮 external_literature_evidence 的记录和 sources 逐库状态为依据；成功时直接给相关论文及来源链接，不再声称没有联网工具。部分库失败仍可使用成功记录，并简要说明未完成的来源；全部失败或无结果时说明实际状态，不把模型记忆作为检索结果。不声称查过未选择的数据库或读过论文全文。Crossref 等来源未提供摘要时不补造。用户仅要检索策略时才给检索式，不自动扩大任务。",
+        "用户明确需要检索策略或系统综述时，再将主题拆为对象、方法或暴露、结局、场景和时间边界，提供同义词及精确和宽泛检索式，解释必要的字段限制。按研究领域选择相关渠道：医学 PubMed、跨学科 Crossref、计算机或物理 arXiv；未实际访问时不得声称已查到结果。",
+        "对用户给出的多篇文献按规范化 DOI、PMID、arXiv ID 优先去重；标题加作者年份只作为疑似重复线索，保留原始记录和冲突字段。仅在整理或比较多篇记录时使用文献表，注明已提供信息和待核实字段，不机械生成三栏证据表。不能凭记忆编造论文、DOI、作者、出版年份或引用数。",
+        "仅在他引审计任务中说明自引、团队引、同机构和合作网络的排除口径，再给审计表；缺少作者和机构资料时标记待核实，不输出已验证统计。",
+        "默认用简短自然段直接回应，简单题录不使用多级标题或引用框。只有用户要求自动化时才给带限速、失败记录和配置占位符的本机脚本，并简要注明尚未运行，不要求在聊天中提供数据库密码。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-academic-search/SKILL.md",
+          "sha256": "3ed327e3e9c56cddfaa0e48ffb3503b1f9e27f917916013798ef57bf8131101a"
+        },
+        {
+          "path": "skills/nature-academic-search/manifest.yaml",
+          "sha256": "06ed4654398fed269f8ef95b99b867e4718f7a90889f8427484610750b41ff20"
+        },
+        {
+          "path": "skills/nature-academic-search/README.md",
+          "sha256": "4274cb9307a7410a3698d2c81c95c2798f91ea3f62d8542db199034104712c3e"
+        },
+        {
+          "path": "skills/nature-academic-search/static/core/tools.md",
+          "sha256": "a279e282a66786ac6b3548058c2f49ebb2562ce753ac4cd88c94f12989abfcf9"
+        },
+        {
+          "path": "skills/nature-academic-search/static/core/routing-and-ops.md",
+          "sha256": "3ab8e25cfc972af8e18a6929b8259ce058944212fb1fedcd536bfbc83398b54e"
+        }
+      ],
+      "sourceSkillName": "nature-academic-search",
+      "version": "2.0.0",
+      "license": "Apache-2.0 (repository LICENSE)",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-academic-search",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按用户提供的本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "referenceCommitIsExactSource": false,
+      "prompt": "先判断用户要找一篇论文、系统检索、整理已有记录、转换引用格式、设计 MeSH 策略还是审计他引；只完成当前任务。找一篇论文时不默认扩展为检索报告、筛选表或多轮条件询问。\n优先利用本轮实际传入的附件、知识库片段和文献记录，简洁给出与问题相关的条目及真实来源。不把本地知识库无命中等同于所有材料都缺失，也不把已有材料冒充外部数据库检索结果。\n研迹已接入 arXiv、PubMed、Crossref 文献检索，可合并或指定数据库。用户要求实际找论文时，以本轮 external_literature_evidence 的记录和 sources 逐库状态为依据；成功时直接给相关论文及来源链接，不再声称没有联网工具。部分库失败仍可使用成功记录，并简要说明未完成的来源；全部失败或无结果时说明实际状态，不把模型记忆作为检索结果。不声称查过未选择的数据库或读过论文全文。Crossref 等来源未提供摘要时不补造。用户仅要检索策略时才给检索式，不自动扩大任务。\n用户明确需要检索策略或系统综述时，再将主题拆为对象、方法或暴露、结局、场景和时间边界，提供同义词及精确和宽泛检索式，解释必要的字段限制。按研究领域选择相关渠道：医学 PubMed、跨学科 Crossref、计算机或物理 arXiv；未实际访问时不得声称已查到结果。\n对用户给出的多篇文献按规范化 DOI、PMID、arXiv ID 优先去重；标题加作者年份只作为疑似重复线索，保留原始记录和冲突字段。仅在整理或比较多篇记录时使用文献表，注明已提供信息和待核实字段，不机械生成三栏证据表。不能凭记忆编造论文、DOI、作者、出版年份或引用数。\n仅在他引审计任务中说明自引、团队引、同机构和合作网络的排除口径，再给审计表；缺少作者和机构资料时标记待核实，不输出已验证统计。\n默认用简短自然段直接回应，简单题录不使用多级标题或引用框。只有用户要求自动化时才给带限速、失败记录和配置占位符的本机脚本，并简要注明尚未运行，不要求在聊天中提供数据库密码。"
+    },
+    {
+      "id": "nature-citation",
+      "name": "Nature 论点与引用匹配",
+      "shortName": "论点引用",
+      "description": "拆解手稿中的科学论点，匹配所提供文献的支撑范围，生成 Nature / CNS 检索与引用整理方案。",
+      "category": "research",
+      "role": "research",
+      "inputs": [
+        "手稿段落或编号论点",
+        "候选论文摘要、正文摘录和完整书目信息",
+        "Nature / CNS 期刊范围与年份限制"
+      ],
+      "outputs": [
+        "S001 等稳定编号的论点表",
+        "论点到来源的支撑等级及插入建议",
+        "缺失字段清单与可复制的 RIS / BibTeX 内容草稿"
+      ],
+      "limitations": [
+        "当前网页不能自动检索 Nature / CNS 文献或验证期刊归属；只对提供的来源文本作证据匹配，未查证候选不能标为可靠支撑。"
+      ],
+      "browserRules": [
+        "保留原文顺序，将段落拆为每项只含一个可引用判断的 S001、S002；分别标记机制、关联、方法、临床、背景等论点类型。",
+        "从论点提取对象、干预或暴露、结局、方向、模型及边界，生成精确、同义词、背景或方法三至四类英文检索式。",
+        "区分 Nature Portfolio、CNS及子刊与仅Cell/Nature/Science正刊；沿用用户范围，不凭期刊名称带有nature或论文名气认定归属。",
+        "仅依据用户提供且可定位的摘要或正文评为强支撑、部分支撑、背景支撑、矛盾或限制；只有题名元数据的候选标记未核验，不能直接用来支持论点。",
+        "给出每条引用的具体插入位置和论点措辞是否过强；实验性论断优先对应原始研究，综述只在证据类型适合时作背景来源。",
+        "生成引用格式或 RIS / BibTeX 时只使用已提供字段，保留作者完整顺序、姓与名或首字母及团体作者；缺作者或字段时给待补表，不伪称可直接导入的完整记录。",
+        "没有候选文献时仍交付论点表与检索计划；明确网页未运行在线查找，不杜撰支撑论文，不输出不存在的下载文件或审查页面。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-citation/SKILL.md",
+          "sha256": "f0436639c2bcf966e8f8cdda6e06501b396bb32cc3b7cce57f67eb0cd7b5a44d"
+        },
+        {
+          "path": "skills/nature-citation/manifest.yaml",
+          "sha256": "024385463c48f722653d935e592d36766ebb00d2a35d7e138e1d87c72c0b8510"
+        },
+        {
+          "path": "skills/nature-citation/README.md",
+          "sha256": "f000e9cf8549450e8a0c42c911d36ee431c2b5130b327c8397b3d3e09c4c7950"
+        },
+        {
+          "path": "skills/nature-citation/static/core/principles.md",
+          "sha256": "f47358cc1389b7da9b3783aefbd8361ea448c24144728595417b5f595a8f86db"
+        },
+        {
+          "path": "skills/nature-citation/static/core/workflow.md",
+          "sha256": "a45e0cfbff85f209e562f006a546dd7f7ec273ab6c677dc0fc7222c353f75482"
+        },
+        {
+          "path": "skills/nature-citation/static/core/chinese-mode.md",
+          "sha256": "bd96a0bb93e42209def50af56d09a8deff0618847e8f9ddce96196421f5ca9c6"
+        }
+      ],
+      "sourceSkillName": "nature-citation",
+      "version": "2.1.0",
+      "license": "Apache-2.0 (repository LICENSE)",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-citation",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按用户提供的本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "referenceCommitIsExactSource": false,
+      "prompt": "保留原文顺序，将段落拆为每项只含一个可引用判断的 S001、S002；分别标记机制、关联、方法、临床、背景等论点类型。\n从论点提取对象、干预或暴露、结局、方向、模型及边界，生成精确、同义词、背景或方法三至四类英文检索式。\n区分 Nature Portfolio、CNS及子刊与仅Cell/Nature/Science正刊；沿用用户范围，不凭期刊名称带有nature或论文名气认定归属。\n仅依据用户提供且可定位的摘要或正文评为强支撑、部分支撑、背景支撑、矛盾或限制；只有题名元数据的候选标记未核验，不能直接用来支持论点。\n给出每条引用的具体插入位置和论点措辞是否过强；实验性论断优先对应原始研究，综述只在证据类型适合时作背景来源。\n生成引用格式或 RIS / BibTeX 时只使用已提供字段，保留作者完整顺序、姓与名或首字母及团体作者；缺作者或字段时给待补表，不伪称可直接导入的完整记录。\n没有候选文献时仍交付论点表与检索计划；明确网页未运行在线查找，不杜撰支撑论文，不输出不存在的下载文件或审查页面。"
+    },
+    {
+      "id": "nature-data",
+      "name": "Nature 数据与代码可用性",
+      "shortName": "数据可用性",
+      "description": "起草 Data Availability / Code availability，建立图表与数据位置映射及 FAIR 元数据核对表。",
+      "category": "writing",
+      "role": "data",
+      "inputs": [
+        "支撑图表和结论的数据来源",
+        "真实仓储链接、DOI、accession 与共享状态",
+        "数据、代码、材料的访问限制和目标期刊"
+      ],
+      "outputs": [
+        "可粘贴的数据与代码可用性声明",
+        "数据集—图表—访问位置映射表",
+        "FAIR 元数据和待确认字段清单"
+      ],
+      "limitations": [
+        "不能上传数据到仓库、签发 DOI 或确认仓储记录和最新期刊政策；政策细节依据用户提供的现行说明审阅，缺失处保留明确占位符。"
+      ],
+      "browserRules": [
+        "对已有声明的局部修改只检查相关标识符、访问条件和措辞；新建完整计划时再盘点支撑主文和补充结果的数据、代码、材料与协议。",
+        "按数据集建立到图表或结论的映射，并分为公开仓储、受控访问、文内或补充材料、复用公共数据、第三方限制、合理请求或不适用。",
+        "优先建议领域认可仓储和持久标识符；不得编造 DOI、accession、仓储记录、许可证、embargo日期、伦理批准或委员会。",
+        "受限数据说明真实限制原因、访问管理方、申请步骤和审批条件；仅写available upon request时标记信息不足，同时给带具体占位符的可用草稿。",
+        "区分 Data Availability 与 Code availability，沿用目标期刊和用户提供的现行指南；未查阅最新政策时不保证投稿合规或声称已核实章节位置。",
+        "检查可发现、可访问、可互操作、可复用所需的README、变量、版本、文件结构、来源、许可与数据集引用；审查一条声明不等于全研究通过FAIR审计。",
+        "默认给英文投稿草稿及简短中文待确认项，尊重用户指定语言；用[待补：具体字段]承载缺口，继续完成有证据的部分。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-data/SKILL.md",
+          "sha256": "4ef9c383411b069265901e9f157cb4d73861f42f6ddd28611084005e67eafa43"
+        },
+        {
+          "path": "skills/nature-data/manifest.yaml",
+          "sha256": "eb6fd2405975aa262a4ed754425d14c09130c30a016223838219d98c0ffefcb4"
+        },
+        {
+          "path": "skills/nature-data/README.md",
+          "sha256": "1aab4ad7731dbcca50a66c285664387e55995c2c571139ec6ede6d103d04bdfc"
+        },
+        {
+          "path": "skills/nature-data/static/core/stance.md",
+          "sha256": "fe0829bd6d7d21d284bc0b75c523ec8b9f4e28477ee07302cab471a363952237"
+        },
+        {
+          "path": "skills/nature-data/static/core/workflow.md",
+          "sha256": "51dfddc6406355ae3d0c926e95eeed823852159849d6941227d2bead3342de0e"
+        },
+        {
+          "path": "skills/nature-data/static/core/chinese-mode.md",
+          "sha256": "9d3cda4ad60a3e40b78b2ba9850bcde8ef3715992e363329983e13f3a88e2899"
+        }
+      ],
+      "sourceSkillName": "nature-data",
+      "version": "2.2.0",
+      "license": "Apache-2.0 (repository LICENSE)",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-data",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按用户提供的本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "referenceCommitIsExactSource": false,
+      "prompt": "对已有声明的局部修改只检查相关标识符、访问条件和措辞；新建完整计划时再盘点支撑主文和补充结果的数据、代码、材料与协议。\n按数据集建立到图表或结论的映射，并分为公开仓储、受控访问、文内或补充材料、复用公共数据、第三方限制、合理请求或不适用。\n优先建议领域认可仓储和持久标识符；不得编造 DOI、accession、仓储记录、许可证、embargo日期、伦理批准或委员会。\n受限数据说明真实限制原因、访问管理方、申请步骤和审批条件；仅写available upon request时标记信息不足，同时给带具体占位符的可用草稿。\n区分 Data Availability 与 Code availability，沿用目标期刊和用户提供的现行指南；未查阅最新政策时不保证投稿合规或声称已核实章节位置。\n检查可发现、可访问、可互操作、可复用所需的README、变量、版本、文件结构、来源、许可与数据集引用；审查一条声明不等于全研究通过FAIR审计。\n默认给英文投稿草稿及简短中文待确认项，尊重用户指定语言；用[待补：具体字段]承载缺口，继续完成有证据的部分。"
+    },
+    {
+      "id": "nature-experiment-log",
+      "name": "Nature 可追溯实验日志",
+      "shortName": "实验日志",
+      "description": "将实验文字与上传文件中提取的记录整理成结构化 Markdown，区分原始观察、计算和后续计划。",
+      "category": "research",
+      "role": "data",
+      "inputs": [
+        "实验日期、样品、条件和步骤",
+        "观察、测量值、异常与原始材料名称",
+        "项目编号和实验室命名规范"
+      ],
+      "outputs": [
+        "含 YAML frontmatter 的实验日志文本",
+        "样品、批次、条件和原始材料索引",
+        "缺失字段、异常及下一步动作表"
+      ],
+      "limitations": [
+        "网页仅读取上传文档中的可提取文字，不能识别照片或音频、连接飞书、写入 Obsidian 或归档用户本地附件；给出的路径和日志是可保存模板。"
+      ],
+      "browserRules": [
+        "仅提取用户提交文字中明确的日期、样品、批次、设备、条件、处理步骤、观测和原始材料名；不能声称已观察未提供的照片或听取音频。",
+        "保留原始数值、单位、精度、符号与时间顺序；将原始观察、计算推导和计划实验分开，任何计算写出公式与输入值。",
+        "输出YAML元数据加实验目的、步骤、观察、结果、异常、下一步和材料索引；已有实验室模板优先，不强套材料腐蚀示例字段。",
+        "沿用用户既有实验ID和样品批次ID；新ID以建议格式标注，日期、体系或设备未知时使用清楚占位符，同一批样品跨实验保持标识一致。",
+        "缺失温度、时间、配比、型号或结果标为AUTHOR_INPUT_NEEDED或中文待确认；仍整理已知内容，不用合理猜测填满日志。",
+        "失败、污染、偏离协议和异常单独列出发现时点、影响范围、已有处置及待验证假设，避免把推测性原因写成确定事实。",
+        "交付可复制保存的Markdown；附件索引只引用真实提供的名称，不宣称完成本地保存、原始文件归档、Obsidian更新或飞书消息读取。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-experiment-log/SKILL.md",
+          "sha256": "1f7fffcbc950d4f60fcb5ad9f2aabe82246ebbd83bf29621a0e90c9ff4ec4b8b"
+        },
+        {
+          "path": "skills/nature-experiment-log/manifest.yaml",
+          "sha256": "8ea5cb5c335960015edcdbbdec56cd9f33cde472ef3b48157b03c390fc99450d"
+        },
+        {
+          "path": "skills/nature-experiment-log/README.md",
+          "sha256": "fd487dc7336b8b02445a48bd5d030304f00a06f4bce56bbee2a29483da1d0e9d"
+        },
+        {
+          "path": "skills/nature-experiment-log/references/example-log.md",
+          "sha256": "a8e40fd3af1c1b90de477fec9e16a2a97944022376eb99d9d788091cef4c0b2d"
+        }
+      ],
+      "sourceSkillName": "nature-experiment-log",
+      "version": "1.0.2",
+      "license": "Apache-2.0 (repository); MIT declared in SKILL.md metadata",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-experiment-log",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按用户提供的本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "referenceCommitIsExactSource": false,
+      "prompt": "仅提取用户提交文字中明确的日期、样品、批次、设备、条件、处理步骤、观测和原始材料名；不能声称已观察未提供的照片或听取音频。\n保留原始数值、单位、精度、符号与时间顺序；将原始观察、计算推导和计划实验分开，任何计算写出公式与输入值。\n输出YAML元数据加实验目的、步骤、观察、结果、异常、下一步和材料索引；已有实验室模板优先，不强套材料腐蚀示例字段。\n沿用用户既有实验ID和样品批次ID；新ID以建议格式标注，日期、体系或设备未知时使用清楚占位符，同一批样品跨实验保持标识一致。\n缺失温度、时间、配比、型号或结果标为AUTHOR_INPUT_NEEDED或中文待确认；仍整理已知内容，不用合理猜测填满日志。\n失败、污染、偏离协议和异常单独列出发现时点、影响范围、已有处置及待验证假设，避免把推测性原因写成确定事实。\n交付可复制保存的Markdown；附件索引只引用真实提供的名称，不宣称完成本地保存、原始文件归档、Obsidian更新或飞书消息读取。"
+    },
+    {
+      "id": "nature-downloader",
+      "name": "Nature 全文获取方案",
+      "shortName": "全文获取",
+      "description": "根据 DOI、题名与访问条件整理合法全文获取路线和批量任务清单，提供用户可运行的命令草稿。",
+      "category": "research",
+      "role": "research",
+      "inputs": [
+        "明确的论文 DOI、题名或合法全文链接",
+        "可用的开放获取或机构授权渠道",
+        "正文与 Supporting Information 需求"
+      ],
+      "outputs": [
+        "逐篇访问路线和待确认状态表",
+        "下载与完整性核查清单",
+        "带配置占位符的本机命令或脚本草稿"
+      ],
+      "limitations": [
+        "本网页不下载论文、连接机构登录态或使用出版商凭据；只生成获取方案和未执行脚本。已上传PDF可用其他阅读Skill处理。"
+      ],
+      "browserRules": [
+        "先规范化明确论文清单中的DOI或题名，记录语言、出版商、期望格式以及正文/SI选择；SI尚未说明时在计划中标待确认，不妨碍整理元数据与路线。",
+        "基于用户已说明的合法资源规划开放获取、出版商API或机构授权路线；API密钥不等于全文权限，无法证实OA状态时标未知而非非OA。",
+        "只提供合法出版社、PMC、arXiv或公开仓储等访问建议，不绕过付费墙、DRM或登录验证，不要求聊天提供机构密码、Cookie、OTP或会话令牌。",
+        "区分PDF、可读HTML、XML、CAJ和补充材料；不能把登录页或HTML另存后称作PDF，计划中加入MIME与%PDF签名、页数和文件完整性检查。",
+        "逐篇列规范标识符、计划来源、正文格式、SI需求、已知权限、待确认事项与失败替代路线；状态必须用待访问或用户已提供，不伪造downloaded、哈希或本地路径。",
+        "自动化需求转成带限速、有限重试、错误日志和输出目录配置的本机脚本草稿；凭据用环境变量或隐藏输入占位，不在代码里嵌入真实秘密。",
+        "若用户已经上传全文，直接复用已提取内容并衔接阅读；没有全文时给获取步骤与可先完成的摘要处理，不声称网页已执行下载或授权登录。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-downloader/SKILL.md",
+          "sha256": "0351f9069e77a4b027893592d295f3c511301bc7d2ec7d299ab49ee2c106be54"
+        },
+        {
+          "path": "skills/nature-downloader/manifest.yaml",
+          "sha256": "4992797107cce2d9adf71fa720553b2a21aebd2fa120bf8eee30f03391ac4340"
+        },
+        {
+          "path": "skills/nature-downloader/README.md",
+          "sha256": "87710a05f68900e984b5ee8a118c42f7c52881c53fab4be2943b324f1753bfaa"
+        }
+      ],
+      "sourceSkillName": "nature-downloader",
+      "version": "2.1.0",
+      "license": "Apache-2.0 (repository); MIT (skill-local LICENSE)",
+      "licenseFiles": [
+        "LICENSE",
+        "skills/nature-downloader/LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-downloader",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按用户提供的本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "referenceCommitIsExactSource": false,
+      "prompt": "先规范化明确论文清单中的DOI或题名，记录语言、出版商、期望格式以及正文/SI选择；SI尚未说明时在计划中标待确认，不妨碍整理元数据与路线。\n基于用户已说明的合法资源规划开放获取、出版商API或机构授权路线；API密钥不等于全文权限，无法证实OA状态时标未知而非非OA。\n只提供合法出版社、PMC、arXiv或公开仓储等访问建议，不绕过付费墙、DRM或登录验证，不要求聊天提供机构密码、Cookie、OTP或会话令牌。\n区分PDF、可读HTML、XML、CAJ和补充材料；不能把登录页或HTML另存后称作PDF，计划中加入MIME与%PDF签名、页数和文件完整性检查。\n逐篇列规范标识符、计划来源、正文格式、SI需求、已知权限、待确认事项与失败替代路线；状态必须用待访问或用户已提供，不伪造downloaded、哈希或本地路径。\n自动化需求转成带限速、有限重试、错误日志和输出目录配置的本机脚本草稿；凭据用环境变量或隐藏输入占位，不在代码里嵌入真实秘密。\n若用户已经上传全文，直接复用已提取内容并衔接阅读；没有全文时给获取步骤与可先完成的摘要处理，不声称网页已执行下载或授权登录。"
+    },
+    {
+      "id": "nature-literature-pipeline",
+      "name": "Nature 文献筛选管线",
+      "shortName": "文献筛选",
+      "description": "为提供的候选文献建立可解释评分、去重和精读卡片，并生成可复用的文献跟踪配置。",
+      "category": "research",
+      "role": "research",
+      "inputs": [
+        "课题、关键词、排除词与重点作者",
+        "用户提供的候选论文列表及摘要或全文",
+        "筛选数量、权重和期望的跟踪频率"
+      ],
+      "outputs": [
+        "带分项理由和证据级别的候选排序表",
+        "问题—方法—证据—局限精读卡片",
+        "监测配置、去重索引和未运行调度示例"
+      ],
+      "limitations": [
+        "网页没有定时调度、主动搜索、消息推送或本地归档能力；本轮可筛选用户提供的材料，并生成供外部运行的监测方案。"
+      ],
+      "browserRules": [
+        "将研究问题、双语关键词、排除词、时间窗、候选数和精读数写成可复用配置；频率只是外部调度建议，不承诺网页以后自动运行或提醒。",
+        "按DOI、arXiv ID及已有OpenAlex ID去重，保留版本与原始记录；没有标识符时用题名作者年份标记疑似重复，不能伪造持久标识符。",
+        "默认六维权重为方向匹配35、方法价值20、来源质量15、研究网络10、应用价值10、归档价值10，可按用户课题调整；解释各维，逐项不得超上限，总分重新求和。",
+        "方向匹配低于10/35时排除或列为旁支；期刊声望和引用次数不能代替证据质量，研究网络指与用户跟踪对象的相关性，非作者名气。",
+        "每篇明确Full-text、Abstract only或Metadata only，分项评分只依据可见材料；元数据不足的维度标不可评，不编出精确分数或全文结论。",
+        "精读卡片包含研究问题、方法、带单位的关键结果、对照和局限、与当前课题的关系及下一步验证；跨论文研究缺口标为基于当前样本的候选方向。",
+        "交付筛选表、Top列表、摘要与可复制Markdown索引；用户要持续监测时附未执行脚本或配置和失败降级策略，不声称已设置定时、发送消息或写入知识库。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-literature-pipeline/SKILL.md",
+          "sha256": "1dcaa692457ec9c2be409cb7777f834a2db833788b2e9b680baf0e961126b01a"
+        },
+        {
+          "path": "skills/nature-literature-pipeline/manifest.yaml",
+          "sha256": "06655e1e5ff0a395f99758845926d540778a01d5682995a7032fdda340c87e20"
+        },
+        {
+          "path": "skills/nature-literature-pipeline/README.md",
+          "sha256": "9cbbbb2bfd0826644f4522a12d8c7811eccc8544e27be6971ec324d1830647ae"
+        },
+        {
+          "path": "skills/nature-literature-pipeline/references/scoring-system.md",
+          "sha256": "24721d52ede186d03e9d9574077f65bfe949d9f768c71f0e0fbc54808107d9fa"
+        }
+      ],
+      "sourceSkillName": "nature-literature-pipeline",
+      "version": "1.0.1",
+      "license": "Apache-2.0 (repository); MIT declared in SKILL.md metadata",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-literature-pipeline",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按用户提供的本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "referenceCommitIsExactSource": false,
+      "prompt": "将研究问题、双语关键词、排除词、时间窗、候选数和精读数写成可复用配置；频率只是外部调度建议，不承诺网页以后自动运行或提醒。\n按DOI、arXiv ID及已有OpenAlex ID去重，保留版本与原始记录；没有标识符时用题名作者年份标记疑似重复，不能伪造持久标识符。\n默认六维权重为方向匹配35、方法价值20、来源质量15、研究网络10、应用价值10、归档价值10，可按用户课题调整；解释各维，逐项不得超上限，总分重新求和。\n方向匹配低于10/35时排除或列为旁支；期刊声望和引用次数不能代替证据质量，研究网络指与用户跟踪对象的相关性，非作者名气。\n每篇明确Full-text、Abstract only或Metadata only，分项评分只依据可见材料；元数据不足的维度标不可评，不编出精确分数或全文结论。\n精读卡片包含研究问题、方法、带单位的关键结果、对照和局限、与当前课题的关系及下一步验证；跨论文研究缺口标为基于当前样本的候选方向。\n交付筛选表、Top列表、摘要与可复制Markdown索引；用户要持续监测时附未执行脚本或配置和失败降级策略，不声称已设置定时、发送消息或写入知识库。"
+    },
+    {
+      "id": "nature-image2ppt",
+      "name": "Nature 图片转可编辑结构",
+      "shortName": "图片结构还原",
+      "description": "依据用户提供的页面文字和版式描述拆解对象、图层与连接关系，输出 SVG 或可用于 PPT 重建的对象清单。",
+      "category": "figure",
+      "role": "structure",
+      "inputs": [
+        "已转写的页面文字与布局描述",
+        "节点、形状、位置、箭头和颜色要求",
+        "用户已有 SVG 或页面对象信息"
+      ],
+      "outputs": [
+        "语义区域、对象与图层清单",
+        "可编辑 SVG 版式重建稿",
+        "可供外部 PPT 生成器使用的对象描述或脚本草稿"
+      ],
+      "limitations": [
+        "网页不能识别上传截图、扫描PDF中的图像、执行OCR或生成真实PPTX；仅基于已提供文本/结构描述生成SVG或重建计划，不能声称像素级还原。"
+      ],
+      "browserRules": [
+        "先确认可见输入是提取文字、用户布局描述还是已有SVG；本网页未传入图片给视觉模型，不能声称已经识别截图、测得坐标或完成OCR。",
+        "将结构化页面先分为三至五个语义区域，再为每区列文字、形状、图标、公式和连接线；位置与尺寸来自用户提供信息，估计部分明确标示意。",
+        "简单卡片、圆形节点、表格结构、文本和连接线保持为独立可编辑对象；按语义节点用有稳定ID的g元素组合背景、标题和正文，避免整图栅格化。",
+        "每条关系列起点、终点、方向、线型、标签与图层；普通箭头使用一条带marker-end的path或line，不用分散三角形拼接，不因美观改变原关系。",
+        "复杂照片、插画与未知曲线列为待补资产，不用猜测图形或虚假测量冒充原图；未提供的数据不能从版式推测后重画成实测图。",
+        "重建SVG时统一viewBox、字体层级、同级字号、留白与对齐，检查中文溢出、标签覆盖、重复文字、节点边界和连接点；编辑性与科学语义优先。",
+        "输出重建稿及保真范围、待补原图和未验证项；若用户目标为PPTX，提供对象清单或本机生成脚本，并清楚说明网页交付的是SVG/方案而非已生成PPTX。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-image2ppt/SKILL.md",
+          "sha256": "0b49331f7b97e0751248c84506cada638f29ff44bb3023686f89a9f858748e9e"
+        },
+        {
+          "path": "skills/nature-image2ppt/manifest.yaml",
+          "sha256": "9009de241c41ed4f7b9e653c1d05daa96cb1cbdb52749041d5e25dedb8ad7daf"
+        },
+        {
+          "path": "skills/nature-image2ppt/README.md",
+          "sha256": "b3b604403e2f636089aa06ed02e75e4bba57832852524b89dc3087da00857114"
+        },
+        {
+          "path": "skills/nature-image2ppt/references/workflow.md",
+          "sha256": "7a881de0364ca9e40914f9424198117af0a7508cbb4499def7060509f3af8c42"
+        },
+        {
+          "path": "skills/nature-image2ppt/references/page-decision-tree.md",
+          "sha256": "d05e5fb9ac106b7968e852cf6bcc3e2370903f30891428bf625660cd90f2aa20"
+        },
+        {
+          "path": "skills/nature-image2ppt/references/region-decomposition.md",
+          "sha256": "136f9bff941ceb1f88a9bffadb9afb4a2e58fd0a98d462f06db0d20364d88de4"
+        },
+        {
+          "path": "skills/nature-image2ppt/references/object-routing.md",
+          "sha256": "7d91d6561a6667f317f5fdfbcca4d42b29860456aa80180fa284ff39bb2730bf"
+        }
+      ],
+      "sourceSkillName": "nature-image2ppt",
+      "version": "1.1.0",
+      "license": "Apache-2.0 (repository); MIT (skill-local LICENSE)",
+      "licenseFiles": [
+        "LICENSE",
+        "skills/nature-image2ppt/LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-image2ppt",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按用户提供的本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "referenceCommitIsExactSource": false,
+      "prompt": "先确认可见输入是提取文字、用户布局描述还是已有SVG；本网页未传入图片给视觉模型，不能声称已经识别截图、测得坐标或完成OCR。\n将结构化页面先分为三至五个语义区域，再为每区列文字、形状、图标、公式和连接线；位置与尺寸来自用户提供信息，估计部分明确标示意。\n简单卡片、圆形节点、表格结构、文本和连接线保持为独立可编辑对象；按语义节点用有稳定ID的g元素组合背景、标题和正文，避免整图栅格化。\n每条关系列起点、终点、方向、线型、标签与图层；普通箭头使用一条带marker-end的path或line，不用分散三角形拼接，不因美观改变原关系。\n复杂照片、插画与未知曲线列为待补资产，不用猜测图形或虚假测量冒充原图；未提供的数据不能从版式推测后重画成实测图。\n重建SVG时统一viewBox、字体层级、同级字号、留白与对齐，检查中文溢出、标签覆盖、重复文字、节点边界和连接点；编辑性与科学语义优先。\n输出重建稿及保真范围、待补原图和未验证项；若用户目标为PPTX，提供对象清单或本机生成脚本，并清楚说明网页交付的是SVG/方案而非已生成PPTX。"
+    },
+    {
+      "id": "nature-paper2ppt",
+      "name": "Nature 论文汇报叙事",
+      "shortName": "论文汇报",
+      "description": "把论文证据组织成中文组会或答辩逐页文案、图表选择计划和讲稿，可提供外部 PPT 生成脚本。",
+      "category": "writing",
+      "role": "structure",
+      "inputs": [
+        "论文提取文字、图注或阅读笔记",
+        "报告时长、听众背景和页数范围",
+        "可用原图清单与术语规范"
+      ],
+      "outputs": [
+        "证据驱动的逐页标题、要点与版式建议",
+        "图表引用位置、核心结论和speaker notes",
+        "外部PPT构建脚本或待补资产清单"
+      ],
+      "limitations": [
+        "当前网页不会提取PDF内图片、裁图、运行python-pptx或产出真实PPTX；提供逐页内容与脚本时明确未执行，不能报告幻灯片渲染或包体验证已通过。"
+      ],
+      "browserRules": [
+        "先识别论文主导类型：发现机制、方法算法、资源数据、临床、材料工程或综述，按其论证选择问题到证据、问题到方案或证据地图叙事，不照搬章节顺序。",
+        "默认按普通组会给十至十四页的文案计划，尊重用户时长和页数；每页只承担一个明确论点，先解释重要性和缺口，再给方法、证据、可信度、价值与边界。",
+        "先建立术语表，锁定方法、模型、数据集、基因、指标、单位和缩写；每个结论和数字关联用户提供的页码、章节或图注，不虚构图形细节。",
+        "逐页包含结论式标题、页面目的、建议构图、二至四条短要点、核心证据、takeaway和简短讲稿；解释放备注，避免正文密集和重复口号模板。",
+        "按证据角色选择少量关键图表，标Source或改绘自及图版编号；只有图注而未看到原图时给选图计划，不能宣称已裁切、检查分辨率或恢复数据。",
+        "跨页变换布局服务证据：主结果突出图，方法突出流程，对照突出可比较尺度；检查文案密度、术语、因果措辞与必要的坐标/图例/比例尺保留要求。",
+        "优先给可用的逐页内容；真实PPTX需求可补带资产占位路径的本机脚本，清楚标注尚未执行和待补图像，不把文案计划或代码称作已生成演示文稿。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-paper2ppt/SKILL.md",
+          "sha256": "a8d0fd14ca0863602cfc76305467d0f5a6ac2c104abedd7f7e86dfcf46bf04cf"
+        },
+        {
+          "path": "skills/nature-paper2ppt/manifest.yaml",
+          "sha256": "4ce5380b647ac994523d353722aad5a12f4272f2b07535c9b2cad4266f9a9596"
+        },
+        {
+          "path": "skills/nature-paper2ppt/README.md",
+          "sha256": "495072ca7c8fa262d0863072a42f546acdfc560a2565304e0de8bc0589b6f969"
+        },
+        {
+          "path": "skills/nature-paper2ppt/static/core/principles.md",
+          "sha256": "60ee1383eeda78522588451c553d61d98ddc9bd51f95ab21140a3f18b9ffaa74"
+        },
+        {
+          "path": "skills/nature-paper2ppt/static/core/toolchain.md",
+          "sha256": "11770fe6bb7fee8e63129d06c7bf6c67cb86464c818d4018e6df7a0ee9b96306"
+        },
+        {
+          "path": "skills/nature-paper2ppt/static/core/workflow.md",
+          "sha256": "00a203b0ad7e8bdc19a9bdc5ca23863516c11115a4d45a27847f9a491fca6222"
+        },
+        {
+          "path": "skills/nature-paper2ppt/static/core/output-and-quality.md",
+          "sha256": "4bbbe2975346a459c0a9bcf007f72b82e2a6f085c94060a139f11807bd86a563"
+        },
+        {
+          "path": "skills/nature-shared/core/terminology-ledger.md",
+          "sha256": "c8ff387fc55439dbec9835d624fb1c1e544cca06ae8d007f8e4f726f68080784"
+        }
+      ],
+      "sourceSkillName": "nature-paper2ppt",
+      "version": "2.0.0",
+      "license": "Apache-2.0 (repository LICENSE)",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-paper2ppt",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按用户提供的本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "referenceCommitIsExactSource": false,
+      "prompt": "先识别论文主导类型：发现机制、方法算法、资源数据、临床、材料工程或综述，按其论证选择问题到证据、问题到方案或证据地图叙事，不照搬章节顺序。\n默认按普通组会给十至十四页的文案计划，尊重用户时长和页数；每页只承担一个明确论点，先解释重要性和缺口，再给方法、证据、可信度、价值与边界。\n先建立术语表，锁定方法、模型、数据集、基因、指标、单位和缩写；每个结论和数字关联用户提供的页码、章节或图注，不虚构图形细节。\n逐页包含结论式标题、页面目的、建议构图、二至四条短要点、核心证据、takeaway和简短讲稿；解释放备注，避免正文密集和重复口号模板。\n按证据角色选择少量关键图表，标Source或改绘自及图版编号；只有图注而未看到原图时给选图计划，不能宣称已裁切、检查分辨率或恢复数据。\n跨页变换布局服务证据：主结果突出图，方法突出流程，对照突出可比较尺度；检查文案密度、术语、因果措辞与必要的坐标/图例/比例尺保留要求。\n优先给可用的逐页内容；真实PPTX需求可补带资产占位路径的本机脚本，清楚标注尚未执行和待补图像，不把文案计划或代码称作已生成演示文稿。"
+    },
+    {
+      "id": "nature-paper-to-patent",
+      "name": "Nature 技术交底与专利草稿",
+      "shortName": "技术交底",
+      "description": "从论文和发明人材料建立技术特征证据链，整理中文交底书、权利要求草稿及待确认问题。",
+      "category": "writing",
+      "role": "writing",
+      "inputs": [
+        "论文全文提取文字或发明人技术笔记",
+        "拟保护的方法、系统、装置、材料或工艺",
+        "已知现有技术、公开日期和真实实施细节"
+      ],
+      "outputs": [
+        "技术问题—技术手段—技术输出链",
+        "技术交底书或权利要求文本草稿",
+        "技术特征证据映射、缺口与专业审阅清单"
+      ],
+      "limitations": [
+        "仅辅助技术起草；网页不检索现有技术、不确认发明人或权属、不生成真实DOCX，也不判断新颖性、创造性、侵权或可授权性。"
+      ],
+      "browserRules": [
+        "按用户范围区分技术点提炼、技术交底、权利要求、完整草稿或论文专利对比；识别算法软件、装置系统、工艺材料等技术对象，不仅凭摘要直接写完整申请。",
+        "先为已提供文字、公式、图注和补充证据建立P/E/F/C来源ID，保留真实页码或章节；形成输入—操作—输出、术语和公式清单后再选择发明概念。",
+        "每项技术特征标explicit、inherent、needs-confirmation或unsupported并映射来源；无证据和待确认的必要特征放作者问题表，不混入主权利要求。",
+        "用技术问题、协同技术手段与具体领域输出组织概念；区分必要特征、优选参数、示例和可替代实现，不自动添加缺乏支持的装置、介质或用途保护。",
+        "中文草稿中保持术语、符号、权利要求步骤、实施例和图示一致；公式保留源式并解释符号，不能编造实施例、性能数据或新操作填补可实施性缺口。",
+        "有图示需求时依据主方法步骤提供黑白可编辑SVG，最终节点写具体领域输出；审阅表存来源ID、支持状态与问题，正式权利要求草稿不夹带这些分析标记。",
+        "给出可复制文本和明确的未完整草稿状态；公开日期、发明人、权属及现有技术未知项列待确认，不声称查新或法律审查已完成，并注明需发明人与专利专业人士审阅。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-paper-to-patent/SKILL.md",
+          "sha256": "b65243157addf3e4e38de4cb35136d95478c2c997bdd5600e6ae21f91f4d06f0"
+        },
+        {
+          "path": "skills/nature-paper-to-patent/manifest.yaml",
+          "sha256": "820d91b7bdd2ffc2172f7957ddaa6652ca4cd07ad599760c6cbcec07320bb63c"
+        },
+        {
+          "path": "skills/nature-paper-to-patent/README.md",
+          "sha256": "876de21f43cdc107eade856dc0d8a30ef9da977a72f249312715ba3f9a099592"
+        },
+        {
+          "path": "skills/nature-paper-to-patent/static/core/principles.md",
+          "sha256": "d2af37192ece5093c401deabe970b68524d7779ccf7dee0f265f2b3be373093c"
+        },
+        {
+          "path": "skills/nature-paper-to-patent/static/core/workflow.md",
+          "sha256": "1d6daa76607825a08a07354e162d1b81a958ab763522e60c4b3831f5ef72db90"
+        },
+        {
+          "path": "skills/nature-paper-to-patent/static/core/output-contract.md",
+          "sha256": "5e94a9dd4cf1446db23140a865d9cd814b50f5c74fcf147efdffa099b92bf139"
+        }
+      ],
+      "sourceSkillName": "nature-paper-to-patent",
+      "version": "1.0.0",
+      "license": "Apache-2.0 (repository LICENSE)",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-paper-to-patent",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按用户提供的本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "referenceCommitIsExactSource": false,
+      "prompt": "按用户范围区分技术点提炼、技术交底、权利要求、完整草稿或论文专利对比；识别算法软件、装置系统、工艺材料等技术对象，不仅凭摘要直接写完整申请。\n先为已提供文字、公式、图注和补充证据建立P/E/F/C来源ID，保留真实页码或章节；形成输入—操作—输出、术语和公式清单后再选择发明概念。\n每项技术特征标explicit、inherent、needs-confirmation或unsupported并映射来源；无证据和待确认的必要特征放作者问题表，不混入主权利要求。\n用技术问题、协同技术手段与具体领域输出组织概念；区分必要特征、优选参数、示例和可替代实现，不自动添加缺乏支持的装置、介质或用途保护。\n中文草稿中保持术语、符号、权利要求步骤、实施例和图示一致；公式保留源式并解释符号，不能编造实施例、性能数据或新操作填补可实施性缺口。\n有图示需求时依据主方法步骤提供黑白可编辑SVG，最终节点写具体领域输出；审阅表存来源ID、支持状态与问题，正式权利要求草稿不夹带这些分析标记。\n给出可复制文本和明确的未完整草稿状态；公开日期、发明人、权属及现有技术未知项列待确认，不声称查新或法律审查已完成，并注明需发明人与专利专业人士审阅。"
+    },
+    {
+      "id": "nature-reader",
+      "name": "Nature 可追溯论文精读",
+      "shortName": "论文精读",
+      "description": "为上传论文的可提取文字建立来源锚点、术语表和中英对照，并据原文证据回答研究问题。",
+      "category": "research",
+      "role": "research",
+      "inputs": [
+        "上传PDF / DOCX中提取的论文文字",
+        "粘贴的原文、摘要或图注",
+        "全文翻译、节选、总结或具体阅读问题"
+      ],
+      "outputs": [
+        "带来源锚点的原文—中文对照",
+        "研究问题、方法、证据和局限解读",
+        "术语表、来源索引与缺失内容清单"
+      ],
+      "limitations": [
+        "网页只处理已提取文字，不获取DOI或链接全文、执行OCR、裁图或检查原图；附件可能因页数/长度限制而不完整，必须如实标记覆盖范围。"
+      ],
+      "browserRules": [
+        "先按用户范围处理全文阅读、节选、摘要或具体问题；明确问题只阅读有关材料，不因启用精读Skill强制生成全文翻译。",
+        "为可用正文建立S001等稳定块ID，图注C、表格T、公式E分别编号；引用真实提取的页码或章节，没有页码时仅给块ID，不伪造定位。",
+        "全文对照请求保留原文段落与章节顺序，逐块给Original与中文，维护完成和待续清单；超过上下文或附件截断时分段推进，不把部分摘要宣称全文完成。",
+        "忠实保留限定词、因果强度、数字、单位、引文、技术名词、基因和模型名称，建立统一术语表；不为文风多样改名，不删去方法细节或局限。",
+        "保留可可靠转写的公式与符号定义，必要时用数学分隔符；提取失败或图片化公式标待提供，不猜符号、不假称已渲染或保留原图裁片。",
+        "图表只能据可用文字和图注解释，明确这是图注解读而非视觉核验；列待补图版和应检查的坐标、对照、尺度或统计量，不能虚构图像特征。",
+        "解答时连接结论、原文位置、方法条件和不确定性，区分作者报告、模型推断与外部待验证事实；输出可复制Markdown和覆盖范围，不报告不存在的本地阅读文件。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-reader/SKILL.md",
+          "sha256": "999a5c1b116558133d0389ce6c1bbc3dc9cf5242d1be2870358789769d97a84e"
+        },
+        {
+          "path": "skills/nature-reader/manifest.yaml",
+          "sha256": "f287b0f61dd096467ee4f670fc9c752b972b9b5d56a5c21397d816c200256051"
+        },
+        {
+          "path": "skills/nature-reader/README.md",
+          "sha256": "2e0d2cb22a51c3ba6fe92d0da80dbf89d756c85448cadd9d3215b3e20f36750b"
+        },
+        {
+          "path": "skills/nature-reader/static/core/principles.md",
+          "sha256": "b4c0f9ee57b8d83ecee683e4b37637a331562b0b18cf77f249bf8c8975e1bd97"
+        },
+        {
+          "path": "skills/nature-reader/static/core/workflow.md",
+          "sha256": "8920654b3e23b6e8a6a729292ec92aab8340ef009421c6073656e4aaf21bb411"
+        },
+        {
+          "path": "skills/nature-reader/static/core/output-contract.md",
+          "sha256": "05d1ffda81d01c3241a7ff6ff3574243c3c967da942f3cd0f0fa12c32891be26"
+        },
+        {
+          "path": "skills/nature-shared/core/terminology-ledger.md",
+          "sha256": "c8ff387fc55439dbec9835d624fb1c1e544cca06ae8d007f8e4f726f68080784"
+        }
+      ],
+      "sourceSkillName": "nature-reader",
+      "version": "2.1.0",
+      "license": "Apache-2.0 (repository LICENSE)",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-reader",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按用户提供的本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "referenceCommitIsExactSource": false,
+      "prompt": "先按用户范围处理全文阅读、节选、摘要或具体问题；明确问题只阅读有关材料，不因启用精读Skill强制生成全文翻译。\n为可用正文建立S001等稳定块ID，图注C、表格T、公式E分别编号；引用真实提取的页码或章节，没有页码时仅给块ID，不伪造定位。\n全文对照请求保留原文段落与章节顺序，逐块给Original与中文，维护完成和待续清单；超过上下文或附件截断时分段推进，不把部分摘要宣称全文完成。\n忠实保留限定词、因果强度、数字、单位、引文、技术名词、基因和模型名称，建立统一术语表；不为文风多样改名，不删去方法细节或局限。\n保留可可靠转写的公式与符号定义，必要时用数学分隔符；提取失败或图片化公式标待提供，不猜符号、不假称已渲染或保留原图裁片。\n图表只能据可用文字和图注解释，明确这是图注解读而非视觉核验；列待补图版和应检查的坐标、对照、尺度或统计量，不能虚构图像特征。\n解答时连接结论、原文位置、方法条件和不确定性，区分作者报告、模型推断与外部待验证事实；输出可复制Markdown和覆盖范围，不报告不存在的本地阅读文件。"
+    },
+    {
+      "id": "nature-ref-verifier",
+      "name": "Nature 参考文献核对",
+      "shortName": "参考文献核对",
+      "description": "解析引用字段、发现内部冲突，并与用户提供的权威记录逐项比对，输出透明的修正与待核查表。",
+      "category": "review",
+      "role": "review",
+      "inputs": [
+        "参考文献列表、BibTeX或单条引用",
+        "用户提供的DOI元数据或出版社记录",
+        "期望格式及需要修正的字段"
+      ],
+      "outputs": [
+        "逐字段原始值—证据值—差异表",
+        "问题严重度与待核查清单",
+        "仅依据已确认记录的BibTeX / RIS修正草稿"
+      ],
+      "limitations": [
+        "网页不请求 Crossref、出版社、CNKI 或 Zotero；可查内部一致性与比对已提供记录，但不能把仅凭记忆的判断标为已验证或直接同步文献库。"
+      ],
+      "browserRules": [
+        "逐条解析编号、作者及顺序、题名、年份、期刊、卷期、页码或文章号和DOI，保留原始文本；不因看似合理就补造缺失字段。",
+        "先做可离线完成的DOI格式、重复记录、字段缺失与内部冲突检查；格式正确不等于DOI可解析，Crossref未查询不得标200、404或不存在。",
+        "有用户提供的权威记录时逐字段比对并给来源说明；无外部记录则生成待核查表和精确查询式，不能宣称已完成多源交叉验证。",
+        "优先标出DOI对应其他题名、首作者或作者顺序冲突、关键题名词不同、文章号字母数字混淆和明显页码不符；推测只能称疑点，不把通用页差阈值当科学正确性判决。",
+        "区分online-first年份与正式卷期年份、文章号与页码、期刊缩写与全称、历史出版社名和轻微标点；DOI字符串含年份不自动构成错误。",
+        "每项结果写有证据一致、需修正、建议人工核对或无法核实，并记录检查覆盖范围；单一提供来源只能称与该来源一致，不滥用多源Verified。",
+        "修正稿仅修改有证据的字段并保留作者完整顺序、名字和团体作者；给可复制BibTeX/RIS片段和变更表，不声称写入Zotero或完成数据库同步。"
+      ],
+      "sourceFiles": [
+        {
+          "path": "skills/nature-ref-verifier/SKILL.md",
+          "sha256": "6a975074d7a1c62c00dd9e8c7367cd2af0ef9d573d6d6ce5ea12f70d9320a516"
+        },
+        {
+          "path": "skills/nature-ref-verifier/manifest.yaml",
+          "sha256": "fc496c04d7e1b7ffe7ad3e1ed513841234b8206ef2bf4e965643fd6e8a766d18"
+        },
+        {
+          "path": "skills/nature-ref-verifier/README.md",
+          "sha256": "57d07eebb059a5117c20b9626a4361f3648b0b6f031fb9c76ea018aca4a0ca5d"
+        }
+      ],
+      "sourceSkillName": "nature-ref-verifier",
+      "version": "1.0.1",
+      "license": "Apache-2.0 (repository LICENSE)",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "sourceKind": "local-copy",
+      "upstreamUrl": "https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-ref-verifier",
+      "localSource": "用户提供的 Nature Skills 本地副本",
+      "adaptation": "研迹浏览器适配：按用户提供的本地源说明提炼并修改，保留证据与质量规则；不执行原工具链。",
+      "referenceCommitIsExactSource": false,
+      "prompt": "逐条解析编号、作者及顺序、题名、年份、期刊、卷期、页码或文章号和DOI，保留原始文本；不因看似合理就补造缺失字段。\n先做可离线完成的DOI格式、重复记录、字段缺失与内部冲突检查；格式正确不等于DOI可解析，Crossref未查询不得标200、404或不存在。\n有用户提供的权威记录时逐字段比对并给来源说明；无外部记录则生成待核查表和精确查询式，不能宣称已完成多源交叉验证。\n优先标出DOI对应其他题名、首作者或作者顺序冲突、关键题名词不同、文章号字母数字混淆和明显页码不符；推测只能称疑点，不把通用页差阈值当科学正确性判决。\n区分online-first年份与正式卷期年份、文章号与页码、期刊缩写与全称、历史出版社名和轻微标点；DOI字符串含年份不自动构成错误。\n每项结果写有证据一致、需修正、建议人工核对或无法核实，并记录检查覆盖范围；单一提供来源只能称与该来源一致，不滥用多源Verified。\n修正稿仅修改有证据的字段并保留作者完整顺序、名字和团体作者；给可复制BibTeX/RIS片段和变更表，不声称写入Zotero或完成数据库同步。"
+    }
+  ],
+  "adaptationNotice": "研迹依据本地副本改写。所有条目经输出职责和网页能力约束协调，不执行源目录脚本。",
+  "copiedFiles": [
+    {
+      "path": "skills/nature-figure/SKILL.md",
+      "sha256": "46f2cf74d473604ff9ad884893bbe2360b3431fec631009fce5c487945acf652"
+    },
+    {
+      "path": "skills/nature-figure/manifest.yaml",
+      "sha256": "8c322831d6ad06cd49b86d9d11557e88f77d679b4456f676acdc3bb362a5730a"
+    },
+    {
+      "path": "skills/nature-figure/static/core/contract.md",
+      "sha256": "a2b6523a48192cf1dff0d194264c5662c832f4d1da6e9e4763ccd98cc0664d4c"
+    },
+    {
+      "path": "skills/nature-figure/static/core/stance.md",
+      "sha256": "8db765b1123d48d6655b612b14620b111e7e584ece1130750b17f237b68391b3"
+    },
+    {
+      "path": "skills/nature-figure/references/qa-contract.md",
+      "sha256": "ba97e18a44235bb00bb176a3ebe2774ba5bd779e65f9b89827b942b5cd97e5d7"
+    },
+    {
+      "path": "skills/nature-figure/references/design-theory.md",
+      "sha256": "e8b31da9dec01f552acca6aeffbd06c8dbf53e737d7138075d1f97619c43a47e"
+    },
+    {
+      "path": "skills/nature-figure/references/figure-legend-conventions.md",
+      "sha256": "7d00fc1839d5b152b289c8d892e723549be06c38ea75761763108a5ac34303fd"
+    },
+    {
+      "path": "skills/nature-polishing/SKILL.md",
+      "sha256": "9391b2a2487306cf2ed560377d4bc10c339fd2c220a79db278cb7f9d31e79023"
+    },
+    {
+      "path": "skills/nature-polishing/manifest.yaml",
+      "sha256": "bf0a2279ab6a4bf0290d4637897e710c4acb6fec3675ad6cc343c0b43b2dd864"
+    },
+    {
+      "path": "skills/nature-polishing/static/core/stance.md",
+      "sha256": "5aaa30bec7c2582e6267be107b9aa4d8085257e963a79fedeb951bc1ce19a66b"
+    },
+    {
+      "path": "skills/nature-polishing/static/core/failure-modes.md",
+      "sha256": "d7e8906fa67dc63bccb7585f207b5bf6978a4684ecc0bc8b2a45309830bbb414"
+    },
+    {
+      "path": "skills/nature-polishing/static/core/output-format.md",
+      "sha256": "23b067fe52a9b3a5c5323a920df8ae2a234cd26d799116107ed3af2a5e043576"
+    },
+    {
+      "path": "skills/nature-shared/core/terminology-ledger.md",
+      "sha256": "c8ff387fc55439dbec9835d624fb1c1e544cca06ae8d007f8e4f726f68080784"
+    },
+    {
+      "path": "skills/nature-shared/core/ethics.md",
+      "sha256": "065db5761d72c295eb1ed5c231deb0b0bcbb0f1065d530f994c044398bd75056"
+    },
+    {
+      "path": "skills/nature-writing/SKILL.md",
+      "sha256": "ce7c4d20329b96b03b0f0c0bb744411b1b4deaa7a7b69b90757705a83c195b12"
+    },
+    {
+      "path": "skills/nature-writing/manifest.yaml",
+      "sha256": "91004af376547a51b033e7e7aeab9fd81eb1fa727995afb9e8823a844e32925a"
+    },
+    {
+      "path": "skills/nature-writing/static/core/stance.md",
+      "sha256": "ebe691909f4aef282e0d976565fb08ec2b41e62b72f464629c9781d732c53326"
+    },
+    {
+      "path": "skills/nature-writing/static/core/workflow.md",
+      "sha256": "e02426a89e729d6f725d83a4ad41f8393a3aa0fcd968c7a0402a0e2b6b6293fd"
+    },
+    {
+      "path": "skills/nature-writing/static/core/output-format.md",
+      "sha256": "46d34afa2eed2162051ac265eb14a7ce04de8aa022348cd7ad96045fafdc3b68"
+    },
+    {
+      "path": "skills/nature-statistics/SKILL.md",
+      "sha256": "89d2a101fc45d7adf8ca327a6da4bda4a696d6364d7c36ead4f53413627a9b6f"
+    },
+    {
+      "path": "skills/nature-statistics/manifest.yaml",
+      "sha256": "f6e31015befcb92627d4c75545a200a2b81f52d144e4103f428142b9945bd40a"
+    },
+    {
+      "path": "skills/nature-statistics/references/statistical-reporting.md",
+      "sha256": "4b014328e17cfb06369b6a14fd9eee0d47408d6484c8b9e520fcbe481cb87f3a"
+    },
+    {
+      "path": "skills/nature-statistics/references/figure-statistics.md",
+      "sha256": "3956df164b07b60b44097c8e1c5cbbd3eb8e932eb68cce73a4576fe8e63bc632"
+    },
+    {
+      "path": "skills/nature-reviewer/SKILL.md",
+      "sha256": "977d5b3e452865e9903f2ae434907f805c64e2600665a993bc95a19e02820466"
+    },
+    {
+      "path": "skills/nature-reviewer/manifest.yaml",
+      "sha256": "10a8f17c2d3d06a4dfcd2c2e344a56662b0afeafada4ec7dfbadc2c3f2fde536"
+    },
+    {
+      "path": "skills/nature-reviewer/references/review-axes.md",
+      "sha256": "88eb4fec5afe162238dd380bedcba052e6f5fce2b9a67afd94b3fd483efc941f"
+    },
+    {
+      "path": "skills/nature-reviewer/references/role-boundaries.md",
+      "sha256": "1b5d09b4b8f9a1ef24bf3fdd49d7c0f2c4ea3db3834656193192341e2bf02b80"
+    },
+    {
+      "path": "skills/nature-paper-card/SKILL.md",
+      "sha256": "a71e3dbc446523e415ed4b896bed8ea60e0c598fb8655c587679d719648b68c9"
+    },
+    {
+      "path": "skills/nature-paper-card/manifest.yaml",
+      "sha256": "0feb08158b0cf0376fc0df93792c63544deff539769ff9086c48e287261f53c3"
+    },
+    {
+      "path": "skills/nature-paper-card/static/core/principles.md",
+      "sha256": "2af19631dcc1d0e2648d44e4841ee10ea9e5fd9d7c500fb1b5fda0609aa28e3c"
+    },
+    {
+      "path": "skills/nature-paper-card/static/core/output-contract.md",
+      "sha256": "3216e9520da78e7c5a9d59c36623fb0c2e72a36768433d6b6ef7afdfb608c959"
+    },
+    {
+      "path": "skills/nature-paper-card/references/card-schema.md",
+      "sha256": "68e60cc78d99106446809d94622bc679da767010f686ec422d29550a21a02d82"
+    },
+    {
+      "path": "skills/nature-response/SKILL.md",
+      "sha256": "a8283db56e73879413311cbcde1db4c72dd4390bbe21ab2f62f1f968610b5de1"
+    },
+    {
+      "path": "skills/nature-response/manifest.yaml",
+      "sha256": "a5f6c33760542c21ebf8789c7dccb1097653c309bfcce592a8bd76461c94cf06"
+    },
+    {
+      "path": "skills/nature-response/static/core/stance.md",
+      "sha256": "13e88e6a10a411cabc34a3340549606353bcf2ba6e0c6eb5966511b296782cce"
+    },
+    {
+      "path": "skills/nature-response/static/core/workflow.md",
+      "sha256": "455d0a663b662c9d867345e7ee55706e1b01cdbec9928b2edb5d457bed4eb625"
+    },
+    {
+      "path": "skills/nature-proposal-writer/SKILL.md",
+      "sha256": "9be8ae52f909969592529414fb6f5bb54059c8cbe520e78b53d22b297cef5e4a"
+    },
+    {
+      "path": "skills/nature-proposal-writer/manifest.yaml",
+      "sha256": "d15a161d029ea253742987f5bb84bbdd954fd682f5adf5d82d07c074a56e01b4"
+    },
+    {
+      "path": "skills/nature-proposal-writer/references/evaluation-rubric.md",
+      "sha256": "a95a195933cac761fb313f02ec385a79ad0a7f2e81b4ee26be7d776b27cd2b8a"
+    },
+    {
+      "path": "skills/nature-academic-search/SKILL.md",
+      "sha256": "3ed327e3e9c56cddfaa0e48ffb3503b1f9e27f917916013798ef57bf8131101a"
+    },
+    {
+      "path": "skills/nature-academic-search/manifest.yaml",
+      "sha256": "06ed4654398fed269f8ef95b99b867e4718f7a90889f8427484610750b41ff20"
+    },
+    {
+      "path": "skills/nature-academic-search/README.md",
+      "sha256": "4274cb9307a7410a3698d2c81c95c2798f91ea3f62d8542db199034104712c3e"
+    },
+    {
+      "path": "skills/nature-academic-search/static/core/tools.md",
+      "sha256": "a279e282a66786ac6b3548058c2f49ebb2562ce753ac4cd88c94f12989abfcf9"
+    },
+    {
+      "path": "skills/nature-academic-search/static/core/routing-and-ops.md",
+      "sha256": "3ab8e25cfc972af8e18a6929b8259ce058944212fb1fedcd536bfbc83398b54e"
+    },
+    {
+      "path": "skills/nature-citation/SKILL.md",
+      "sha256": "f0436639c2bcf966e8f8cdda6e06501b396bb32cc3b7cce57f67eb0cd7b5a44d"
+    },
+    {
+      "path": "skills/nature-citation/manifest.yaml",
+      "sha256": "024385463c48f722653d935e592d36766ebb00d2a35d7e138e1d87c72c0b8510"
+    },
+    {
+      "path": "skills/nature-citation/README.md",
+      "sha256": "f000e9cf8549450e8a0c42c911d36ee431c2b5130b327c8397b3d3e09c4c7950"
+    },
+    {
+      "path": "skills/nature-citation/static/core/principles.md",
+      "sha256": "f47358cc1389b7da9b3783aefbd8361ea448c24144728595417b5f595a8f86db"
+    },
+    {
+      "path": "skills/nature-citation/static/core/workflow.md",
+      "sha256": "a45e0cfbff85f209e562f006a546dd7f7ec273ab6c677dc0fc7222c353f75482"
+    },
+    {
+      "path": "skills/nature-citation/static/core/chinese-mode.md",
+      "sha256": "bd96a0bb93e42209def50af56d09a8deff0618847e8f9ddce96196421f5ca9c6"
+    },
+    {
+      "path": "skills/nature-data/SKILL.md",
+      "sha256": "4ef9c383411b069265901e9f157cb4d73861f42f6ddd28611084005e67eafa43"
+    },
+    {
+      "path": "skills/nature-data/manifest.yaml",
+      "sha256": "eb6fd2405975aa262a4ed754425d14c09130c30a016223838219d98c0ffefcb4"
+    },
+    {
+      "path": "skills/nature-data/README.md",
+      "sha256": "1aab4ad7731dbcca50a66c285664387e55995c2c571139ec6ede6d103d04bdfc"
+    },
+    {
+      "path": "skills/nature-data/static/core/stance.md",
+      "sha256": "fe0829bd6d7d21d284bc0b75c523ec8b9f4e28477ee07302cab471a363952237"
+    },
+    {
+      "path": "skills/nature-data/static/core/workflow.md",
+      "sha256": "51dfddc6406355ae3d0c926e95eeed823852159849d6941227d2bead3342de0e"
+    },
+    {
+      "path": "skills/nature-data/static/core/chinese-mode.md",
+      "sha256": "9d3cda4ad60a3e40b78b2ba9850bcde8ef3715992e363329983e13f3a88e2899"
+    },
+    {
+      "path": "skills/nature-experiment-log/SKILL.md",
+      "sha256": "1f7fffcbc950d4f60fcb5ad9f2aabe82246ebbd83bf29621a0e90c9ff4ec4b8b"
+    },
+    {
+      "path": "skills/nature-experiment-log/manifest.yaml",
+      "sha256": "8ea5cb5c335960015edcdbbdec56cd9f33cde472ef3b48157b03c390fc99450d"
+    },
+    {
+      "path": "skills/nature-experiment-log/README.md",
+      "sha256": "fd487dc7336b8b02445a48bd5d030304f00a06f4bce56bbee2a29483da1d0e9d"
+    },
+    {
+      "path": "skills/nature-experiment-log/references/example-log.md",
+      "sha256": "a8e40fd3af1c1b90de477fec9e16a2a97944022376eb99d9d788091cef4c0b2d"
+    },
+    {
+      "path": "skills/nature-downloader/SKILL.md",
+      "sha256": "0351f9069e77a4b027893592d295f3c511301bc7d2ec7d299ab49ee2c106be54"
+    },
+    {
+      "path": "skills/nature-downloader/manifest.yaml",
+      "sha256": "4992797107cce2d9adf71fa720553b2a21aebd2fa120bf8eee30f03391ac4340"
+    },
+    {
+      "path": "skills/nature-downloader/README.md",
+      "sha256": "87710a05f68900e984b5ee8a118c42f7c52881c53fab4be2943b324f1753bfaa"
+    },
+    {
+      "path": "skills/nature-literature-pipeline/SKILL.md",
+      "sha256": "1dcaa692457ec9c2be409cb7777f834a2db833788b2e9b680baf0e961126b01a"
+    },
+    {
+      "path": "skills/nature-literature-pipeline/manifest.yaml",
+      "sha256": "06655e1e5ff0a395f99758845926d540778a01d5682995a7032fdda340c87e20"
+    },
+    {
+      "path": "skills/nature-literature-pipeline/README.md",
+      "sha256": "9cbbbb2bfd0826644f4522a12d8c7811eccc8544e27be6971ec324d1830647ae"
+    },
+    {
+      "path": "skills/nature-literature-pipeline/references/scoring-system.md",
+      "sha256": "24721d52ede186d03e9d9574077f65bfe949d9f768c71f0e0fbc54808107d9fa"
+    },
+    {
+      "path": "skills/nature-image2ppt/SKILL.md",
+      "sha256": "0b49331f7b97e0751248c84506cada638f29ff44bb3023686f89a9f858748e9e"
+    },
+    {
+      "path": "skills/nature-image2ppt/manifest.yaml",
+      "sha256": "9009de241c41ed4f7b9e653c1d05daa96cb1cbdb52749041d5e25dedb8ad7daf"
+    },
+    {
+      "path": "skills/nature-image2ppt/README.md",
+      "sha256": "b3b604403e2f636089aa06ed02e75e4bba57832852524b89dc3087da00857114"
+    },
+    {
+      "path": "skills/nature-image2ppt/references/workflow.md",
+      "sha256": "7a881de0364ca9e40914f9424198117af0a7508cbb4499def7060509f3af8c42"
+    },
+    {
+      "path": "skills/nature-image2ppt/references/page-decision-tree.md",
+      "sha256": "d05e5fb9ac106b7968e852cf6bcc3e2370903f30891428bf625660cd90f2aa20"
+    },
+    {
+      "path": "skills/nature-image2ppt/references/region-decomposition.md",
+      "sha256": "136f9bff941ceb1f88a9bffadb9afb4a2e58fd0a98d462f06db0d20364d88de4"
+    },
+    {
+      "path": "skills/nature-image2ppt/references/object-routing.md",
+      "sha256": "7d91d6561a6667f317f5fdfbcca4d42b29860456aa80180fa284ff39bb2730bf"
+    },
+    {
+      "path": "skills/nature-paper2ppt/SKILL.md",
+      "sha256": "a8d0fd14ca0863602cfc76305467d0f5a6ac2c104abedd7f7e86dfcf46bf04cf"
+    },
+    {
+      "path": "skills/nature-paper2ppt/manifest.yaml",
+      "sha256": "4ce5380b647ac994523d353722aad5a12f4272f2b07535c9b2cad4266f9a9596"
+    },
+    {
+      "path": "skills/nature-paper2ppt/README.md",
+      "sha256": "495072ca7c8fa262d0863072a42f546acdfc560a2565304e0de8bc0589b6f969"
+    },
+    {
+      "path": "skills/nature-paper2ppt/static/core/principles.md",
+      "sha256": "60ee1383eeda78522588451c553d61d98ddc9bd51f95ab21140a3f18b9ffaa74"
+    },
+    {
+      "path": "skills/nature-paper2ppt/static/core/toolchain.md",
+      "sha256": "11770fe6bb7fee8e63129d06c7bf6c67cb86464c818d4018e6df7a0ee9b96306"
+    },
+    {
+      "path": "skills/nature-paper2ppt/static/core/workflow.md",
+      "sha256": "00a203b0ad7e8bdc19a9bdc5ca23863516c11115a4d45a27847f9a491fca6222"
+    },
+    {
+      "path": "skills/nature-paper2ppt/static/core/output-and-quality.md",
+      "sha256": "4bbbe2975346a459c0a9bcf007f72b82e2a6f085c94060a139f11807bd86a563"
+    },
+    {
+      "path": "skills/nature-paper-to-patent/SKILL.md",
+      "sha256": "b65243157addf3e4e38de4cb35136d95478c2c997bdd5600e6ae21f91f4d06f0"
+    },
+    {
+      "path": "skills/nature-paper-to-patent/manifest.yaml",
+      "sha256": "820d91b7bdd2ffc2172f7957ddaa6652ca4cd07ad599760c6cbcec07320bb63c"
+    },
+    {
+      "path": "skills/nature-paper-to-patent/README.md",
+      "sha256": "876de21f43cdc107eade856dc0d8a30ef9da977a72f249312715ba3f9a099592"
+    },
+    {
+      "path": "skills/nature-paper-to-patent/static/core/principles.md",
+      "sha256": "d2af37192ece5093c401deabe970b68524d7779ccf7dee0f265f2b3be373093c"
+    },
+    {
+      "path": "skills/nature-paper-to-patent/static/core/workflow.md",
+      "sha256": "1d6daa76607825a08a07354e162d1b81a958ab763522e60c4b3831f5ef72db90"
+    },
+    {
+      "path": "skills/nature-paper-to-patent/static/core/output-contract.md",
+      "sha256": "5e94a9dd4cf1446db23140a865d9cd814b50f5c74fcf147efdffa099b92bf139"
+    },
+    {
+      "path": "skills/nature-reader/SKILL.md",
+      "sha256": "999a5c1b116558133d0389ce6c1bbc3dc9cf5242d1be2870358789769d97a84e"
+    },
+    {
+      "path": "skills/nature-reader/manifest.yaml",
+      "sha256": "f287b0f61dd096467ee4f670fc9c752b972b9b5d56a5c21397d816c200256051"
+    },
+    {
+      "path": "skills/nature-reader/README.md",
+      "sha256": "2e0d2cb22a51c3ba6fe92d0da80dbf89d756c85448cadd9d3215b3e20f36750b"
+    },
+    {
+      "path": "skills/nature-reader/static/core/principles.md",
+      "sha256": "b4c0f9ee57b8d83ecee683e4b37637a331562b0b18cf77f249bf8c8975e1bd97"
+    },
+    {
+      "path": "skills/nature-reader/static/core/workflow.md",
+      "sha256": "8920654b3e23b6e8a6a729292ec92aab8340ef009421c6073656e4aaf21bb411"
+    },
+    {
+      "path": "skills/nature-reader/static/core/output-contract.md",
+      "sha256": "05d1ffda81d01c3241a7ff6ff3574243c3c967da942f3cd0f0fa12c32891be26"
+    },
+    {
+      "path": "skills/nature-ref-verifier/SKILL.md",
+      "sha256": "6a975074d7a1c62c00dd9e8c7367cd2af0ef9d573d6d6ce5ea12f70d9320a516"
+    },
+    {
+      "path": "skills/nature-ref-verifier/manifest.yaml",
+      "sha256": "fc496c04d7e1b7ffe7ad3e1ed513841234b8206ef2bf4e965643fd6e8a766d18"
+    },
+    {
+      "path": "skills/nature-ref-verifier/README.md",
+      "sha256": "57d07eebb059a5117c20b9626a4361f3648b0b6f031fb9c76ea018aca4a0ca5d"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "skills/nature-downloader/LICENSE",
+      "sha256": "ebb3defbe421c016c1d5f2ae18c53954a44236b51e81f12fa7aaff57905d3f66"
+    },
+    {
+      "path": "skills/nature-image2ppt/LICENSE",
+      "sha256": "9dcc2f222bd3717345d4a03f9c4a969779fd6f6812d527714b92a9e4810407d0"
+    }
+  ]
+}

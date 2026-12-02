@@ -1,0 +1,17 @@
+.attachment-list{display:flex;flex-wrap:wrap;gap:10px;margin:12px 16px 4px;max-height:250px;overflow-y:auto;overscroll-behavior:contain}
+.attachment-card{display:flex;align-items:flex-start;gap:10px;flex:1 1 240px;min-width:0;max-width:100%;padding:12px;border:1px solid #e2e8f3;border-radius:10px;background:#f8faff;color:#52647e;text-align:left}
+.attachment-file-icon{display:grid;place-items:center;flex:0 0 32px;height:38px;border:1px solid #d8e3f8;border-radius:7px;background:#eef3ff;color:#517aca;font-size:9px;font-weight:700;letter-spacing:.3px}
+.attachment-info{min-width:0;flex:1}
+.attachment-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600;line-height:1.6;color:#465975}
+.attachment-meta{font-size:10px;line-height:1.7;color:#8290a5}
+.attachment-status{font-size:11px;line-height:1.7;margin-top:3px;color:#66826e;overflow-wrap:anywhere}
+.attachment-parsing .attachment-status{color:#557fce}
+.attachment-error{border-color:#efd6d9;background:#fff9f9}
+.attachment-error .attachment-status{color:#b25d67}
+.attachment-warnings{padding:0;margin:5px 0 0;list-style:none;font-size:10px;line-height:1.7;color:#9c7c50;overflow-wrap:anywhere}
+.attachment-warnings li+li{margin-top:3px}
+.attachment-remove{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;padding:4px;border:0;border-radius:5px;background:transparent;color:#8b99ac;cursor:pointer}
+.attachment-remove:hover{background:#e9eef8;color:#486db0}
+.attachment-remove:focus-visible{outline:3px solid #9cbaff;outline-offset:2px}
+.attachment-remove svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media(max-width:480px){.attachment-list{margin:10px 12px 3px;gap:8px;max-height:220px}.attachment-card{flex-basis:100%;padding:10px}.attachment-name{font-size:12px}.attachment-warnings{font-size:10px}.attachment-remove{width:28px;height:28px;flex-basis:28px}}

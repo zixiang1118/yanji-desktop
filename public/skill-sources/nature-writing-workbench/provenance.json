@@ -1,0 +1,86 @@
+{
+  "repository": "https://github.com/Yuan1z0825/nature-skills",
+  "commit": "c6701dbea29afa7c596d029b957b7edc92130ea5",
+  "commitDate": "2026-11-22",
+  "repositoryStars": 54841,
+  "starsAsOf": "2026-11-24",
+  "starsScope": "GitHub repository names matching nature-skill, ordered by stars",
+  "starsSource": "https://api.github.com/search/repositories?q=nature-skill+in%3Aname&sort=stars&order=desc&per_page=5",
+  "license": "Apache-2.0",
+  "licenseFile": "LICENSE",
+  "adaptation": "Yanji uses reviewed writing, polishing, and self-review guidance adapted for the browser. The accompanying source files preserve the pinned upstream bytes for attribution and review.",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "skills/nature-polishing/SKILL.md",
+      "sha256": "9391b2a2487306cf2ed560377d4bc10c339fd2c220a79db278cb7f9d31e79023"
+    },
+    {
+      "path": "skills/nature-polishing/static/core/failure-modes.md",
+      "sha256": "d7e8906fa67dc63bccb7585f207b5bf6978a4684ecc0bc8b2a45309830bbb414"
+    },
+    {
+      "path": "skills/nature-polishing/static/core/stance.md",
+      "sha256": "5aaa30bec7c2582e6267be107b9aa4d8085257e963a79fedeb951bc1ce19a66b"
+    },
+    {
+      "path": "skills/nature-polishing/static/fragments/section/results.md",
+      "sha256": "3ddb6b36f22935f0afae2d45b754328c3117d5cd6a1805d595b93c35c101c3b0"
+    },
+    {
+      "path": "skills/nature-reviewer/references/review-axes.md",
+      "sha256": "88eb4fec5afe162238dd380bedcba052e6f5fce2b9a67afd94b3fd483efc941f"
+    },
+    {
+      "path": "skills/nature-reviewer/references/role-boundaries.md",
+      "sha256": "1b5d09b4b8f9a1ef24bf3fdd49d7c0f2c4ea3db3834656193192341e2bf02b80"
+    },
+    {
+      "path": "skills/nature-reviewer/SKILL.md",
+      "sha256": "8ca28cc8e8bda2b5254056940d2a696dc0d3cabcd5573cdec98ffc3cbd162610"
+    },
+    {
+      "path": "skills/nature-shared/core/ethics.md",
+      "sha256": "065db5761d72c295eb1ed5c231deb0b0bcbb0f1065d530f994c044398bd75056"
+    },
+    {
+      "path": "skills/nature-shared/core/terminology-ledger.md",
+      "sha256": "c8ff387fc55439dbec9835d624fb1c1e544cca06ae8d007f8e4f726f68080784"
+    },
+    {
+      "path": "skills/nature-writing/SKILL.md",
+      "sha256": "ce7c4d20329b96b03b0f0c0bb744411b1b4deaa7a7b69b90757705a83c195b12"
+    },
+    {
+      "path": "skills/nature-writing/static/core/workflow.md",
+      "sha256": "e02426a89e729d6f725d83a4ad41f8393a3aa0fcd968c7a0402a0e2b6b6293fd"
+    },
+    {
+      "path": "skills/nature-writing/static/fragments/section/abstract.md",
+      "sha256": "0f60dc39a2e0f9cccf043cef55ad9ce9d629f9397a8ffc58436dd0dd6dae8fc5"
+    },
+    {
+      "path": "skills/nature-writing/static/fragments/section/conclusion.md",
+      "sha256": "5287996cba0ef8f41a540abc4e50aae8e830a056a5de7188f6bc2b701ac78bd6"
+    },
+    {
+      "path": "skills/nature-writing/static/fragments/section/discussion.md",
+      "sha256": "345fe173d7f6138170d259028c5f015f9708ecfce45ced8645bf5d068bb00e22"
+    },
+    {
+      "path": "skills/nature-writing/static/fragments/section/experiments.md",
+      "sha256": "299182cbc369969f203237058bccf4abd439ca5459290fe075fe3a3be4ed1f5d"
+    },
+    {
+      "path": "skills/nature-writing/static/fragments/section/intro.md",
+      "sha256": "d8ca45bb0c12df3c4805460a9f1023b769ce05d99771a87652756229f4102450"
+    },
+    {
+      "path": "skills/nature-writing/static/fragments/section/method.md",
+      "sha256": "6e75016acd655da12a19cc90e89fd6c502997a86845c98151eb4b9aad5e3695f"
+    }
+  ]
+}

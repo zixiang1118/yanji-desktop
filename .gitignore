@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+*.log
+*.tsbuildinfo
+dist/
+.qa/
+release/
+/启动研迹.lnk
+/wrangler.local.json
+/毕业设计交付/
+/成片/

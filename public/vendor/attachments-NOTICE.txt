@@ -1,0 +1,28 @@
+Attachment parsing dependencies (reviewed 2026-10-19)
+
+pdfjs-dist 6.4.299 — Mozilla PDF.js — Apache-2.0
+https://github.com/mozilla/pdf.js
+https://mozilla.github.io/pdf.js/api/draft/module-pdfjsLib.html
+License: pdfjs-6.4.299/LICENSE; included CMaps/fonts retain their shipped licenses.
+2026-11-01: document parsing uses the official legacy/build API and Worker from
+the same pinned 6.4.299 tarball for cross-browser JavaScript compatibility.
+Both are unmodified; shared CMaps/fonts and local-only parsing are unchanged.
+
+mammoth 1.13.0 — Michael Williamson — BSD-2-Clause
+https://github.com/mwilliamson/mammoth.js
+License: mammoth-1.13.0/LICENSE. Official standalone browser distribution bundles dependencies.
+Only extractRawText is used; converted HTML is never inserted or returned.
+
+fflate 0.8.2 — Arjun Barrett — MIT
+https://github.com/101arrowz/fflate/tree/v0.8.2
+License: fflate-0.8.2/LICENSE. Used for bounded ZIP raw-DEFLATE verification.
+
+Files were downloaded from official npm registry tarballs, verified against pinned
+SHA-512 integrity values, and copied without running installation/build scripts.
+Per-file SHA-256 and original registry URLs are recorded in attachments-manifest.json.
+All runtime imports and PDF worker/resources use same-origin vendored paths.
+
+JSDoc binary Word 97–2003 reader, 0BSD, Alpaq92/JSDoc
+https://github.com/Alpaq92/JSDoc/tree/511b912bf8f9014f2a3d248bf5fb28138849e0a1
+License: jsdoc-511b912/LICENSE. Vendored from Git; the reader includes local
+checks on compound-file sector chains, directory names and text extents.

@@ -1,0 +1,13 @@
+.context-meter{position:relative;display:inline-flex;align-items:center;flex:0 0 auto;--context-meter-color:#a1a6b0}
+.composer-bottom>.context-meter{margin-left:auto}.composer-bottom>.context-meter+.kb-composer-context{margin-left:0!important}
+.context-meter[data-context-status="unknown"]{--context-meter-color:#90959f}.context-meter[data-context-status="warning"]{--context-meter-color:#c9ae78}.context-meter[data-context-status="exceeded"]{--context-meter-color:#dc9299}
+.context-meter-trigger{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0!important;border:0!important;border-radius:50%;background:transparent!important;color:var(--context-meter-color)!important;cursor:help;flex:0 0 auto}
+.context-meter-trigger:hover,.context-meter-trigger[aria-expanded="true"]{background:#ffffff0a!important}.context-meter-trigger:focus-visible{outline:2px solid #a595ff;outline-offset:3px}
+.context-meter-track,.context-meter-fill{fill:none;stroke-width:3}.context-meter-track{stroke:#ffffff23}.context-meter-fill{stroke:var(--context-meter-color);stroke-linecap:round;transform:rotate(-90deg);transform-origin:16px 16px}
+.context-meter[data-context-status="unknown"] .context-meter-track{stroke:var(--context-meter-color);opacity:.4}.context-meter[data-context-status="unknown"] .context-meter-fill{display:none}
+.context-meter-popover{position:fixed;inset:auto;margin:0;z-index:10000;box-sizing:border-box;width:max-content;max-width:calc(100vw - 24px);overflow:visible;border:0;border-radius:10px;padding:8px 12px;background:#414141;color:#f5f5f5;text-align:center;box-shadow:0 3px 12px #0002;font:500 13px/1.35 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:default}
+.context-meter-popover[hidden]{display:none!important}.context-meter-summary{white-space:nowrap}.context-meter-estimate{font-size:10px;font-weight:400;color:#d2d2d2}
+.context-meter-popover::after{content:"";position:absolute;left:var(--context-tooltip-arrow-x,50%);top:100%;transform:translateX(-50%);width:0;height:0;border:5px solid transparent;border-bottom:0;border-top-color:#414141}
+.context-meter-popover[data-context-placement="bottom"]::after{top:auto;bottom:100%;border:5px solid transparent;border-top:0;border-bottom-color:#414141}
+@media(max-width:480px){.context-meter-trigger{width:28px;height:28px}.context-meter-popover{padding:7px 10px;font-size:11px}.context-meter-estimate{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.context-meter *{transition:none!important;animation:none!important}}

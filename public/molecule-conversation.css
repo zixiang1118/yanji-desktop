@@ -1,0 +1,12 @@
+.molecule-inline-preview{position:relative;height:330px;min-height:240px;margin:12px 0;border:1px solid #e2e9f2;border-radius:10px;overflow:hidden;background:white;display:flex;align-items:center;justify-content:center}
+.molecule-inline-frame{width:100%;height:100%;border:0;display:block}
+.molecule-inline-note{position:absolute;bottom:0;left:0;right:0;margin:0;padding:7px 12px;background:#fffffff0;color:#6d809c;font-size:11px;text-align:center;pointer-events:none}
+.molecule-reply-note{margin:0 0 12px;color:#526985;white-space:pre-line}
+.molecule-chat-choices{display:grid;gap:8px;margin:12px 0}
+.molecule-chat-choices button{padding:12px;text-align:left;border:1px solid #cbdcf9;border-radius:9px;background:#f5f8ff;color:#234e93;cursor:pointer;line-height:1.65;overflow-wrap:anywhere}
+.molecule-chat-choices strong,.molecule-chat-choices small{display:block}
+.molecule-chat-choices small{color:#6b7f9b}
+.project-lab-card{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px;margin:22px 0;border:1px solid #d9e4f6;border-radius:14px;background:linear-gradient(110deg,#f1f6ff,#fff)}
+.project-lab-card h2{display:flex;align-items:center;gap:9px;font-size:21px;margin:11px 0 8px;color:#29486f}
+.project-lab-card h2 svg{width:23px;height:23px}.project-lab-card p{color:#5c728e;line-height:1.7;margin:0 0 7px}.project-lab-card small{color:#8190a5}.project-lab-card>button{flex:none}
+@media(max-width:700px){.project-lab-card{align-items:stretch;flex-direction:column;padding:18px;gap:14px}.molecule-inline-preview{height:270px}}

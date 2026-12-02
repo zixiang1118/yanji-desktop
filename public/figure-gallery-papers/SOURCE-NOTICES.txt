@@ -1,0 +1,108 @@
+科研参考图库：10 张选图来源记录
+核对日期：2026-10-31
+
+许可依据：https://proceedings.mlr.press/pmlr-license-agreement.html
+PMLR Publication Agreement 第 2 项：文章采用 Creative Commons Attribution 4.0 International License。
+第 3 项：署名须附原论文引用和 PMLR 原文链接。
+具体原论文页面、作者、年份均逐一核对；图片未重新裁切、调色或生成。
+图库来源：https://qwdwqfwq.github.io/topconf-paper-figure-gallery/
+
+Libra：总览与局部放大 | icml2024-0573
+Libra: Building Decoupled Vision System on Large Language Models
+Yifan Xu, Xiaoshan Yang, Yaguang Song, Changsheng Xu
+ICML 2024
+原文：https://proceedings.mlr.press/v235/xu24ab.html
+PDF：https://raw.githubusercontent.com/mlresearch/v235/main/assets/xu24ab/xu24ab.pdf
+图源：https://qwdwqfwq.github.io/topconf-paper-figure-gallery/images/icml/final/icml2024-0573.jpg
+许可：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+SHA256：53849edd4ff397f2b7276210b5f430c266d41e80c5e5924aeeaf94b872e0d325
+
+LLM-Modulo：双栏概念对照 | icml2024-0748
+Position: LLMs Can’t Plan, But Can Help Planning in LLM-Modulo Frameworks
+Subbarao Kambhampati, Karthik Valmeekam, Lin Guan, Mudit Verma, Kaya Stechly, Siddhant Bhambri, Lucas Paul Saldyt, Anil B Murthy
+ICML 2024
+原文：https://proceedings.mlr.press/v235/kambhampati24a.html
+PDF：https://raw.githubusercontent.com/mlresearch/v235/main/assets/kambhampati24a/kambhampati24a.pdf
+图源：https://qwdwqfwq.github.io/topconf-paper-figure-gallery/images/icml/final/icml2024-0748.jpg
+许可：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+SHA256：f04a30b9847626bd646bbc6ea08db7980253fcc44090b28f39ad2350a8a61af0
+
+BRIDGE：上下两层研究框架 | icml2025-0193
+BRIDGE: Bootstrapping Text to Control Time-Series Generation via Multi-Agent Iterative Optimization and Diffusion Modeling
+Hao Li, Yuhao Huang, C. Xu, Viktor Schlegel, Renhe Jiang, Riza Batista-Navarro, Goran Nenadić, Jiang Bian
+ICML 2025
+原文：https://proceedings.mlr.press/v267/li25ah.html
+PDF：https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25ah/li25ah.pdf
+图源：https://qwdwqfwq.github.io/topconf-paper-figure-gallery/images/icml/final/icml2025-0193.jpg
+许可：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+SHA256：471ca4ff26cb53b43b7b051a92cc3b8309b18c65dab131307d84183302bbe926
+
+G-Designer：多种拓扑并列展示 | icml2025-0573
+G-Designer: Architecting Multi-agent Communication Topologies via Graph Neural Networks
+Guibin Zhang, Yanwei Yue, Xiangguo Sun, Guancheng Wan, Miao Yu, Junfeng Fang, Kun Wang, Tianlong Chen, Dawei Cheng
+ICML 2025
+原文：https://proceedings.mlr.press/v267/zhang25cu.html
+PDF：https://raw.githubusercontent.com/mlresearch/v267/main/assets/zhang25cu/zhang25cu.pdf
+图源：https://qwdwqfwq.github.io/topconf-paper-figure-gallery/images/icml/final/icml2025-0573.jpg
+许可：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+SHA256：bc0914ab5dd79a19b35c0e9782053ef036c3d8a1bae701889a62285284acb2d7
+
+Memoria：三栏层级记忆结构 | icml2024-0608
+Memoria: Resolving Fateful Forgetting Problem through Human-Inspired Memory Architecture
+Sangjun Park, Jinyeong Bak
+ICML 2024
+原文：https://proceedings.mlr.press/v235/park24a.html
+PDF：https://raw.githubusercontent.com/mlresearch/v235/main/assets/park24a/park24a.pdf
+图源：https://qwdwqfwq.github.io/topconf-paper-figure-gallery/images/icml/final/icml2024-0608.jpg
+许可：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+SHA256：0e60120b95f6de5e7d757e03425c13f87de2d64fa437f988348eb85484388e5e
+
+Caduceus：并列模块与双分支结构 | icml2024-16
+Caduceus: Bi-Directional Equivariant Long-Range DNA Sequence Modeling
+Yair Schiff, Chia Hsiang Kao, Aaron Gokaslan, Tri Dao, Albert Gu, Volodymyr Kuleshov
+ICML 2024
+原文：https://proceedings.mlr.press/v235/schiff24a.html
+PDF：https://raw.githubusercontent.com/mlresearch/v235/main/assets/schiff24a/schiff24a.pdf
+图源：https://qwdwqfwq.github.io/topconf-paper-figure-gallery/images/icml/final/icml2024-16.jpg
+许可：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+SHA256：d8393cd9849ea9a4df09da28479bb2ffe04656401a1b1c9d8ce523106ef23d16
+
+DITTO：主流程与反馈优化 | icml2024-0273
+DITTO: Diffusion Inference-Time T-Optimization for Music Generation
+Zachary Novack, Julian Mcauley, Taylor Berg-Kirkpatrick, Nicholas J. Bryan
+ICML 2024
+原文：https://proceedings.mlr.press/v235/novack24a.html
+PDF：https://raw.githubusercontent.com/mlresearch/v235/main/assets/novack24a/novack24a.pdf
+图源：https://qwdwqfwq.github.io/topconf-paper-figure-gallery/images/icml/final/icml2024-0273.jpg
+许可：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+SHA256：d9a17abb78e823485ee21668a1b88af03c44675c2379bfe510259a24fed7011f
+
+图扩散混合：方法对比与演化序列 | icml2024-0425
+Graph Generation with Diffusion Mixture
+Jaehyeong Jo, Dongki Kim, Sung Ju Hwang
+ICML 2024
+原文：https://proceedings.mlr.press/v235/jo24b.html
+PDF：https://raw.githubusercontent.com/mlresearch/v235/main/assets/jo24b/jo24b.pdf
+图源：https://qwdwqfwq.github.io/topconf-paper-figure-gallery/images/icml/final/icml2024-0425.jpg
+许可：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+SHA256：0275d7bafdd83b0ece99eb3cebce2382b91f47c7b01a28a4def1df16f9eac05f
+
+EoH：三面板比较与细节展开 | icml2024-0337
+Evolution of Heuristics: Towards Efficient Automatic Algorithm Design Using Large Language Model
+Fei Liu, Tong Xialiang, Mingxuan Yuan, Xi Lin, Fu Luo, Zhenkun Wang, Zhichao Lu, Qingfu Zhang
+ICML 2024
+原文：https://proceedings.mlr.press/v235/liu24bs.html
+PDF：https://raw.githubusercontent.com/mlresearch/v235/main/assets/liu24bs/liu24bs.pdf
+图源：https://qwdwqfwq.github.io/topconf-paper-figure-gallery/images/icml/final/icml2024-0337.jpg
+许可：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+SHA256：6697b4f7506c7c29dd5b2db26272e31c25798091c57c3c9ddd5d078cd2809c42
+
+DoRA：分解、适配与合并 | icml2024-18
+DoRA: Weight-Decomposed Low-Rank Adaptation
+Shih-Yang Liu, Chien-Yi Wang, Hongxu Yin, Pavlo Molchanov, Yu-Chiang Frank Wang, Kwang-Ting Cheng, Min-Hung Chen
+ICML 2024
+原文：https://proceedings.mlr.press/v235/liu24bn.html
+PDF：https://raw.githubusercontent.com/mlresearch/v235/main/assets/liu24bn/liu24bn.pdf
+图源：https://qwdwqfwq.github.io/topconf-paper-figure-gallery/images/icml/final/icml2024-18.jpg
+许可：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+SHA256：19fd62360a27166fb9b0902e4ec8b978fbd5ccb3249f947ae30cf01a97192d75

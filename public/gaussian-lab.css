@@ -1,0 +1,186 @@
+#gaussian-lab-root {
+  font: inherit;
+  color: var(--ink);
+  --gl-secondary: #64748b;
+}
+#gaussian-lab-root [hidden] { display: none !important; }
+#gaussian-lab-root dialog {
+  position: fixed;
+  inset: 0;
+  width: min(1120px, calc(100vw - 40px));
+  height: min(880px, calc(100dvh - 40px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.6;
+  box-shadow: 0 22px 80px #24304730;
+}
+#gaussian-lab-root dialog[open] { display: flex; flex-direction: column; }
+#gaussian-lab-root dialog::backdrop { background: #1c2c4859; backdrop-filter: blur(3px); }
+#gaussian-lab-root svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#gaussian-lab-root .gl-header {
+  align-items: center;
+  flex: none;
+  margin: 0;
+  padding: 20px 24px 12px;
+}
+#gaussian-lab-root .gl-header .folder-icon { flex: none; }
+#gaussian-lab-root .gl-header > div { min-width: 0; }
+#gaussian-lab-root .gl-header h2 { margin: 0; line-height: 1.4; color: var(--ink); }
+#gaussian-lab-root .gl-header .gl-project { margin-top: 2px; overflow-wrap: anywhere; color: var(--gl-secondary); }
+#gaussian-lab-root .gl-header .icon-button { flex: none; align-self: flex-start; width: 34px; height: 34px; }
+#gaussian-lab-root nav.tabs { flex: none; padding: 0 24px 12px; border-bottom: 1px solid var(--line); }
+#gaussian-lab-root nav.tabs button { color: var(--gl-secondary); font-size: 13px; }
+#gaussian-lab-root nav.tabs button:hover { background: var(--sidebar); color: var(--ink); }
+#gaussian-lab-root nav.tabs button[aria-current="page"] { background: #ebf1fe; color: var(--blue); font-weight: 600; }
+#gaussian-lab-root .gl-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; background: var(--bg); }
+#gaussian-lab-root .gl-grid {
+  display: grid;
+  grid-template-columns: 206px minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+  padding: 22px 24px;
+}
+#gaussian-lab-root .gl-grid.gl-empty { grid-template-columns: minmax(0, 700px); justify-content: center; }
+#gaussian-lab-root dialog:has(.gl-empty) { width: min(780px, calc(100vw - 40px)); height: max-content; max-height: calc(100dvh - 40px); }
+#gaussian-lab-root aside { position: sticky; top: 16px; min-width: 0; max-height: 64dvh; padding: 0 2px; overflow: auto; }
+#gaussian-lab-root .gl-side-head, #gaussian-lab-root .gl-actions,
+#gaussian-lab-root .gl-inline, #gaussian-lab-root .gl-summary {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+#gaussian-lab-root .gl-side-head, #gaussian-lab-root .gl-summary { justify-content: space-between; }
+#gaussian-lab-root .gl-side-head { margin: 2px 0 12px; color: var(--gl-secondary); }
+#gaussian-lab-root .gl-side-head h3 { font-size: 13px; font-weight: 600; }
+#gaussian-lab-root .gl-side-head > span {
+  min-width: 20px; border-radius: 5px; background: #e8edf7; color: #566982; text-align: center; font-size: 11px;
+}
+#gaussian-lab-root .gl-main, #gaussian-lab-root .gl-comparison { display: grid; gap: 16px; min-width: 0; }
+#gaussian-lab-root .gl-comparison { padding: 22px 24px; }
+#gaussian-lab-root .gl-card, #gaussian-lab-root .gl-summary {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 2px 6px #24304704;
+}
+#gaussian-lab-root .gl-card > h3 { margin: 0 0 15px; font-size: 16px; font-weight: 600; }
+#gaussian-lab-root .gl-summary { border-color: #d9e4f6; background: linear-gradient(110deg,#f1f6ff,#fff); }
+#gaussian-lab-root .gl-summary h3 { margin: 2px 0; color: #29486f; font-size: 19px; overflow-wrap: anywhere; }
+#gaussian-lab-root .gl-summary p { color: var(--gl-secondary); font-size: 12px; }
+
+#gaussian-lab-root .gl-scroll button {
+  min-height: 35px; padding: 7px 12px;
+  border: 1px solid #dee5ef; border-radius: 8px; background: #fff; color: #475973;
+  font: inherit; font-size: 12px; line-height: 1.5;
+}
+#gaussian-lab-root .gl-scroll button:hover:not(:disabled) { border-color: #cddbf4; background: #f5f7fc; color: var(--blue-dark); }
+#gaussian-lab-root .gl-scroll button:disabled { cursor: not-allowed; }
+#gaussian-lab-root .gl-scroll button:is(.gl-primary, [data-gl="explain"]) {
+  justify-self: start; border-color: var(--blue); background: var(--blue); color: white; font-weight: 500;
+}
+#gaussian-lab-root .gl-scroll button:is(.gl-primary, [data-gl="explain"]):hover:not(:disabled) {
+  border-color: var(--blue-dark); background: var(--blue-dark); color: white; box-shadow: 0 3px 10px #2864e923;
+}
+#gaussian-lab-root .gl-scroll .gl-add {
+  width: 100%; margin-bottom: 10px; background: #fff; border-color: #dce5f7; color: var(--blue); font-weight: 600;
+}
+#gaussian-lab-root .gl-candidates { display: grid; gap: 5px; }
+#gaussian-lab-root .gl-candidates button {
+  display: grid; gap: 3px; padding: 9px 12px; border-color: transparent; background: transparent;
+  text-align: left; overflow-wrap: anywhere;
+}
+#gaussian-lab-root .gl-candidates button strong { font-weight: 550; }
+#gaussian-lab-root .gl-candidates button[aria-pressed="true"] { background: #e7eefc; color: var(--blue-dark); }
+#gaussian-lab-root .gl-scroll button[data-gl^="remove-"]:hover { color: #a9444d; background: #fff3f3; border-color: #eccfd1; }
+
+#gaussian-lab-root .gl-form, #gaussian-lab-root .gl-result { display: grid; min-width: 0; gap: 14px; }
+#gaussian-lab-root .gl-fields { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+#gaussian-lab-root label { display: grid; align-content: start; gap: 6px; min-width: 0; color: #586981; font-size: 12px; font-weight: 500; }
+#gaussian-lab-root :is(input,select,textarea) {
+  width: 100%; min-width: 0; min-height: 38px; padding: 8px 10px;
+  border: 1px solid #dee5ef; border-radius: 8px; background: #fff; color: var(--ink);
+  font: inherit; font-size: 13px; font-weight: 400;
+}
+#gaussian-lab-root input::placeholder, #gaussian-lab-root textarea::placeholder { color: #8895a7; }
+#gaussian-lab-root textarea { resize: vertical; line-height: 1.65; }
+#gaussian-lab-root input[type="file"] { padding: 5px 8px; }
+#gaussian-lab-root input[type="file"]::file-selector-button {
+  margin-right: 10px; padding: 4px 10px; border: 1px solid #dbe5f6; border-radius: 6px;
+  background: #eff4ff; color: #345caa; font: inherit; cursor: pointer;
+}
+#gaussian-lab-root .gl-check { display: flex; align-items: flex-start; gap: 8px; font-weight: 400; }
+#gaussian-lab-root .gl-check input { flex: none; width: 16px; height: 16px; min-height: 0; margin: 2px 0 0; accent-color: var(--blue); }
+#gaussian-lab-root .gl-inline { align-items: end; }
+#gaussian-lab-root .gl-hint, #gaussian-lab-root small, #gaussian-lab-root .gl-drop > span {
+  color: var(--gl-secondary); font-size: 12px; line-height: 1.7;
+}
+#gaussian-lab-root small { display: block; font-weight: 400; }
+#gaussian-lab-root details { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+#gaussian-lab-root summary { cursor: pointer; color: #44649c; font-size: 13px; font-weight: 500; }
+#gaussian-lab-root details p { margin: 7px 0; color: var(--gl-secondary); font-size: 13px; }
+#gaussian-lab-root details a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+#gaussian-lab-root .gl-drop, #gaussian-lab-root .gl-review { display: grid; gap: 8px; padding: 14px; border-radius: 9px; }
+#gaussian-lab-root .gl-drop { border: 1px dashed #b9cceb; background: #f7faff; }
+#gaussian-lab-root .gl-review { border: 1px solid #f0deb6; background: #fffaee; }
+#gaussian-lab-root .gl-warning, #gaussian-lab-root .gl-error { color: #a9444d; }
+#gaussian-lab-root ul.gl-warning { margin: 0; padding-left: 20px; }
+#gaussian-lab-root .gl-table-wrap { min-width: 0; max-width: 100%; margin-top: 8px; overflow-x: auto; }
+#gaussian-lab-root table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+#gaussian-lab-root th, #gaussian-lab-root td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+#gaussian-lab-root thead th { background: var(--sidebar); color: #5d6c82; font-weight: 550; white-space: nowrap; }
+#gaussian-lab-root .gl-scroll .gl-line {
+  padding: 0 2px; min-height: 24px; border: 0; background: transparent; color: var(--blue-dark);
+  font-size: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere;
+}
+#gaussian-lab-root .gl-lines { padding: 12px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--sidebar); white-space: pre; font: 12px/1.65 monospace; }
+#gaussian-lab-root .gl-freq { max-height: 16rem; overflow: auto; }
+#gaussian-lab-root .gl-trend { margin: 10px 0; padding: 10px 12px; border: 1px solid #dce6fa; border-radius: 8px; background: #f3f7ff; color: #355482; }
+#gaussian-lab-root .gl-explain { display: grid; justify-items: start; gap: 9px; margin-top: 15px; }
+#gaussian-lab-root .gl-answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+#gaussian-lab-root footer {
+  display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 24px; border-top: 1px solid var(--line); background: #fff; color: var(--gl-secondary); font-size: 12px;
+}
+#gaussian-lab-root footer output { text-align: right; overflow-wrap: anywhere; }
+#gaussian-lab-root :is(a,button,summary):focus-visible { outline: 2px solid #83a8f6; outline-offset: 2px; }
+@media (max-width: 740px) {
+  #gaussian-lab-root dialog, #gaussian-lab-root dialog:has(.gl-empty) {
+    width: calc(100vw - 16px); height: calc(100dvh - 16px); max-height: none; border-radius: 13px;
+  }
+  #gaussian-lab-root .gl-header { padding: 14px 15px 9px; }
+  #gaussian-lab-root nav.tabs { padding: 0 14px 9px; }
+  #gaussian-lab-root .gl-grid, #gaussian-lab-root .gl-comparison { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; padding: 12px; }
+  #gaussian-lab-root .gl-card, #gaussian-lab-root .gl-summary { padding: 15px; border-radius: 11px; }
+  #gaussian-lab-root aside { position: static; max-height: none; padding: 0; }
+  #gaussian-lab-root .gl-side-head { display: inline-flex; gap: 6px; margin: 0 0 9px; }
+  #gaussian-lab-root .gl-scroll .gl-add { width: auto; min-height: 30px; margin: 0 0 8px 12px; padding: 4px 10px; }
+  #gaussian-lab-root .gl-candidates { display: flex; overflow-x: auto; }
+  #gaussian-lab-root .gl-candidates button { flex: none; max-width: 160px; }
+  #gaussian-lab-root .gl-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #gaussian-lab-root .gl-comparison-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #gaussian-lab-root .gl-comparison-table, #gaussian-lab-root .gl-comparison-table tbody { display: grid; gap: 10px; }
+  #gaussian-lab-root .gl-comparison-table tbody tr {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border: 1px solid var(--line); border-radius: 9px; overflow: hidden;
+  }
+  #gaussian-lab-root .gl-comparison-table :is(td,th) { min-width: 0; padding: 7px 10px; border: 0; overflow-wrap: anywhere; }
+  #gaussian-lab-root .gl-comparison-table tbody th { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; background: var(--sidebar); }
+  #gaussian-lab-root .gl-comparison-table td:last-child { grid-column: 1 / -1; }
+  #gaussian-lab-root .gl-comparison-table td[data-label]::before { display: block; content: attr(data-label); color: var(--gl-secondary); font-size: 11px; }
+  #gaussian-lab-root footer { align-items: start; padding: 8px 14px; font-size: 11px; }
+  #gaussian-lab-root footer > span { flex: none; }
+}

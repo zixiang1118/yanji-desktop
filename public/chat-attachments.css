@@ -1,0 +1,132 @@
+/* Conversation composer */
+:is(#question-form, #thesis-chat-form).live-composer {
+  overflow: visible;
+  border: 1px solid #d6dbe2;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(24 35 50 / 5%);
+  transition: border-color .15s, box-shadow .15s;
+}
+:is(#question-form, #thesis-chat-form).live-composer:focus-within { border-color: #b4bdc9; box-shadow: 0 3px 14px rgb(24 35 50 / 8%); }
+#question-form.composer-drop-active { border-color: #5286d9; background: #f6f9ff; box-shadow: 0 0 0 3px #e6efff; }
+:is(#question-form #question, #thesis-chat-form #thesis-question) {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  field-sizing: content;
+  min-height: 54px;
+  max-height: min(26vh,180px);
+  height: auto;
+  margin: 0;
+  padding: 16px 18px 12px;
+  color: #222731;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  resize: none;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.55;
+}
+:is(#question-form #question, #thesis-chat-form #thesis-question)::placeholder { color: #78818d; }
+:is(#question-form, #thesis-chat-form) .composer-bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  min-width: 0;
+  gap: 5px;
+  padding: 2px 11px 10px;
+}
+:is(#question-form, #thesis-chat-form) .composer-bottom .composer-picker-trigger {
+  height: 32px;
+  padding: 0 6px;
+  gap: 4px;
+  color: #555e69;
+  line-height: 1.3;
+  font-size: 12px;
+}
+:is(#question-form, #thesis-chat-form) .composer-picker-trigger:hover, :is(#question-form, #thesis-chat-form) .composer-picker-trigger[aria-expanded=true] { background: #f3f4f6; color: #20252b; }
+:is(#question-form, #thesis-chat-form) .composer-picker-chevron { color: #9097a1; }
+:is(#question-form, #thesis-chat-form) button:focus-visible, .attachment-open:focus-visible, .attachment-remove:focus-visible { outline: 2px solid #527db5; outline-offset: 2px; }
+:is(#question-form, #thesis-chat-form) :is(.attachment-plus-button, .send-button, .stop-button) {
+  display: inline-grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; margin: 0; padding: 0; border-radius: 50%;
+}
+:is(#question-form, #thesis-chat-form) .attachment-plus-button { color: #525b66; background: transparent; border: 0; }
+:is(#question-form, #thesis-chat-form) .attachment-plus-button:hover, :is(#question-form, #thesis-chat-form) .attachment-plus-button[aria-expanded=true] { background: #f1f3f5; color: #21262d; }
+:is(#question-form, #thesis-chat-form) .attachment-plus-button svg { width: 20px; height: 20px; }
+:is(#question-form, #thesis-chat-form) :is(.send-button, .stop-button) { background: #242930; color: white; border: 0; }
+:is(#question-form, #thesis-chat-form) .send-button:disabled { background: #e8ebee; color: #9097a1; opacity: 1; }
+:is(#question-form, #thesis-chat-form) .send-button:not(:disabled):hover, :is(#question-form, #thesis-chat-form) .stop-button:hover { background: #0f1115; }
+:is(#question-form, #thesis-chat-form) .send-button svg { width: 18px; height: 18px; }
+:is(#question-form, #thesis-chat-form) .composer-bottom .model-control { flex: 0 1 auto; min-width: 0; max-width: min(270px,38%); }
+:is(#question-form, #thesis-chat-form) .model-picker-trigger { max-width: 100%; }
+#question-form .kb-composer-context, #question-form .kb-context-select { display: flex; flex: 0 1 auto; min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; }
+#question-form .kb-composer-context { margin-left: auto; }
+#question-form .kb-scope-trigger { flex: 0 1 auto; }
+#question-form .kb-scope-trigger > svg:first-child { width: 15px; height: 15px; }
+#question-form .skill-combination-hint { max-width: initial; margin: 11px 15px 0; }
+#question-form .figure-reference-tray { border-radius: 19px 19px 0 0; }
+.composer-picker[aria-label="添加文件与工具"] { width: fit-content; }
+.composer-picker[aria-label="添加文件与工具"] .composer-picker__item { color: #343b46; }
+.composer-picker[aria-label="添加文件与工具"] svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
+
+/* Files take just one row in the composer. The dialog holds their full metadata. */
+#question-form .attachment-list, .sent-attachments.attachment-chips {
+  display: flex; align-items: center; flex-wrap: nowrap; min-width: 0; gap: 6px;
+}
+#question-form .attachment-list {
+  max-height: none; margin: 10px 10px -3px; padding: 2px;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; overscroll-behavior-x: contain;
+}
+#question-form .attachment-card, .sent-attachments .attachment-card {
+  display: inline-flex; align-items: center; flex: 0 0 auto; min-width: 0; max-width: min(270px,100%); padding: 0; gap: 0;
+  border: 1px solid #e0e3e7; border-radius: 9px; background: #fafbfc;
+}
+.attachment-card .attachment-open {
+  display: inline-flex; align-items: center; flex: 1 1 auto; gap: 7px; min-width: 0; min-height: 36px; margin: 0; padding: 4px 8px;
+  border: 0; border-radius: 8px; background: transparent; color: #343b46; text-align: left;
+}
+.attachment-card .attachment-open:not(:disabled):hover, .attachment-card .attachment-remove:hover { background: #eef1f4; }
+.attachment-card .attachment-file-icon {
+  display: grid; place-items: center; flex: 0 0 31px; width: 31px; height: 24px; color: #51626c;
+  background: #e8edf0; border: 0; border-radius: 5px; font: 650 8px/1 system-ui,sans-serif; letter-spacing: .02em;
+}
+.attachment-card .file-pdf { color: #994442; background: #f7e8e7; }
+.attachment-card .file-word { color: #315fa5; background: #e6edf9; }
+.attachment-card .attachment-info { display: block; min-width: 0; overflow: hidden; }
+.attachment-card .attachment-name, .attachment-card .attachment-status { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.attachment-card .attachment-name { color: #323944; font-size: 12px; line-height: 1.45; font-weight: 500; }
+.attachment-card .attachment-status { font-size: 10px; color: #82551b; line-height: 1.2; margin: 1px 0 0; }
+.attachment-card.attachment-error .attachment-status { color: #ac3838; }
+.attachment-card.attachment-parsing .attachment-status { color: #596b81; }
+.attachment-card .attachment-remove { width: 24px; height: 26px; flex: 0 0 24px; padding: 4px; margin: 0 3px 0 -3px; color: #727c88; background: transparent; }
+.attachment-remove svg { width: 13px; height: 13px; }
+.sent-attachments { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; max-width: 100%; }
+.sent-attachments.attachment-chips { flex-wrap: wrap; white-space: normal; }
+.sent-attachment { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; text-align: left; }
+.sent-attachments > .sent-attachment { padding: 6px 9px; border-radius: 7px; border: 1px solid #d9e1ea; background: #f9fafc; }
+.sent-attachments > .sent-attachment svg { flex: 0 0 15px; width: 15px; height: 15px; }
+.sent-attachments > .sent-attachment span { overflow-wrap: anywhere; }
+.attachment-preview { min-width: 0; padding: 18px 22px; }
+.attachment-detail-tools, .attachment-detail-paging { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.attachment-detail-tools { flex-wrap: wrap; }
+.attachment-detail-tools > span { flex: 1 1 180px; }
+.attachment-detail-tools > button { flex: 0 0 auto; white-space: nowrap; }
+.attachment-detail-tools > span, .attachment-detail-paging label { color: #59636f; font-size: 12px; }
+.attachment-detail-notes { margin: 12px 0 0; padding-left: 16px; color: #876024; font-size: 12px; line-height: 1.5; }
+.attachment-detail-text { box-sizing: border-box; max-height: 45vh; margin: 14px 0 0; padding: 14px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: #f7f8fa; border: 1px solid #e3e6ea; border-radius: 8px; color: #343b46; font: 13px/1.65 system-ui,sans-serif; }
+.attachment-detail-paging { justify-content: center; margin-top: 12px; }
+.attachment-detail-paging button, .attachment-detail-paging input { border: 1px solid #d6dbe1; border-radius: 5px; padding: 3px 7px; background: white; color: #505a65; font-size: 12px; }
+.attachment-detail-paging button:disabled { opacity: .45; }
+.attachment-detail-paging input { width: 52px; }
+.modal:has(.attachment-preview) .modal-header > div:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+@media(max-width:760px) {
+  :is(#question-form, #thesis-chat-form) .composer-bottom { gap: 2px; padding: 1px 7px 7px; }
+  :is(#question-form, #thesis-chat-form) .composer-bottom .model-control { max-width: min(200px,50%); }
+  :is(#question-form, #thesis-chat-form) .composer-bottom .composer-picker-trigger { padding: 0 3px; font-size: 11px; }
+  :is(#question-form #question, #thesis-chat-form #thesis-question) { min-height: 48px; padding: 12px 14px 8px; font-size: 16px; }
+  #question-form .kb-scope-trigger > .composer-picker-label, #question-form .kb-scope-trigger > .composer-picker-chevron { display: none; }
+  #question-form .composer-bottom .kb-scope-trigger { width: 30px; justify-content: center; }
+  #question-form .attachment-list { margin: 8px 8px -2px; }
+  .attachment-preview { padding: 15px; }
+}

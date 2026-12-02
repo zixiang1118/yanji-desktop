@@ -1,0 +1,15 @@
+.academic-manuscript { flex: 1; min-width: 0; }
+.academic-manuscript .thesis-document-work { position: relative; }
+.academic-manuscript .thesis-chapter { display: block; min-height: 34px; margin-block: 2px; padding: 7px 10px; text-align: start; font-size: 13px; line-height: 1.5; }
+.academic-manuscript .thesis-chapter[aria-current="true"] { color: var(--tw-accent-text); background: var(--tw-soft); }
+.academic-manuscript .thesis-paper-title { font-family: var(--thesis-paper-title-font); font-size: var(--thesis-paper-title-size); font-weight: var(--thesis-paper-title-weight); }
+.academic-manuscript .academic-manuscript-section-title { font-family: var(--thesis-section-title-font); font-size: var(--thesis-section-title-size); font-weight: var(--thesis-section-title-weight); margin: 1.5em 0 .8em; }
+.academic-manuscript-status { color: var(--tw-muted); font-size: 12px; }
+.academic-manuscript-section-picker { display: none; align-items: center; gap: .5em; color: var(--tw-muted); font-size: 13px; }
+.academic-manuscript-section-picker select { max-width: 46vw; border: 1px solid var(--tw-edge); border-radius: 5px; padding: 4px; background: var(--tw-panel); color: var(--tw-ink); }
+.academic-manuscript .thesis-prose :is(td,th) { border: 1px solid var(--tw-line); padding: 4px 8px; }
+.academic-manuscript .thesis-prose .tableWrapper { overflow-x: auto; }
+.academic-manuscript .thesis-prose td > p, .academic-manuscript .thesis-prose th > p { text-indent: 0; }
+@container thesis-workbench (width <= 800px) {
+  .academic-manuscript-section-picker { display: flex; }
+}

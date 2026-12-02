@@ -1,0 +1,446 @@
+/* ClawsGO-inspired research workspace. Load after the existing feature styles. */
+:root {
+  color-scheme: dark;
+  --bg: #171717;
+  --sidebar: #141414;
+  --ink: #f5f5f5;
+  --muted: #a3a3a3;
+  --line: #ffffff14;
+  --blue: #a595ff;
+  --blue-dark: #8c7beb;
+  --surface: #202020;
+  --surface-raised: #262626;
+  --surface-hover: #303030;
+  --dim: #919191;
+  --accent-soft: #a595ff18;
+  --radius: 16px;
+  --shadow: 0 16px 50px #00000030;
+  --border: var(--line);
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+html, body, #app { min-height: 100%; background: var(--bg); color: var(--ink); }
+body { font-size: 14px; letter-spacing: 0; -webkit-font-smoothing: antialiased; }
+* { scrollbar-width: thin; scrollbar-color: #424242 transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #424242; border-radius: 99px; }
+::selection { background: #a595ff55; color: #fff; }
+[hidden] { display: none !important; }
+:is(button, a, input, textarea, select):focus-visible { outline-color: var(--blue); }
+input:focus, textarea:focus, select:focus {
+  border-color: #a595ff80 !important;
+  box-shadow: 0 0 0 3px #a595ff18;
+}
+input, textarea, select { accent-color: var(--blue); color-scheme: dark; }
+input::placeholder, textarea::placeholder { color: var(--dim); opacity: 1; }
+select option { background: var(--surface-raised); color: var(--ink); }
+
+/* The shell follows the reference's quiet 264px navigation and 56px header. */
+#app .sidebar {
+  width: 264px;
+  padding: 14px 12px 12px;
+  background: var(--sidebar);
+  border-color: var(--line);
+  gap: 0;
+  overflow-x: hidden;
+}
+.brand-row { display: flex; flex: none; align-items: center; gap: 8px; padding: 4px 6px 17px; }
+#app .brand { flex: 1; min-width: 0; gap: 9px; padding: 0; }
+#app .brand-mark {
+  width: 30px; height: 30px; border-radius: 9px;
+  background: linear-gradient(135deg, #7b6cff, #ba64e9 60%, #f58bcb);
+  color: #fff; box-shadow: none;
+}
+#app .brand-mark svg { width: 20px; height: 20px; }
+#app .brand-name { font-size: 19px; font-weight: 650; letter-spacing: .5px; color: var(--ink); }
+#app .brand-en { font-size: 9px; letter-spacing: 1.3px; color: var(--muted); margin-top: 1px; }
+.sidebar-collapse { display: grid; place-items: center; width: 30px; height: 30px; padding: 6px; border-radius: 8px; color: var(--muted); }
+.sidebar-collapse svg { width: 17px; height: 17px; }
+.sidebar-collapse:hover { background: var(--surface-raised); color: var(--ink); }
+#app .new-chat {
+  display: flex; align-items: center; justify-content: flex-start; gap: 10px;
+  height: 42px; min-height: 42px; padding: 0 12px; margin: 0 0 14px;
+  border: 0; border-radius: 11px;
+  background: #e8e8e8; color: #171717; box-shadow: none;
+  font-size: 13px; font-weight: 600; line-height: 20px; text-align: left;
+}
+#app .new-chat svg { width: 18px; height: 18px; flex: 0 0 18px; }
+#app .new-chat > span { display: block; min-width: 0; }
+#app .new-chat:hover { background: #fff; }
+#app .sidebar .nav-label { margin: 3px 0 8px; padding: 0 10px; color: var(--dim); font-size: 10px; letter-spacing: 1px; }
+#app .nav-item { padding: 10px 12px; gap: 10px; margin-bottom: 3px; border-radius: 9px; color: var(--muted); font-size: 13px; }
+#app .nav-item svg { width: 18px; height: 18px; color: var(--dim); }
+#app .nav-item:hover, #app .sidebar-chat:hover { background: #242424; color: var(--ink); }
+#app .nav-item.active, #app .sidebar-chat.is-current { background: var(--surface-raised); color: var(--ink); font-weight: 500; }
+#app .nav-item.active svg { color: var(--blue); }
+#app .nav-item.active::before { display: none; }
+#app :is(.nav-count, .nav-item .history-count) { color: var(--dim); background: #ffffff09; border-radius: 5px; }
+#app .nav-item.active :is(.nav-count, .history-count) { color: var(--muted); background: #ffffff0a; }
+#app :is(.sidebar-divider, .sidebar-history-section, .sidebar-history-list) { border-color: var(--line); }
+#app .sidebar-divider { margin: 16px 10px; background: var(--line); }
+#app .sidebar-history { padding-left: 15px; max-height: min(30dvh, 280px); scrollbar-color: #424242 transparent; }
+#app :is(.sidebar-chat, .mini-project) { color: var(--muted); }
+#app :is(.sidebar-chat-delete, .sidebar-history-empty, .project-nav-title) { color: var(--dim); }
+#app .sidebar-chat-delete:hover { color: #ffa3ad; background: #ff899a14; }
+#app .sidebar-bottom { padding-top: 14px; }
+#app .profile { padding: 10px 6px 0; gap: 7px; border-top: 1px solid var(--line); }
+#app .profile-account { border-radius: 9px; }
+#app .profile-account:hover { background: var(--surface); }
+#app .avatar { width: 30px; height: 30px; border: 0; color: #fff; background: linear-gradient(135deg, #8872ff, #4699ed); }
+#app .profile-name { color: var(--ink); font-size: 12px; }
+#app :is(.profile-status, .profile-team) { color: var(--dim); font-size: 10px; }
+#app .shell { margin-left: 264px; background: var(--bg); min-width: 0; }
+#app .topbar {
+  height: 56px; min-height: 56px; padding: 0 24px; gap: 12px;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.workspace-crumb { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.workspace-section { flex-shrink: 0; color: var(--dim); font-size: 12px; white-space: nowrap; }
+#app .workspace-crumb > svg { width: 12px; height: 12px; color: #626262; }
+.workspace-title { min-width: 0; color: #dedede; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#app .topbar-tool { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 31px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+#app .topbar-tool svg { width: 14px; height: 14px; }
+#app .topbar-tool:hover { color: var(--ink); background: var(--surface-raised); }
+#app .top-actions { margin-left: auto; gap: 8px; flex-shrink: 0; }
+#app :is(.icon-button, .text-button) { color: var(--muted); }
+#app .icon-button { border-radius: 8px; }
+#app .icon-button:hover { color: var(--ink); background: var(--surface-raised); }
+#app .text-button:hover { color: var(--blue); }
+#app .workspace-topbar .secondary-button { height: 31px; padding: 0 11px; border-radius: 9px; font-size: 12px; }
+.desktop-nav-launch, #app .mobile-nav-launch { display: none; }
+.desktop-nav-launch { place-items: center; width: 30px; height: 30px; padding: 6px; border-radius: 8px; color: var(--muted); }
+.desktop-nav-launch:hover { color: var(--ink); background: var(--surface-raised); }
+html[data-sidebar-collapsed="true"] #app .sidebar { transform: translateX(-100%); visibility: hidden; }
+html[data-sidebar-collapsed="true"] #app .shell { margin-left: 0; }
+html[data-sidebar-collapsed="true"] .desktop-nav-launch { display: inline-grid; }
+#app .content { padding: 30px 36px; }
+#app .shell .chat-workspace { height: calc(100dvh - 56px); min-height: 0; max-width: none; padding: 20px 36px 16px; }
+
+/* Welcome and conversation share the real research composer. */
+#app .chat-workspace .conversation-scroll { padding: 12px 4px 24px; scrollbar-color: #424242 transparent; }
+#app .conversation-inner { max-width: 860px; }
+#app .welcome-scroll.conversation-scroll { display: flex; padding: 28px 6px; }
+.research-welcome { width: min(720px, 100%); margin: auto; padding: 12px 0; flex: none; }
+.welcome-eyebrow { display: block; margin-bottom: 14px; color: var(--dim); font-size: 10px; font-weight: 500; letter-spacing: .12em; line-height: 1.5; }
+#app .research-welcome .conversation-empty { flex: none; padding: 0 0 24px; }
+#app .research-welcome .empty-chat-mark { display: none; }
+#app .conversation-empty h1 { color: var(--ink); font-size: 27px; font-weight: 600; letter-spacing: -.6px; line-height: 1.5; }
+#app .conversation-empty p { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 9px 0 0; max-width: 620px; }
+#app .conversation-composer { max-width: 860px; }
+#app .research-welcome .conversation-composer { max-width: 720px; }
+:is(#question-form, #academic-chat-form, #thesis-chat-form).live-composer {
+  border: 1px solid var(--line); border-radius: 20px;
+  background: var(--surface-raised); box-shadow: none; overflow: hidden;
+}
+:is(#question-form, #academic-chat-form, #thesis-chat-form).live-composer:focus-within { border-color: #ffffff2b; box-shadow: 0 0 0 3px #a595ff14; }
+:is(#question-form, #academic-chat-form).composer-drop-active { border-color: var(--blue); background: #2b2736; box-shadow: 0 0 0 3px #a595ff18; }
+:is(#question-form #question, #academic-chat-form #academic-instruction, #thesis-chat-form #thesis-question) { min-height: 76px; height: 76px; padding: 17px 18px 8px; color: var(--ink); font-size: 14px; line-height: 1.8; background: transparent; }
+.research-welcome #question-form #question { min-height: 88px; height: 88px; }
+:is(#question-form #question, #academic-chat-form #academic-instruction, #thesis-chat-form #thesis-question)::placeholder { color: var(--dim); }
+#question-form .composer-context-bar { padding: 8px 15px; border-color: var(--line); color: var(--muted); background: #ffffff02; }
+#question-form :is(.kb-composer-context, .kb-context-select, .skill-combination-hint) { color: var(--muted); background: transparent; border-color: var(--line); }
+#question-form :is(.kb-context-select > span, .kb-context-select svg, .kb-context-manage, .skill-hint-output) { color: var(--dim); }
+:is(#question-form, #academic-chat-form, #thesis-chat-form) .composer-bottom { padding: 6px 12px 12px; gap: 7px; align-items: center; }
+:is(#question-form, #academic-chat-form, #thesis-chat-form) .composer-bottom .composer-picker-trigger { color: #cecece; border-radius: 8px; padding: 6px 8px; }
+:is(#question-form, #academic-chat-form, #thesis-chat-form) .composer-picker-trigger:hover, :is(#question-form, #academic-chat-form, #thesis-chat-form) .composer-picker-trigger[aria-expanded="true"] { color: var(--ink); background: #ffffff0b; }
+:is(#question-form, #academic-chat-form, #thesis-chat-form) .composer-picker-chevron { color: var(--dim); }
+:is(#question-form, #academic-chat-form, #thesis-chat-form) .model-control { max-width: 270px; }
+:is(#question-form, #academic-chat-form, #thesis-chat-form) .model-picker-trigger { max-width: 255px; font-size: 12px; }
+:is(#question-form, #academic-chat-form, #thesis-chat-form) .model-picker-trigger::before { content: ""; display: inline-block; width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--blue); }
+:is(#question-form, #academic-chat-form, #thesis-chat-form) :is(.attachment-plus-button, .prompt-enhance-button) { width: 32px; height: 32px; border-radius: 9px; color: var(--muted); background: transparent; }
+:is(#question-form, #academic-chat-form, #thesis-chat-form) :is(.attachment-plus-button:hover, .attachment-plus-button[aria-expanded="true"], .prompt-enhance-button:hover:not(:disabled)) { color: var(--ink); background: #ffffff0c; }
+:is(#question-form, #academic-chat-form, #thesis-chat-form) :is(.send-button, .stop-button) { width: 32px; height: 32px; border-radius: 50%; background: #e8e8e8; color: #171717; box-shadow: none; flex-shrink: 0; }
+:is(#question-form, #academic-chat-form, #thesis-chat-form) :is(.send-button:not(:disabled):hover, .stop-button:hover) { background: #fff; }
+:is(#question-form, #academic-chat-form, #thesis-chat-form) .send-button:disabled { background: #e8e8e8; color: #171717; opacity: .3; }
+:is(#question-form, #academic-chat-form, #thesis-chat-form) .stop-button span { background: #171717; }
+#question-form :is(.prompt-enhance-status, .composer-shortcut) { color: var(--dim); }
+#question-form .prompt-enhance-status > button { color: var(--blue); }
+#app .chat-footnote { color: var(--dim); font-size: 10px; padding-top: 10px; }
+#app .chat-footnote span { color: #626262; }
+.research-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 0; }
+.research-chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 12px; }
+.research-chip:hover { color: var(--ink); background: var(--surface-raised); border-color: #ffffff24; }
+.research-chip svg { width: 14px !important; height: 14px !important; }
+.welcome-note { display: flex; align-items: center; justify-content: center; gap: 5px; color: var(--dim); font-size: 10px; text-align: center; line-height: 1.8; margin-top: 16px; }
+#app .welcome-note svg { width: 12px; height: 12px; }
+#app .conversation-toolbar { border-color: var(--line); }
+#app .conversation-toolbar > div:first-child { color: var(--muted); }
+#app .chat-avatar { background: transparent; color: var(--blue); }
+#app .chat-message.user .chat-avatar { display: none; }
+#app .message-content { color: #dedede; background: var(--surface); border-color: var(--line); border-radius: 0 15px 15px 15px; box-shadow: none; }
+#app .conversation-inner .chat-message.user .message-content { background: #2a2a2a; border-color: transparent; color: var(--ink); border-radius: 16px 16px 4px 16px; min-width: 0; }
+#app :is(.reply-text, .message-content .chat-markdown) { color: #dedede; }
+#app :is(.reply-model, .reply-status, .thinking-indicator) { color: var(--dim); }
+#app .message-content :is(p, ul, ol) { color: inherit; }
+#app .message-actions { border-color: var(--line); }
+#app .message-actions button { color: var(--dim); }
+#app .message-actions button:hover { color: var(--blue); }
+.chat-markdown code { background: #ffffff0a; color: #d3c8ff; }
+.chat-markdown pre { background: #121212; border-color: var(--line); color: #ddd; }
+.chat-markdown pre code { background: none; color: inherit; }
+.chat-markdown :is(table, th, td) { border-color: var(--line); }
+.chat-markdown table { background: var(--surface); }
+.chat-markdown th { background: var(--surface-raised); color: var(--ink); }
+.chat-markdown blockquote { color: var(--muted); border-color: #a595ff55; }
+.chat-markdown a, #app .message-content .kb-inline-citation { color: var(--blue); }
+.chat-markdown a:hover { color: #c8bdff; }
+
+/* Shared surfaces keep older feature pages visually consistent. */
+:is(#app, #modal-root) :is(
+  .quick-card, .project-card, .agenda-card, .section-panel, .record, .experiment-card,
+  .skill-card, .stats-strip, .detail-banner, .plan-list, .empty, .storage-card,
+  .modal, .settings-model-card, .settings-data-panel, .configured-model,
+  .model-preset-card, .model-empty, .model-use-choice,
+  .kb-document, .kb-stats, .kb-empty, .kb-sidebar-stats > div, .kb-hit,
+  .ka-panel, .ka-progress, .ka-coverage, .ka-reading-queue,
+  .cell-detail, .cell-empty, .figure-skill-card, .figure-output,
+  .skill-combination-summary, .figure-design-summary, .figure-work-metrics > div,
+  .fg-card, .molecule-card, .atcc-result, .attachment-detail-text
+) { background: var(--surface); border-color: var(--line); color: var(--ink); box-shadow: none; }
+:is(#app, #modal-root) :is(.project-card, .record, .kb-document, .model-preset-card, .fg-card):hover { background: #232323; border-color: #ffffff26; box-shadow: none; }
+:is(#app, #modal-root) :is(h1, h2, h3, h4, h5, h6, strong, b, legend) { color: var(--ink); }
+:is(#app, #modal-root) :is(
+  .description, .project-meta, .project-card-footer, .record p, .record-meta,
+  .hero p, .page-heading p, .section-panel p, .experiment-card p,
+  .exp-foot, .skill-card p, .hello-line, .breadcrumb, .breadcrumb .current,
+  .stat span, .task-project, .daily-note p, .footer, .footer button,
+  .form-field label, .form-field small, .modal-header p, .about-content p,
+  .form-info, .input-help, .empty-mini, .notice-item, .team-identity legend,
+  .team-identity-note, .team-role-option small, .team-auth-switch,
+  .settings-section-title p, .settings-card-head p, .settings-reading-label,
+  .settings-reading-help, .settings-model-note, .settings-data-copy p,
+  .settings-model-label, .settings-model-row small, .settings-card-actions,
+  .model-screen-heading p, .model-preset-heading p, .model-preset-card small,
+  .configured-model-main > span, .configured-model-main small,
+  .model-form-intro p, .model-form-help, .model-privacy-note,
+  .model-use-choice small, .model-settings-note, .model-key-explanation
+) { color: var(--muted); }
+:is(#app, #modal-root) :is(.project-card-footer, .task-item, .agenda-footer, .footer, .modal-footer, .team-auth-switch, .team-members li, .settings-model-row) { border-color: var(--line); }
+:is(#app, #modal-root) :is(
+  .form-field input, .form-field textarea, .form-field select, .filter-select,
+  .search-box input, .settings-reading-card select,
+  .kb-filters select, .kb-merge-form select,
+  .ka-reading-queue select, .cell-select, .cell-search-row .cell-search,
+  .figure-work-field input, .figure-work-field textarea, .figure-work-field select,
+  .fg-tools input, .fg-tools select, .data-chart-controls input,
+  .data-chart-controls select, .skill-output-selector select,
+  .attachment-detail-paging input
+) { background: var(--surface-raised); border-color: #ffffff1c; color: var(--ink); border-radius: 10px; }
+:is(#app, #modal-root) :is(.form-field input, .form-field textarea, .search-box input)::placeholder { color: var(--dim); }
+:is(#app, #modal-root) :is(
+  .secondary-button, .kb-button, .skill-presets button,
+  .skill-card-select, .figure-download-btn, .figure-work-button,
+  .fg-actions button, .fg-sources button, .model-add-top, .model-use-button,
+  .add-model-button, .figure-code-download, .figure-source-toggle,
+  .molecule-card-actions button, .atcc-search-trigger,
+  .attachment-detail-paging button
+) { background: var(--surface-raised); border-color: #ffffff1c; color: #d1d1d1; box-shadow: none; }
+:is(#app, #modal-root) :is(.secondary-button, .kb-button, .skill-card-select, .figure-work-button, .model-add-top, .model-use-button, .add-model-button):hover { background: var(--surface-hover); border-color: #ffffff30; color: var(--ink); }
+:is(#app, #modal-root) :is(.primary-button, .kb-button.primary) { background: #e8e8e8; color: #171717; border-color: transparent; box-shadow: none; border-radius: 10px; }
+:is(#app, #modal-root) :is(.primary-button, .kb-button.primary):hover { background: #fff; color: #171717; border-color: transparent; box-shadow: none; }
+:is(#app, #modal-root) :is(.tabs button, .skills-filters button) { color: var(--muted); }
+:is(#app, #modal-root) :is(.tabs button.active, .skills-filters button.active, .kb-toggle.active) { background: var(--accent-soft); color: var(--blue); }
+:is(#app, #modal-root) :is(.quick-icon, .folder-icon, .record-icon, .model-avatar, .model-preset-mark, .settings-card-icon, .model-form-step) { background: var(--accent-soft); border-color: var(--line); color: var(--blue); }
+:is(#app, #modal-root) :is(.quick-card.green .quick-icon, .folder-icon.green, .settings-card-icon.reading) { background: #6db89915; color: #8dceb1; }
+:is(#app, #modal-root) :is(.quick-card.orange .quick-icon, .folder-icon.orange, .settings-card-icon.vision) { background: #e4b07315; color: #e4b073; }
+:is(#app, #modal-root) :is(.tag, .template-label, .settings-section-kicker, .model-active-tag, .skill-output-badge, .molecule-card-badge) { background: var(--accent-soft); color: #beb0ff; border-color: #a595ff25; }
+:is(#app, #modal-root) :is(.tag.green, .settings-state.ready) { background: #75c7a017; color: #94d1b3; border-color: #75c7a025; }
+:is(#app, #modal-root) .settings-state.attention { background: #dcb16b17; color: #e2c18b; }
+:is(#app, #modal-root) :is(.small-alert, .form-info, .notice-item, .skills-intro, .skill-active-hint, .figure-work-note, .settings-data-panel, .model-settings-note, .deepseek-preset-button) { background: #ffffff04; border-color: var(--line); }
+:is(#app, #modal-root) :is(.add-project, .kb-upload, .data-chart-file) { background: #ffffff03; color: var(--muted); border-color: #ffffff25; }
+:is(#app, #modal-root) :is(.add-project:hover, .kb-upload:hover, .kb-upload.dragging) { background: var(--accent-soft); border-color: #a595ff70; color: var(--blue); box-shadow: none; }
+:is(#app, #modal-root) .task-check { background: var(--surface-raised); border-color: #ffffff30; }
+:is(#app, #modal-root) .task-check.checked { color: var(--blue); background: var(--accent-soft); border-color: #a595ff55; }
+:is(#app, #modal-root) :is(.text-link, .record-url, .model-custom-link, .model-form-help a, .settings-card-link, .settings-data-copy summary) { color: var(--blue) !important; }
+:is(#app, #modal-root) :is(.danger-button, .chat-error, .kb-progress.error) { background: #ef7b8610; border-color: #ef7b8630; color: #f4a0a8; }
+:is(#app, #modal-root) :is(.form-error, .chat-error button, .ka-read-error, .cell-entry-error) { color: #f4a0a8; }
+.modal-overlay { background: #0009; backdrop-filter: blur(6px); }
+#modal-root .modal { background: #202020; border: 1px solid #ffffff18; border-radius: 22px; box-shadow: 0 24px 90px #0008; }
+#modal-root .modal-header .folder-icon { background: var(--accent-soft); color: var(--blue); }
+#modal-root .settings-overview-modal > .modal-header { background: var(--surface); border-color: var(--line); }
+#modal-root .settings-overview-modal .settings-section-title h3 { color: var(--ink); }
+#modal-root .model-settings-screen { color: var(--ink); }
+#modal-root .model-settings-screen .configured-model.is-active { background: #a595ff08; border-color: #a595ff55; }
+#modal-root .configured-model-main .model-key-state { color: #91c7ad; }
+#modal-root .configured-model-main .model-key-state.needs-key { color: #e2c18b; }
+#modal-root .model-form-divider { background: var(--line); }
+#modal-root .model-use-choice input { accent-color: var(--blue); }
+#modal-root .deepseek-model-options button { background: var(--accent-soft); color: var(--blue); }
+#modal-root .deepseek-logo { background: var(--accent-soft); color: var(--blue); }
+#modal-root .team-role-option { background: var(--surface); border-color: #ffffff25; }
+#modal-root .team-role-option:has(input:checked) { background: var(--accent-soft); border-color: #a595ff70; box-shadow: 0 0 0 1px #a595ff40; }
+#modal-root .team-auth-switch button { color: var(--blue); }
+#modal-root .team-auth-switch button:hover { background: var(--accent-soft); }
+:is(#app, #modal-root) .team-panel { background: #222; border-color: var(--line); }
+:is(#app, #modal-root) .team-panel strong { color: var(--ink); }
+:is(#app, #modal-root) .team-panel p { color: var(--muted); }
+#modal-root .team-invite-code, #modal-root .team-settings select { color: var(--ink); background: var(--surface-raised); border-color: #ffffff25; }
+
+#toast.toast { background: #333; border: 1px solid #ffffff20; color: var(--ink); left: calc(50% + 132px); box-shadow: 0 8px 30px #0005; }
+html[data-sidebar-collapsed="true"] #toast.toast { left: 50%; }
+
+/* Portal menus sit outside #app. */
+.composer-picker { background: #262626; color: var(--ink); border-color: #ffffff1c; border-radius: 14px; box-shadow: 0 12px 40px #0008; }
+.composer-picker :is(.composer-picker__title, .composer-picker__description, .composer-picker__empty) { color: var(--muted); }
+.composer-picker .composer-picker__item, .composer-picker[aria-label="添加文件与工具"] .composer-picker__item { color: #e1e1e1; }
+.composer-picker .composer-picker__item:hover, .composer-picker .composer-picker__item:focus-visible { background: #353535; }
+.composer-picker .composer-picker__item[aria-checked="true"] { color: var(--blue); background: var(--accent-soft); }
+.composer-picker .composer-picker__item[aria-checked="true"]:hover { background: #a595ff24; }
+.composer-picker .composer-picker__item:disabled { color: var(--dim); background: transparent; }
+.composer-picker .composer-picker__separator { background: var(--line); }
+
+/* Knowledge, reading and cell directories retain their existing information layout. */
+:is(#app, #modal-root) :is(.kb-bases, .cell-directory) { background: #1b1b1b; border-color: var(--line); }
+:is(#app, #modal-root) .library-navigation nav { border-color: var(--line); }
+:is(#app, #modal-root) .library-navigation a { color: var(--muted); }
+:is(#app, #modal-root) .library-navigation a[aria-current="page"] { color: var(--blue); border-color: var(--blue); }
+:is(#app, #modal-root) :is(.kb-upload > svg, .kb-upload > .kb-upload-icon) { color: var(--blue); background: var(--accent-soft); border-color: #a595ff25; }
+:is(#app, #modal-root) :is(.kb-base, .cell-pick) { color: var(--muted); }
+:is(#app, #modal-root) :is(.kb-base:hover, .cell-pick:hover) { background: var(--surface-raised); color: var(--ink); }
+:is(#app, #modal-root) :is(.kb-base.selected, .cell-pick[aria-pressed="true"]) { background: #2a2a2a; color: var(--ink); border-color: #ffffff1c; box-shadow: none; }
+:is(#app, #modal-root) :is(.kb-base-icon, .kb-base.selected .kb-base-icon, .kb-file-icon, .kb-base-count, .kb-base.selected .kb-base-count) { background: #ffffff08; color: var(--muted); border-color: var(--line); }
+:is(#app, #modal-root) .kb-file-icon.pdf { color: #e7aaa3; background: #e7aaa310; }
+:is(#app, #modal-root) :is(.kb-base-name, .kb-base-name h2) { color: var(--ink) !important; }
+:is(#app, #modal-root) :is(.kb-search, .kb-detail-text, .kb-note, .kb-progress, .kb-citation, .ka-evidence > button, .ka-source-list > button:not(.kb-button), .ka-overview-documents li > button, .literature-status, .literature-sources, .literature-search-note, .fg-intro, .fg-large .fg-source) { background: var(--surface); color: var(--muted); border-color: var(--line); }
+:is(#app, #modal-root) .kb-search input { color: var(--ink); }
+:is(#app, #modal-root) .kb-search:focus-within { border-color: #a595ff60; box-shadow: 0 0 0 3px #a595ff12; }
+:is(#app, #modal-root) :is(.kb-badge, .ka-keywords > span, .kb-toggle, .skill-hint-chip, .skill-more-chip, .literature-source-provider) { background: #ffffff08; border-color: var(--line); color: #b9aedf; }
+:is(#app, #modal-root) :is(.kb-intro, .kb-document-main p, .kb-document-meta, .kb-document-main .kb-projects-label, .kb-section-heading, .kb-base-info small, .kb-sidebar-overview-heading, .kb-sidebar-stats span, .kb-filters, .kb-page > .kb-storage-note, .kb-empty p, .kb-hit-text, .kb-hit-meta, .kb-record-hint, .kb-project-picker label, .kb-project-picker p, .kb-merge-form, .ka-heading p, .ka-summary, .ka-footnote, .ka-model, .ka-progress > p, .ka-progress > span, .ka-progress > small, .ka-coverage p, .ka-coverage small, .ka-coverage details, .ka-view, .ka-view-field p, .ka-view-field li, .ka-source-list span, .ka-source-list button > p, .ka-estimate, .cell-search-count, .cell-saved-by, .cell-pick small, .cell-accession, .cell-profile p, .cell-morphology p, .cell-passage p, .cell-passage li, .cell-conditions dt, .cell-figure figcaption, .cell-figure figcaption small, .cell-footnote, .cell-library .sheet-reader label, .literature-search-info, .literature-source-meta, .literature-abstract p, .atcc-result p, .atcc-credit) { color: var(--muted); }
+:is(#app, #modal-root) :is(.kb-document-title, .kb-document-main strong, .kb-base-info strong, .kb-list-heading, .kb-stats strong, .ka-heading h3, .ka-summary strong, .ka-coverage > strong, .ka-view h3, .ka-reading-queue strong, .ka-source-list strong, .ka-overview-documents strong, .cell-list-heading h3) { color: #e1e1e1; }
+:is(#app, #modal-root) :is(.kb-document-actions button, .kb-context-manage, .kb-citation-list summary, .kb-analysis-tools > summary, .literature-sources > summary, .literature-source a, .literature-abstract > summary, .atcc-result-actions a) { color: var(--blue); }
+:is(#app, #modal-root) .kb-hit-text mark { background: #a595ff30; color: #e1d9ff; }
+:is(#app, #modal-root) .ka-warning { background: #dcb16b10; border-color: #dcb16b30; color: #e2c18b !important; }
+.ka-progress progress, .ka-progress progress::-webkit-progress-bar { background: #ffffff0b; }
+.ka-progress progress::-webkit-progress-value { background: var(--blue); }
+.cell-entry-dialog { color: var(--ink); background: var(--surface); border-color: var(--line); box-shadow: 0 16px 55px #0008; }
+.cell-entry-dialog::backdrop { background: #0009; }
+.cell-entry-dialog :is(label, .cell-entry-hint) { color: var(--muted); }
+.cell-entry-dialog :is(input, textarea) { background: var(--surface-raised); color: var(--ink); border-color: #ffffff25; }
+.cell-library input::file-selector-button { background: var(--surface-raised); color: var(--muted); border-color: var(--line); }
+
+/* Attachments and outputs: dark controls, unchanged document/image pixels. */
+#question-form .attachment-card, #app .sent-attachments .attachment-card, #app .sent-attachments > .sent-attachment { background: #ffffff04; border-color: #ffffff1c; }
+#app .attachment-card :is(.attachment-open, .attachment-name) { color: #dedede; }
+#app .attachment-card :is(.attachment-meta, .attachment-remove) { color: var(--dim); }
+#app .attachment-card .attachment-open:not(:disabled):hover, #app .attachment-card .attachment-remove:hover { background: #ffffff0a; }
+#app .attachment-card .attachment-file-icon { background: #ffffff0a; color: #b9b9b9; }
+#app .attachment-card .file-pdf { background: #e7aaa314; color: #e7aaa3; }
+#app .attachment-card .file-word { background: #89b4ef14; color: #a2c3f0; }
+#app .attachment-card .file-ppt { background: #e7a17414; color: #e7ad87; }
+#app .attachment-card .file-sheet { background: #8ec8a914; color: #9bd6b5; }
+:is(#app, #modal-root) .kb-file-icon:is(.ppt, .pptx) { background: #e7a17414; border-color: var(--line); color: #e7ad87; }
+:is(#app, #modal-root) .kb-file-icon.xlsx { background: #8ec8a914; border-color: var(--line); color: #9bd6b5; }
+:is(#app, #modal-root) .attachment-extraction-source { margin: 10px 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+#app .attachment-card .attachment-status { color: #d2b782; }
+#app .attachment-card.attachment-error .attachment-status { color: #f4a0a8; }
+#app .attachment-card.attachment-parsing .attachment-status { color: var(--blue); }
+:is(#app, #modal-root) :is(.attachment-detail-tools > span, .attachment-detail-paging label, .figure-caption, .figure-raster-caption, .figure-style-note, .data-chart-summary, .figure-stream-note, .skill-description, .skill-original-name, .skill-native-note, .skill-source-links, .skill-usage, .skills-source-caption, .skill-combination-explainer, .skill-output-selector, .figure-generation-stage, .fg-card p, .fg-card small, .fg-attribution, .fg-source-badge, .molecule-card-meta) { color: var(--muted); }
+:is(#app, #modal-root) :is(.figure-caption, .skill-usage, .figure-check, .figure-reference-chip, .figure-source-toggle) { background: #ffffff04; border-color: var(--line); }
+:is(#app, #modal-root) :is(.figure-skill-card.selected, .fg-card.selected) { background: #a595ff08; border-color: #a595ff70; box-shadow: none; }
+:is(#app, #modal-root) :is(.figure-check.failed, .figure-check.warning, .data-chart-warning) { background: #dcb16b0c; color: #e2c18b; border-color: #dcb16b30; }
+:is(#app, #modal-root) :is(.figure-preview, .figure-reference-thumb, .figure-compare img, .data-chart-preview, .fg-preview, .cell-photo) { background: #fff; color-scheme: light; border-color: #ffffff24; }
+.chat-code-preview { border-color: var(--line); background: var(--surface); color: var(--ink); }
+.chat-code-preview-actions { background: var(--surface-raised); color: var(--ink); }
+.chat-code-preview-actions span { color: var(--muted); }
+.chat-code-preview-actions button { background: #333; border-color: #ffffff20; color: var(--ink); }
+.chat-code-preview-output { background: #fff; color-scheme: light; border-color: var(--line); }
+
+/* Scientific workbenches use dark chrome while preserving white artboards. */
+html #figure-editor-root { --fe-blue: var(--blue); --fe-ink: var(--ink); --fe-muted: var(--muted); --fe-line: var(--line); }
+html #molecule-viewer-root { --mv-blue: var(--blue); --mv-ink: var(--ink); --mv-muted: var(--muted); --mv-line: var(--line); }
+html #reaction-lab-root { --rl-blue: var(--blue); --rl-ink: var(--ink); --rl-muted: var(--muted); --rl-line: var(--line); }
+html #gaussian-lab-root { --gl-secondary: var(--muted); }
+html #figure-editor-root .fe-dialog, html #molecule-viewer-root .mv-dialog, html #reaction-lab-root .rl-dialog, html #gaussian-lab-root dialog { color-scheme: dark; background: var(--surface); color: var(--ink); border-color: #ffffff20; box-shadow: 0 28px 100px #0008; }
+html #figure-editor-root .fe-dialog::backdrop, html #molecule-viewer-root .mv-dialog::backdrop, html #reaction-lab-root .rl-dialog::backdrop, html #gaussian-lab-root dialog::backdrop { background: #0009; }
+html #figure-editor-root :is(.fe-toolbar, .fe-layers, .fe-properties, .fe-panel-heading, .fe-footer, .fe-palette, .fe-properties-empty, .fe-segmented),
+html #molecule-viewer-root :is(.mv-sidebar, .mv-source, .mv-model-info, .mv-status, .mv-footer, .mv-choices, .mv-stage-controls),
+html #reaction-lab-root :is(.rl-sidebar, .rl-timeline, .rl-step-detail, .rl-stage-controls),
+html #gaussian-lab-root :is(.gl-card, .gl-summary, footer, .gl-drop, .gl-trend) { background: var(--surface); border-color: var(--line); color: var(--muted); box-shadow: none; }
+html #figure-editor-root :is(button, input, textarea),
+html #molecule-viewer-root :is(button, input:not([type=checkbox]):not([type=file]), select),
+html #reaction-lab-root :is(button, select),
+html #gaussian-lab-root :is(input, select, textarea, .gl-scroll button) { background: var(--surface-raised); border-color: #ffffff25; color: var(--ink); }
+html #figure-editor-root button:hover:not(:disabled), html #molecule-viewer-root button:hover:not(:disabled), html #reaction-lab-root button:hover:not(:disabled), html #gaussian-lab-root .gl-scroll button:hover:not(:disabled) { background: var(--surface-hover); border-color: #ffffff38; color: var(--ink); }
+html #figure-editor-root :is(.fe-primary, .fe-apply), html #molecule-viewer-root :is([data-mv=save], .mv-primary), html #reaction-lab-root .rl-primary, html #gaussian-lab-root .gl-scroll button:is(.gl-primary, [data-gl="explain"]) { background: #e8e8e8; border-color: transparent; color: #171717; }
+html #figure-editor-root :is(.fe-primary, .fe-apply):hover:not(:disabled), html #molecule-viewer-root :is([data-mv=save], .mv-primary):hover:not(:disabled), html #reaction-lab-root .rl-primary:hover:not(:disabled), html #gaussian-lab-root .gl-scroll button:is(.gl-primary, [data-gl="explain"]):hover:not(:disabled) { background: #fff; border-color: transparent; color: #171717; }
+html #figure-editor-root :is(.fe-layer[aria-selected=true], .fe-shape-grid button[aria-pressed=true], .fe-color-button[aria-expanded=true], .fe-color-button[aria-pressed=true], .fe-no-paint[aria-pressed=true], .fe-segmented button[aria-pressed=true], .fe-text-toolbar button[aria-pressed=true], .fe-group-note),
+html #molecule-viewer-root :is(.mv-element-grid [aria-pressed=true], .mv-style-grid button[aria-pressed=true], .mv-background button[aria-pressed=true], .mv-replace),
+html #reaction-lab-root :is(.rl-templates button[aria-pressed=true], .rl-step-list button[aria-current=step]),
+html #gaussian-lab-root :is(nav.tabs button[aria-current="page"], .gl-candidates button[aria-pressed="true"]) { background: var(--accent-soft); color: var(--blue); border-color: #a595ff60; box-shadow: none; }
+html #figure-editor-root :is(label, .fe-custom-color, .fe-slider-row, .fe-slider-row output, .fe-position-details, .fe-position-details label, .fe-footer),
+html #molecule-viewer-root :is(label, .mv-options label, .mv-editor label, .mv-legend span, .mv-element-grid span, .mv-model-info span, .mv-source small, .mv-choices span, .mv-choices small),
+html #reaction-lab-root :is(.rl-templates span, .rl-templates small, .rl-legend p, .rl-model-info p, .rl-playback label, .rl-playback output, .rl-range-label, .rl-step-detail p, .rl-status),
+html #gaussian-lab-root :is(label, thead th, summary) { color: var(--muted); }
+html #figure-editor-root :is(h2, h3, .fe-section-title), html #molecule-viewer-root :is(h2, h3, .mv-section h3, .mv-source strong, .mv-choices strong, .mv-model-info h3), html #reaction-lab-root :is(h2, h3, .rl-sidebar h3, .rl-templates strong, .rl-step-detail strong), html #gaussian-lab-root :is(h2, h3, .gl-summary h3) { color: var(--ink); }
+html #figure-editor-root .fe-viewport { background-color: #181818; background-image: radial-gradient(#ffffff20 .7px, transparent .7px); }
+html #figure-editor-root .fe-artboard { background: #fff; color-scheme: light; }
+html #figure-editor-root .fe-empty-hint { background: #262626eb; color: var(--muted); }
+html #figure-editor-root :is(.fe-color-preview, .fe-swatch) { color-scheme: light; }
+html #molecule-viewer-root :is(.mv-main, .mv-stage) { background: #1b1b1b; }
+html #molecule-viewer-root .mv-frame, html #reaction-lab-root :is(.rl-stage, .rl-frame) { background: #fff; color-scheme: light; }
+html #reaction-lab-root .rl-badge, html #figure-editor-root .fe-panel-heading > span, html #gaussian-lab-root .gl-side-head > span { background: #ffffff09; color: var(--muted); }
+html #gaussian-lab-root .gl-review { background: #dcb16b10; border-color: #dcb16b30; }
+html #gaussian-lab-root :is(.gl-warning, .gl-error), html #molecule-viewer-root .mv-error, html #reaction-lab-root .rl-error { color: #f4a0a8; }
+
+@media (min-width: 1600px) {
+  #app .content { padding: 36px 50px; }
+  #app .topbar { padding: 0 28px; }
+  #app .shell .chat-workspace { padding: 24px 48px 18px; }
+}
+@media (max-width: 960px) {
+  #app .sidebar, html[data-sidebar-collapsed="true"] #app .sidebar {
+    width: 264px; visibility: hidden; transform: translateX(-100%);
+    transition: transform .2s ease, visibility .2s;
+  }
+  #app .sidebar.mobile-open, html[data-sidebar-collapsed="true"] #app .sidebar.mobile-open { visibility: visible; transform: translateX(0); }
+  #app .shell, html[data-sidebar-collapsed="true"] #app .shell { margin-left: 0; }
+  .desktop-nav-launch, html[data-sidebar-collapsed="true"] .desktop-nav-launch { display: none; }
+  #app .mobile-nav-launch { display: inline-grid; place-items: center; position: static; width: 30px; height: 30px; padding: 6px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); box-shadow: none; }
+  #app .mobile-nav-launch:hover { color: var(--ink); background: var(--surface-raised); }
+  #app .mobile-backdrop.visible { display: block; position: fixed; inset: 0; background: #0008; backdrop-filter: blur(2px); z-index: 29; }
+  #app .topbar { height: 56px; padding: 0 18px; }
+  #app .shell .content:not(.chat-workspace) { padding: 26px 22px; }
+  #app .shell .chat-workspace { height: calc(100dvh - 56px); padding: 14px 22px 14px; }
+  #toast.toast { left: 50%; }
+  :is(#question-form, #academic-chat-form, #thesis-chat-form) .model-control { max-width: 240px; }
+  :is(#question-form, #academic-chat-form, #thesis-chat-form) .model-picker-trigger { max-width: 225px; }
+}
+@media (max-width: 620px) {
+  #app .topbar { padding: 0 12px; }
+  #app .workspace-topbar .secondary-button { font-size: 11px; padding: 0 9px; }
+  #app .shell .content:not(.chat-workspace) { padding: 24px 16px; }
+  #app .shell .chat-workspace { padding: 10px 14px 12px; }
+  #app .welcome-scroll.conversation-scroll { padding: 24px 0; }
+  .research-welcome { padding: 12px 0; }
+  #app .conversation-empty h1 { font-size: 24px; letter-spacing: -.4px; }
+  #app .conversation-empty p { font-size: 12px; padding: 0 8px; }
+  #app .research-welcome .conversation-empty { padding-bottom: 23px; }
+  .research-chips { gap: 6px; margin: 16px 0 0; }
+  .research-chip { padding: 7px 10px; font-size: 11px; }
+  :is(#question-form #question, #academic-chat-form #academic-instruction, #thesis-chat-form #thesis-question) { padding: 14px 14px 7px; font-size: 13px; }
+  #question-form .composer-context-bar { padding: 7px 11px; }
+  :is(#question-form, #academic-chat-form, #thesis-chat-form) .composer-bottom { padding: 5px 9px 10px; gap: 3px; flex-wrap: wrap; }
+  :is(#question-form, #academic-chat-form, #thesis-chat-form) .model-control { max-width: min(190px, 56%); flex: 0 1 auto; }
+  :is(#question-form, #academic-chat-form, #thesis-chat-form) .model-picker-trigger { max-width: 100%; font-size: 11px; padding: 6px; }
+  :is(#question-form, #academic-chat-form, #thesis-chat-form) .composer-bottom :is(.send-button, .stop-button) { margin-left: auto; }
+  #question-form .reasoning-picker-trigger { font-size: 10px; }
+  .welcome-note { font-size: 9px; }
+  #app .conversation-inner .chat-message.user { margin-left: 8%; }
+  #app .conversation-inner .chat-message.user .message-content { font-size: 13px; }
+  #modal-root .modal { border-radius: 18px; }
+  #modal-root .team-identity-options { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .workspace-section, #app .workspace-crumb > svg { display: none; }
+  #app .workspace-crumb { gap: 7px; }
+  #app .topbar-tool { width: 31px; padding: 0; }
+  #app .topbar-tool span { display: none; }
+  #app .topbar-tool svg { width: 15px; height: 15px; }
+  #app .top-actions { gap: 4px; }
+  .welcome-eyebrow { font-size: 8px; letter-spacing: .1em; margin-bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

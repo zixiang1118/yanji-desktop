@@ -1,0 +1,46 @@
+/* The workspace gives its vertical space to research and conversation. */
+.sidebar-history-section{flex-shrink:0;margin-top:12px;padding-top:12px;border-top:1px solid #e4eaf3}
+.project-secondary-links{display:flex;gap:20px;flex-wrap:wrap;margin:0 0 22px}
+.record>.secondary-button{flex-shrink:0;align-self:center}
+@media(max-width:480px){.record>.secondary-button{font-size:11px;padding:7px}.project-secondary-links{gap:14px}}
+.shell .chat-workspace{height:100dvh;min-height:0;padding-top:18px;padding-bottom:16px}
+.chat-workspace .conversation-scroll{padding-top:12px}
+.sidebar .nav-label{letter-spacing:1px}
+.sidebar{overflow-y:auto}
+.sidebar>.brand,.sidebar>.new-chat,.sidebar>.nav-label,.sidebar>nav,.sidebar>.sidebar-bottom{flex-shrink:0}
+.sidebar .sidebar-bottom{padding-top:18px}
+.sidebar-utilities{display:flex;flex-direction:column;gap:3px;margin:0 3px 18px;padding-top:15px;border-top:1px solid #e4eaf3}
+.sidebar-utility{display:flex;align-items:center;gap:10px;width:100%;padding:8px 11px;border-radius:7px;color:#8a97ac;font-size:12px;text-align:left}
+.sidebar-utility:hover{color:#4b74bc;background:#ebf1fc}
+.sidebar-utility svg{width:16px;height:16px}
+.sidebar .nav-item .history-count{margin-left:auto;font-size:10px;font-weight:400;padding:2px 6px;border-radius:5px;background:#e8edf7;color:#8d9eb8}
+.sidebar-storage-error{margin:0 9px 13px;color:#b37980;font-size:11px;line-height:1.7}
+.mobile-nav-launch{display:none}
+:is(#question-form, #academic-chat-form, #thesis-chat-form) .composer-picker-trigger{display:inline-flex;align-items:center;gap:7px;max-width:100%;min-width:0;padding:4px 5px;border:0;border-radius:5px;background:transparent;color:#6b85ad;text-align:left;white-space:nowrap;transform:none;transition:background-color 100ms ease,color 100ms ease}
+:is(#question-form, #academic-chat-form, #thesis-chat-form) .composer-picker-trigger:hover,:is(#question-form, #academic-chat-form, #thesis-chat-form) .composer-picker-trigger[aria-expanded="true"]{background:#eaf1fd;color:#416dad}
+:is(#question-form, #academic-chat-form, #thesis-chat-form) .composer-picker-trigger:focus-visible{outline:2px solid #93b5f3;outline-offset:2px;box-shadow:none}
+:is(#question-form, #academic-chat-form, #thesis-chat-form) .composer-picker-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+:is(#question-form, #academic-chat-form, #thesis-chat-form) .composer-picker-chevron{width:11px!important;height:11px!important;flex-shrink:0;transition:transform 120ms ease}
+:is(#question-form, #academic-chat-form, #thesis-chat-form) .composer-picker-trigger[aria-expanded="true"] .composer-picker-chevron{transform:rotate(180deg)}
+#question-form .kb-scope-trigger{flex:0 1 180px;font-size:10px;line-height:1.6;justify-content:space-between}
+#question-form .model-control{max-width:310px}
+#question-form .model-picker-trigger{font-size:11px;line-height:1.6;max-width:280px}
+.chat-workspace .conversation-empty .text-button{display:none}
+@media(max-width:1200px){#question-form .model-control{max-width:230px}#question-form .model-picker-trigger{max-width:205px}}
+@media(max-width:760px){
+  .mobile-nav-launch{display:inline-grid;place-items:center;position:fixed;z-index:25;top:12px;left:16px;width:32px;height:32px;padding:7px;border:1px solid #e0e8f5;border-radius:9px;background:#ffffffed;box-shadow:0 3px 10px #293d6006;color:#7d96ba}
+  .mobile-nav-launch svg{width:17px;height:17px}
+  .shell .chat-workspace{height:100dvh;min-height:0;padding-top:52px;padding-bottom:12px}
+  .chat-workspace .conversation-scroll{padding-top:6px}
+  .shell .content:not(.chat-workspace){padding-top:53px}
+  #question-form .model-control{max-width:43%}
+  #question-form .model-picker-trigger{max-width:100%;font-size:10px;padding-left:2px}
+  .sidebar{overflow-y:auto}
+}
+@media(max-width:480px){
+  #question-form .model-control{max-width:40%;flex:0 1 auto}
+  #question-form .model-picker-trigger{max-width:100%;gap:4px}
+  #question-form .kb-scope-trigger{flex:0 1 180px}
+  .sidebar-utilities{margin-bottom:13px}
+}
+@media(prefers-reduced-motion:reduce){#question-form .composer-picker-trigger,#question-form .composer-picker-chevron{transition:none}}

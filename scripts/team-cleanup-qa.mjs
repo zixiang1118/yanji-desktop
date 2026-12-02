@@ -1,0 +1,24 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+const exec=promisify(execFile),wrangler=path.resolve('node_modules/wrangler/bin/wrangler.js');
+const output=path.resolve(process.argv[2]||'../../outputs/team-knowledge-release-20261101/production');
+const report=JSON.parse(await fs.readFile(path.join(output,'browser-report.json'),'utf8'));
+if(report.origin!=='https://yanji-research.yanji-research-20261025.workers.dev'||report.errors.length)throw Error('Expected successful production QA report');
+const uuid=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
+if(!uuid.test(report.testTeamId)||report.testUserIds.length!==3||!report.testUserIds.every(id=>uuid.test(id)))throw Error('Invalid QA identities');
+const execute=async args=>(await exec(process.execPath,[wrangler,...args],{timeout:120000,maxBuffer:1024*1024})).stdout;
+const sql=async query=>JSON.parse(await execute(['d1','execute','DB','--remote','--command',query,'--json']));
+const result=await sql(`SELECT file_key FROM team_documents WHERE team_id='${report.testTeamId}' AND file_key IS NOT NULL`);
+const keys=result.flatMap(entry=>entry.results||[]).map(entry=>entry.file_key);
+if(keys.some(key=>!key.startsWith('teams/'+report.testTeamId+'/')||!/^teams\/[a-f0-9-]+\/[a-f0-9-]+\/[a-f0-9-]+$/.test(key)))throw Error('Unexpected QA R2 key');
+const users=report.testUserIds.map(id=>`'${id}'`).join(',');
+const check=await sql(`SELECT COUNT(*) AS count FROM team_users WHERE id IN (${users}) AND username LIKE 'qa_%'`);
+if(check[0].results[0].count!==3)throw Error('QA account identity mismatch');
+await sql(`DELETE FROM research_teams WHERE id='${report.testTeamId}'; DELETE FROM team_users WHERE id IN (${users}) AND username LIKE 'qa_%';`);
+for(const key of keys){await execute(['r2','object','delete','yanji-team-knowledge/'+key,'--remote']);await sql(`DELETE FROM team_file_gc WHERE key='${key}'`);}
+const verify=await sql(`SELECT (SELECT COUNT(*) FROM research_teams WHERE id='${report.testTeamId}') AS teams,(SELECT COUNT(*) FROM team_users WHERE id IN (${users})) AS users`);
+if(verify[0].results[0].teams||verify[0].results[0].users)throw Error('QA cleanup incomplete');
+await fs.writeFile(path.join(output,'cleanup.json'),JSON.stringify({testTeamId:report.testTeamId,usersRemoved:3,originalsRemoved:keys.length,verified:true},null,2));
+console.log('Removed only this QA run: 1 test group, 3 test accounts and '+keys.length+' R2 originals.');
